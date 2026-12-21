@@ -1,0 +1,12 @@
+exchange:
+  id: okx
+  demo: true
+  api_base_url: https://www.okx.com
+  websocket_enabled: false
+  request_timeout_seconds: 15
+  max_retries: 4
+  retry_backoff_seconds: 1.5
+  # Credentials are read from environment variables, never stored here.
+  api_key_env: OKX_API_KEY
+  api_secret_env: OKX_API_SECRET
+  passphrase_env: OKX_PASSPHRASE

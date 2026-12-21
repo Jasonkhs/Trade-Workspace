@@ -1,0 +1,32 @@
+{
+  "benchmark": "空仓零收益，同时报告买入持有差额",
+  "budget": 3,
+  "costs": "单边 0.0006，对照费率加倍，另测延后 1h、薄成交",
+  "end": "2026-11-16T21:00:00.000000Z",
+  "failure_condition": "扣费后收益未超过基准，或压力样本、独立对照证据不足。",
+  "final_allowed": false,
+  "frequency": "1h",
+  "grid": [
+    [
+      12,
+      48
+    ],
+    [
+      6,
+      36
+    ],
+    [
+      18,
+      48
+    ]
+  ],
+  "hypothesis": "BTC 小时快线高于慢线后，开发样本中持有收益可能高于空仓。",
+  "phase": "development",
+  "release_delay_seconds": 60,
+  "run_id": "development-c94b0b84a0bd413dae72cf97cb52e111",
+  "signal_validity": "收盘后首个可交易开盘，预热期从空仓开始，样本末尾计划退出",
+  "source_scope": "archive:BTC-USDT",
+  "start": "2023-08-04T22:00:00.000000Z",
+  "stop_rule": "仅 3 个预设 EMA 参数，首组 12/48 固定为工程基线，禁止据此调参或终审。",
+  "version": "v5.0-develop"
+}

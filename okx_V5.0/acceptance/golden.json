@@ -1,0 +1,158 @@
+{
+  "source": "R3 第 08 章、02 §2.2、M03-A3、M05-A5。独立手算预期，仅供测试读取。",
+  "clock": "2026-01-01T07:00:00Z",
+  "chapter08": {
+    "account": "初始现货现金 0，永续抵押品 1000，空仓。离线场景数据。",
+    "inputs": {
+      "initial_collateral": "1000",
+      "initial_spot_cash": "0",
+      "price": "50000",
+      "stop": "49000",
+      "stress_per_btc": "250",
+      "contract_multiplier": "0.001",
+      "budget": "12.50",
+      "requested": [
+        "10",
+        "6"
+      ],
+      "fee_rate": "0.001",
+      "funding_rate": "0.0001"
+    },
+    "expected": {
+      "unit_risk": "1.25",
+      "quantity_cap": "10",
+      "send_calls": 1,
+      "actual_fills": [
+        {
+          "offset_seconds": 15,
+          "quantity": "4",
+          "fee": "0.20",
+          "collateral": "999.80",
+          "held": "4",
+          "protection": "4",
+          "open": "6",
+          "in_use": "12.50"
+        },
+        {
+          "offset_seconds": 17,
+          "quantity": "2",
+          "fee": "0.10",
+          "collateral": "999.70",
+          "held": "6",
+          "protection": "6",
+          "open": "4",
+          "in_use": "12.50"
+        }
+      ],
+      "canceled": "4",
+      "final_order_status": "canceled",
+      "open": "0",
+      "in_use": "7.50",
+      "released": "5.00",
+      "total_fee": "0.30",
+      "signed_funding": "-0.03",
+      "collateral": "999.67",
+      "spot_cash": "0",
+      "equity": "999.67",
+      "held": "6",
+      "protection": "6",
+      "decision2_target": "6",
+      "decision2_intents": 0
+    },
+    "variations": {
+      "approval_denied": {
+        "send_calls": 0,
+        "fills": 0,
+        "collateral": "1000",
+        "funding": "0"
+      },
+      "timeout": {
+        "send_calls": 1,
+        "resends": 0,
+        "check_original": true,
+        "manual_confirmation": true
+      },
+      "duplicate": {
+        "distinct_fills": 2,
+        "held": "6",
+        "collateral": "999.67",
+        "final_order_status": "canceled"
+      },
+      "revision": {
+        "original_at_Tplus10": true,
+        "later_revision_visible": true
+      },
+      "changed_account": {
+        "send_calls": 0
+      },
+      "missing_external_fill": {
+        "matched": false
+      },
+      "restart_after_first_fill": {
+        "same_as_continuous": true,
+        "send_calls": 1
+      },
+      "funding_sign_inversion": {
+        "difference": "0.06",
+        "matched": false
+      },
+      "no_quote": {
+        "send_calls": 0
+      }
+    }
+  },
+  "other_examples": {
+    "M04-A2": {
+      "remaining_budget": "12.50",
+      "new_cap_btc": "0.01",
+      "min_002_order_btc": "0",
+      "min_001_order_btc": "0.01"
+    },
+    "M04-A4": {
+      "gross_before": "0.70",
+      "net_before": "0.10",
+      "gross_after": "0.40",
+      "net_after": "0.40",
+      "net_limit": "0.30",
+      "allow": false
+    },
+    "M03-A3": {
+      "sample": [
+        0,
+        0,
+        0.02,
+        0.02
+      ],
+      "resampled_means": [
+        0,
+        0.01,
+        0.02
+      ],
+      "expected_return": 0.01,
+      "expected_return_se": 0.01
+    },
+    "M05-A5": {
+      "losses": [
+        "0",
+        "10",
+        "20",
+        "30"
+      ],
+      "alpha": "0.625",
+      "tail_average_4dp": "26.6667"
+    },
+    "M08-A3": {
+      "depth": "5",
+      "requested": [
+        "4",
+        "4"
+      ],
+      "fills": [
+        "4",
+        "1"
+      ],
+      "total_unfilled": "3",
+      "remaining_depth": "0"
+    }
+  }
+}

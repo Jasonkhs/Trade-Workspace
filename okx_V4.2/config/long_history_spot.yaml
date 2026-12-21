@@ -1,0 +1,3 @@
+universe:
+  instruments: [BTC-USDT, ETH-USDT, SOL-USDT, XRP-USDT]
+  bar: 1H

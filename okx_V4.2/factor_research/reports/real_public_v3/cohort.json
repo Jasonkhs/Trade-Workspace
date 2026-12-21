@@ -1,0 +1,269 @@
+{
+  "archive_symbols_sha256": "c54a7119d5c1d23516c24f989760f37d1e5366b77c21e3821993be4646c48186",
+  "as_of": "2022-12-31",
+  "benchmark": "BTCUSDT",
+  "benchmark_extra": false,
+  "cohort_id": "liq_adv_2022-09_2022-12_top30",
+  "exclusions": {
+    "coverage": "需 4 个月 key 全覆盖（暖启动≥90天）",
+    "identity": {
+      "LUNA2USDT": "LUNA2 为过渡 symbol，与 LUNAUSDT 存在同一资产双记录",
+      "LUNAUSDT": "旧 LUNA（后更名 LUNC）与 Terra 2.0 LUNA 共用 symbol，归档序列跨 rename"
+    },
+    "non_standard": "1000*/1000000*/1M* 乘数合约与稳定币标的",
+    "note": "静态 cohort：后续退市者保留，不补新人；不是全市场动态 top100"
+  },
+  "generated_at": "2026-11-27T08:22:43+00:00",
+  "n_archive_symbols": 883,
+  "n_eligible": 139,
+  "rule": "uma archive full enumeration; standard USDT perp only; 4 monthly keys present; 2022-12 quote_volume top30; benchmark added outside the pool; no future-performance ranking",
+  "selected": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "DOGEUSDT",
+    "BNBUSDT",
+    "XRPUSDT",
+    "LTCUSDT",
+    "SOLUSDT",
+    "AXSUSDT",
+    "MASKUSDT",
+    "MATICUSDT",
+    "APEUSDT",
+    "LINKUSDT",
+    "CHZUSDT",
+    "BNXUSDT",
+    "FTMUSDT",
+    "DYDXUSDT",
+    "ETCUSDT",
+    "ADAUSDT",
+    "WAVESUSDT",
+    "OCEANUSDT",
+    "EOSUSDT",
+    "DOTUSDT",
+    "OPUSDT",
+    "FILUSDT",
+    "RENUSDT",
+    "BANDUSDT",
+    "NEARUSDT",
+    "AVAXUSDT",
+    "RLCUSDT",
+    "GMTUSDT"
+  ],
+  "stats": {
+    "ADAUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 4249625800.5846,
+      "months": 4,
+      "status": "ok",
+      "symbol": "ADAUSDT"
+    },
+    "APEUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 6807995029.312,
+      "months": 4,
+      "status": "ok",
+      "symbol": "APEUSDT"
+    },
+    "AVAXUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 3002509754.1819997,
+      "months": 4,
+      "status": "ok",
+      "symbol": "AVAXUSDT"
+    },
+    "AXSUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 8628873628.004,
+      "months": 4,
+      "status": "ok",
+      "symbol": "AXSUSDT"
+    },
+    "BANDUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 3022216848.4025903,
+      "months": 4,
+      "status": "ok",
+      "symbol": "BANDUSDT"
+    },
+    "BNBUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 18850988547.92747,
+      "months": 4,
+      "status": "ok",
+      "symbol": "BNBUSDT"
+    },
+    "BNXUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 4831711278.870999,
+      "months": 4,
+      "status": "ok",
+      "symbol": "BNXUSDT"
+    },
+    "BTCUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 165173514539.5658,
+      "months": 4,
+      "status": "ok",
+      "symbol": "BTCUSDT"
+    },
+    "CHZUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 5219967032.88692,
+      "months": 4,
+      "status": "ok",
+      "symbol": "CHZUSDT"
+    },
+    "DOGEUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 22895872086.667786,
+      "months": 4,
+      "status": "ok",
+      "symbol": "DOGEUSDT"
+    },
+    "DOTUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 3371498406.5658,
+      "months": 4,
+      "status": "ok",
+      "symbol": "DOTUSDT"
+    },
+    "DYDXUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 4748825259.0307,
+      "months": 4,
+      "status": "ok",
+      "symbol": "DYDXUSDT"
+    },
+    "EOSUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 3676295425.492201,
+      "months": 4,
+      "status": "ok",
+      "symbol": "EOSUSDT"
+    },
+    "ETCUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 4513884895.54383,
+      "months": 4,
+      "status": "ok",
+      "symbol": "ETCUSDT"
+    },
+    "ETHUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 150335190823.15695,
+      "months": 4,
+      "status": "ok",
+      "symbol": "ETHUSDT"
+    },
+    "FILUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 3142650355.521899,
+      "months": 4,
+      "status": "ok",
+      "symbol": "FILUSDT"
+    },
+    "FTMUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 4776761980.1854,
+      "months": 4,
+      "status": "ok",
+      "symbol": "FTMUSDT"
+    },
+    "GMTUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 2691026192.5381,
+      "months": 4,
+      "status": "ok",
+      "symbol": "GMTUSDT"
+    },
+    "LINKUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 6611643718.189288,
+      "months": 4,
+      "status": "ok",
+      "symbol": "LINKUSDT"
+    },
+    "LTCUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 10749517548.291021,
+      "months": 4,
+      "status": "ok",
+      "symbol": "LTCUSDT"
+    },
+    "MASKUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 7826906756.003,
+      "months": 4,
+      "status": "ok",
+      "symbol": "MASKUSDT"
+    },
+    "MATICUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 7760609189.310599,
+      "months": 4,
+      "status": "ok",
+      "symbol": "MATICUSDT"
+    },
+    "NEARUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 3008707181.5166,
+      "months": 4,
+      "status": "ok",
+      "symbol": "NEARUSDT"
+    },
+    "OCEANUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 4016315796.3086705,
+      "months": 4,
+      "status": "ok",
+      "symbol": "OCEANUSDT"
+    },
+    "OPUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 3229824455.43554,
+      "months": 4,
+      "status": "ok",
+      "symbol": "OPUSDT"
+    },
+    "RENUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 3070289977.3920302,
+      "months": 4,
+      "status": "ok",
+      "symbol": "RENUSDT"
+    },
+    "RLCUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 2870788817.4373393,
+      "months": 4,
+      "status": "ok",
+      "symbol": "RLCUSDT"
+    },
+    "SOLUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 9236063127.963,
+      "months": 4,
+      "status": "ok",
+      "symbol": "SOLUSDT"
+    },
+    "WAVESUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 4225266743.5067697,
+      "months": 4,
+      "status": "ok",
+      "symbol": "WAVESUSDT"
+    },
+    "XRPUSDT": {
+      "dec_days": 31,
+      "dec_quote_usd": 12736110997.624352,
+      "months": 4,
+      "status": "ok",
+      "symbol": "XRPUSDT"
+    }
+  },
+  "top_n": 30,
+  "window": {
+    "end": "2022-12",
+    "start": "2022-09"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "train_start": "2020-01-01",
+  "train_end": "2020-12-31",
+  "valid_end": "2021-03-31",
+  "test_end": "2021-06-30",
+  "provider": "offline",
+  "horizon": 10,
+  "budget": 24,
+  "top_k": 8,
+  "max_steps": 3,
+  "patience": 2,
+  "rounds": 160,
+  "early_stopping": 30,
+  "execution_lag": 0,
+  "runs": 1
+}

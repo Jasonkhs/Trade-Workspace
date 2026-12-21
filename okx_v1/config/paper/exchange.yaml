@@ -1,0 +1,20 @@
+exchange:
+  id: okx
+  demo: true
+  api_base_url: https://www.okx.com
+  request_timeout_seconds: 15
+  api_key_env: OKX_API_KEY
+  api_secret_env: OKX_API_SECRET
+  passphrase_env: OKX_PASSPHRASE
+  margin_mode: isolated
+  position_mode: net  # net or long_short; must match OKX account setting
+  require_demo_header: true
+  allow_live_orders: false
+execution:
+  market_order_type: market
+  require_exchange_native_stop: true
+  stop_order_type: conditional
+  reject_if_no_instrument_metadata: true
+  reject_if_size_below_minimum: true
+  timeout_policy: query_by_clOrdId_then_block
+  unknown_order_blocks_new_entries: true

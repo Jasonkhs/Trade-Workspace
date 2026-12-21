@@ -1,0 +1,20 @@
+{
+  "n_symbols": 30,
+  "n_price_rows": 35819,
+  "date_min": "2022-09-02 00:00:00+00:00",
+  "date_max": "2026-01-01 00:00:00+00:00",
+  "n_funding_rows": 105192,
+  "n_delisted": 2,
+  "n_gap_symbols": 1,
+  "n_bad_ohlc": 0,
+  "empty_market": true,
+  "empty_unlocks": true,
+  "execution_after_available": true,
+  "execution_delay_days_hint": 2,
+  "strictly_later_than_signal": true,
+  "terminal_truncated_symbols": [
+    "EOSUSDT",
+    "MATICUSDT"
+  ],
+  "terminal_note": "序列早于样本末端结束的 symbol 按最后 close 结算（保守）；可能是改名/迁移（如 MATIC->POL、EOS->A），未纳入后继合约"
+}

@@ -1,0 +1,132 @@
+{
+  "scope": "F02 · 已见开发数据。按收盘后 60 秒可得估计，未使用实录报价或账户。",
+  "inputs": {
+    "quant-data-engine/research.sqlite3": "c7a93ee00034ee54f7000c33243b43d8f861b4517e5b8031c677fa0265074196",
+    "okx_v1/data/2026-11-17/spot_1200d_1H/BTC-USDT_1H.csv": "10cc59fb11c7b8cc0053ad1e8e547244a1ec07ad000cb4094366dc9e33797efe",
+    "okx_v1/data/2026-11-17/requested_1H/BTC-USDT-SWAP_1H.csv": "fd0f035836c4553e826ede5d614c04d3209943bd23810e6df0173393de9661b3"
+  },
+  "manifest": {
+    "source_ids": [
+      "okx_workspace_archive"
+    ],
+    "products": [
+      "BTC-USDT",
+      "BTC-USDT-SWAP"
+    ],
+    "market_types": [
+      "perpetual",
+      "spot"
+    ],
+    "price_types": [
+      "trade"
+    ],
+    "availability_basis": [
+      "estimated"
+    ],
+    "timestamp_units": [
+      "ISO-8601"
+    ],
+    "timezone": "UTC",
+    "price_unit": "USDT/BTC",
+    "quantity_units": {
+      "BTC-USDT": "BTC",
+      "BTC-USDT-SWAP": "contracts"
+    },
+    "first_event": "2026-08-19T00:00:00.000000Z",
+    "last_event": "2026-08-25T23:00:00.000000Z",
+    "records": 336,
+    "revisions": [
+      1
+    ],
+    "file_hashes": [],
+    "slice_hash": "a90985d40a807c841d25203e7438c3e88d1914af7733fe1c94af5e993f03a7c5"
+  },
+  "batch": {
+    "batch_id": "c2568cf0b6e976fbdd6ed55d416a533bcffad71ffe007a1318b4759e4479083c",
+    "counts": {
+      "published": 336
+    },
+    "replayed": false
+  },
+  "as_of": "2026-08-26T00:01:00+00:00",
+  "verified_rows": 336,
+  "verified_columns": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "without_estimates": 0,
+  "replay_unchanged": true,
+  "market": {
+    "status": "NO_NEW_DECISION",
+    "reasons": [
+      "BTC-USDT:last_price:MISSING",
+      "BTC-USDT:bid_price:MISSING",
+      "BTC-USDT:ask_price:MISSING",
+      "BTC-USDT:mark_price:MISSING",
+      "BTC-USDT-SWAP:last_price:MISSING",
+      "BTC-USDT-SWAP:bid_price:MISSING",
+      "BTC-USDT-SWAP:ask_price:MISSING",
+      "BTC-USDT-SWAP:mark_price:MISSING"
+    ]
+  },
+  "risk": {
+    "risk": {
+      "horizon": "1h",
+      "instrument_ids": [
+        "BTC-USDT",
+        "BTC-USDT-SWAP"
+      ],
+      "volatility": [
+        0.0055336720678997075,
+        0.005540698616676391
+      ],
+      "covariance": [
+        [
+          3.062152655505343e-05,
+          3.065632852644529e-05
+        ],
+        [
+          3.065632852644529e-05,
+          3.069934116083967e-05
+        ]
+      ],
+      "es_alpha": 0.95,
+      "expected_shortfall": 0.01015236315754735,
+      "estimation_window": 48,
+      "effective_sample_size": 48,
+      "missing_ratio": 0.0,
+      "estimator": "sample-covariance/equal-weight-hourly-ES-loss-ratio",
+      "shrinkage_params": {},
+      "risk_version": "common-sample-v1",
+      "schema_version": "1.0",
+      "as_of": "2026-08-26T00:01:00.000000Z",
+      "generated_at": "2026-08-26T00:01:00.000000Z",
+      "available_at": "2026-08-26T00:01:00.000000Z",
+      "valid_until": "2026-08-26T00:02:00.000000Z",
+      "source_versions": {
+        "inputs": "495e1de92f4a14484d3c31278d842a0efc1f8de25be3f9c1eaa1f5259f215614",
+        "config": "a8ab69ec7b5e3a5164e42280d89186d5031595c883137b772c9e9da3188f8571",
+        "engine": "m02-v5.0"
+      },
+      "quality_status": "valid"
+    },
+    "snapshot_id": "b1ad9037313d30604e7a0b8abef2952ff2a88ab56b5d4896f7f77d1e3dd3aa77",
+    "reasons": [],
+    "status": "READY"
+  },
+  "covariance_reference": [
+    [
+      3.062152655505343e-05,
+      3.065632852644529e-05
+    ],
+    [
+      3.065632852644529e-05,
+      3.069934116083967e-05
+    ]
+  ],
+  "max_absolute_error": 0.0,
+  "original_hashes_unchanged": true
+}

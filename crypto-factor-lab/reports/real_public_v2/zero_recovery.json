@@ -1,0 +1,79 @@
+{
+  "settlements": [
+    {
+      "date": "2024-06-13",
+      "symbol": "WAVESUSDT",
+      "units": 25429.87162499979,
+      "last_close": 1.3355,
+      "price": 0.0,
+      "recovery_mode": "zero",
+      "cost_usd": 0.0,
+      "settlement_pnl_usd": -33961.59355518722
+    },
+    {
+      "date": "2024-06-27",
+      "symbol": "OCEANUSDT",
+      "units": 45624.84895264489,
+      "last_close": 0.707,
+      "price": 0.0,
+      "recovery_mode": "zero",
+      "cost_usd": 0.0,
+      "settlement_pnl_usd": -32256.768209519934
+    },
+    {
+      "date": "2024-09-06",
+      "symbol": "MATICUSDT",
+      "units": -27152.515366220345,
+      "last_close": 0.3846,
+      "price": 0.0,
+      "recovery_mode": "zero",
+      "cost_usd": 0.0,
+      "settlement_pnl_usd": 10442.857409848344
+    },
+    {
+      "date": "2024-12-05",
+      "symbol": "RENUSDT",
+      "units": 1107077.359059169,
+      "last_close": 0.048,
+      "price": 0.0,
+      "recovery_mode": "zero",
+      "cost_usd": 0.0,
+      "settlement_pnl_usd": -53139.713234840114
+    },
+    {
+      "date": "2025-01-08",
+      "symbol": "FTMUSDT",
+      "units": -6687.852120685269,
+      "last_close": 0.7702,
+      "price": 0.0,
+      "recovery_mode": "zero",
+      "cost_usd": 0.0,
+      "settlement_pnl_usd": 5150.983703351794
+    },
+    {
+      "date": "2025-03-19",
+      "symbol": "BNXUSDT",
+      "units": -4062.823390684158,
+      "last_close": 2.0,
+      "price": 0.0,
+      "recovery_mode": "zero",
+      "cost_usd": 0.0,
+      "settlement_pnl_usd": 8125.646781368316
+    },
+    {
+      "date": "2025-05-23",
+      "symbol": "EOSUSDT",
+      "units": -19747.72039796773,
+      "last_close": 0.746,
+      "price": 0.0,
+      "recovery_mode": "zero",
+      "cost_usd": 0.0,
+      "settlement_pnl_usd": 14731.799416883925
+    }
+  ],
+  "n_settlements": 7,
+  "base_oos_return": -0.1438916936011172,
+  "zero_oos_return": -0.09899078079567492,
+  "oos_delta": 0.044900912805442283,
+  "assumption": "zero 场景只改退市结算价，不改信号/成本；结算发生在末根 bar 次日缺价时，空头在零回收下为正收益"
+}

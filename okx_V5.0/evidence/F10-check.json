@@ -1,0 +1,397 @@
+{
+  "scope": "逐条对比运行归属、生产方与消费方记录的值和指纹，未观测项不计一致。不替代业务原件、独立签字或授权。",
+  "cases": {
+    "main": {
+      "run_id": "b60c589c74534a61bfdfed0116e223c0",
+      "status": {
+        "consistent": 38,
+        "not_observed": 1
+      },
+      "unobserved": [
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "again": {
+      "run_id": "e2f24f89eaed4e62909b5ec0d201a7a1",
+      "status": {
+        "consistent": 38,
+        "not_observed": 1
+      },
+      "unobserved": [
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "resumed": {
+      "run_id": "cd42f232c0514444bc7ccf1cde8e2d6f",
+      "status": {
+        "consistent": 38,
+        "not_observed": 1
+      },
+      "unobserved": [
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "paper": {
+      "run_id": "adc4d3489979400c8c4a197c8a9b48e4",
+      "status": {
+        "consistent": 38,
+        "not_observed": 1
+      },
+      "unobserved": [
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "shadow": {
+      "run_id": "834b7f54d11044938f2162be4a1a7520",
+      "status": {
+        "consistent": 35,
+        "not_observed": 4
+      },
+      "unobserved": [
+        {
+          "item": "RiskDecision",
+          "decision": "D1"
+        },
+        {
+          "item": "OrderIntent",
+          "decision": "D1"
+        },
+        {
+          "item": "RiskDecision",
+          "decision": "D2"
+        },
+        {
+          "item": "OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "reject": {
+      "run_id": "3dc863bd824d48919b529da2f59d18de",
+      "status": {
+        "consistent": 35,
+        "not_observed": 4
+      },
+      "unobserved": [
+        {
+          "item": "RiskDecision",
+          "decision": "D1"
+        },
+        {
+          "item": "OrderIntent",
+          "decision": "D1"
+        },
+        {
+          "item": "RiskDecision",
+          "decision": "D2"
+        },
+        {
+          "item": "OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "timeout": {
+      "run_id": "eecb2bf868d34e0d96649e19faabe1fb",
+      "status": {
+        "consistent": 38,
+        "not_observed": 1
+      },
+      "unobserved": [
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "duplicate": {
+      "run_id": "de353946d43945239f34e3f0748b0fac",
+      "status": {
+        "consistent": 38,
+        "not_observed": 1
+      },
+      "unobserved": [
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "revision": {
+      "run_id": "6f0320d5797b4f53bdaef0538fc5657a",
+      "status": {
+        "consistent": 38,
+        "not_observed": 1
+      },
+      "unobserved": [
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "changed-account": {
+      "run_id": "a7a20c5127c54084b0fbe48434f6fd93",
+      "status": {
+        "consistent": 37,
+        "not_observed": 2
+      },
+      "unobserved": [
+        {
+          "item": "OrderIntent",
+          "decision": "D1"
+        },
+        {
+          "item": "OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "missing-fill": {
+      "run_id": "b9bd2998f02048bc90a813c79799f111",
+      "status": {
+        "consistent": 36,
+        "not_observed": 1,
+        "different": 2
+      },
+      "unobserved": [
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": [
+        "fills",
+        "query_delivery"
+      ]
+    },
+    "no-quote": {
+      "run_id": "5051656e7a3f4ee0b8fead8b6d56b1d6",
+      "status": {
+        "consistent": 25,
+        "not_observed": 10
+      },
+      "unobserved": [
+        {
+          "item": "StrategySignal",
+          "decision": "D1"
+        },
+        {
+          "item": "ForecastBundle",
+          "decision": "D1"
+        },
+        {
+          "item": "FeatureSnapshot",
+          "decision": "D1"
+        },
+        {
+          "item": "StrategySignal",
+          "decision": "D1"
+        },
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D1"
+        },
+        {
+          "item": "StrategySignal",
+          "decision": "D2"
+        },
+        {
+          "item": "ForecastBundle",
+          "decision": "D2"
+        },
+        {
+          "item": "FeatureSnapshot",
+          "decision": "D2"
+        },
+        {
+          "item": "StrategySignal",
+          "decision": "D2"
+        },
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "protection-gap": {
+      "run_id": "80e9577bd7804d72b75d87d5e7f72f48",
+      "status": {
+        "consistent": 38,
+        "not_observed": 1
+      },
+      "unobserved": [
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "funding-sign": {
+      "run_id": "03f520e1730e44cf889bb4824af2fcd4",
+      "status": {
+        "consistent": 36,
+        "not_observed": 1,
+        "different": 2
+      },
+      "unobserved": [
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": [
+        "funding",
+        "collateral"
+      ]
+    },
+    "heartbeat-loss": {
+      "run_id": "48917595f2d240b2b7df2924bc3accce",
+      "status": {
+        "consistent": 36,
+        "not_observed": 3
+      },
+      "unobserved": [
+        {
+          "item": "OrderIntent",
+          "decision": "D1"
+        },
+        {
+          "item": "RiskDecision",
+          "decision": "D2"
+        },
+        {
+          "item": "OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "clock-drift": {
+      "run_id": "44d71508e1484e4fa86965b2f6df1ef0",
+      "status": {
+        "consistent": 35,
+        "not_observed": 4
+      },
+      "unobserved": [
+        {
+          "item": "RiskDecision",
+          "decision": "D1"
+        },
+        {
+          "item": "OrderIntent",
+          "decision": "D1"
+        },
+        {
+          "item": "RiskDecision",
+          "decision": "D2"
+        },
+        {
+          "item": "OrderIntent",
+          "decision": "D2"
+        }
+      ],
+      "different": []
+    },
+    "venue-reject": {
+      "run_id": "2d248f75b9f74bf9bb970eb350ea1d94",
+      "status": {
+        "consistent": 39
+      },
+      "unobserved": [],
+      "different": []
+    },
+    "multi": {
+      "run_id": "42b8181fd46447789a6deb2b0df5731c",
+      "status": {
+        "consistent": 76,
+        "not_observed": 6
+      },
+      "unobserved": [
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D4"
+        },
+        {
+          "item": "StrategySignal",
+          "decision": "D5"
+        },
+        {
+          "item": "ForecastBundle",
+          "decision": "D5"
+        },
+        {
+          "item": "FeatureSnapshot",
+          "decision": "D5"
+        },
+        {
+          "item": "StrategySignal",
+          "decision": "D5"
+        },
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D5"
+        }
+      ],
+      "different": []
+    },
+    "multi-resumed": {
+      "run_id": "37a5166ba6f34243a559e9ae71bcb3c8",
+      "status": {
+        "consistent": 76,
+        "not_observed": 6
+      },
+      "unobserved": [
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D4"
+        },
+        {
+          "item": "StrategySignal",
+          "decision": "D5"
+        },
+        {
+          "item": "ForecastBundle",
+          "decision": "D5"
+        },
+        {
+          "item": "FeatureSnapshot",
+          "decision": "D5"
+        },
+        {
+          "item": "StrategySignal",
+          "decision": "D5"
+        },
+        {
+          "item": "TargetPortfolio+OrderIntent",
+          "decision": "D5"
+        }
+      ],
+      "different": []
+    }
+  }
+}

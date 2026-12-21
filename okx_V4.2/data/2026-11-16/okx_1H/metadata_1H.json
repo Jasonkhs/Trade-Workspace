@@ -1,0 +1,232 @@
+{
+  "source": "OKX V5 public API",
+  "candles_endpoint": "/api/v5/market/history-candles",
+  "funding_endpoint": "/api/v5/public/funding-rate-history",
+  "bar": "1H",
+  "interval_ms": 3600000,
+  "window_start_inclusive_utc": "2024-11-16T00:03:02.506000+00:00",
+  "window_end_exclusive_utc": "2026-11-16T00:03:02.506000+00:00",
+  "fetched_at_utc": "2026-11-16T00:07:02.566595+00:00",
+  "candle_timestamp_semantics": "UTC millisecond candle open time",
+  "candle_volume_semantics": "OKX vol field; contracts for derivatives",
+  "funding_stats": {
+    "BTC-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787040000000,
+      "last_funding_time": 1794787200000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "ETH-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787040000000,
+      "last_funding_time": 1794787200000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "SOL-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787040000000,
+      "last_funding_time": 1794787200000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "XRP-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787040000000,
+      "last_funding_time": 1794787200000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "DOGE-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787040000000,
+      "last_funding_time": 1794787200000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    }
+  },
+  "instruments": {
+    "BTC-USDT-SWAP": {
+      "rows": 17519,
+      "first_ts": 1731718800000,
+      "last_ts": 1794783600000
+    },
+    "ETH-USDT-SWAP": {
+      "rows": 17519,
+      "first_ts": 1731718800000,
+      "last_ts": 1794783600000
+    },
+    "SOL-USDT-SWAP": {
+      "rows": 17519,
+      "first_ts": 1731718800000,
+      "last_ts": 1794783600000
+    },
+    "XRP-USDT-SWAP": {
+      "rows": 17519,
+      "first_ts": 1731718800000,
+      "last_ts": 1794783600000
+    },
+    "DOGE-USDT-SWAP": {
+      "rows": 17519,
+      "first_ts": 1731718800000,
+      "last_ts": 1794783600000
+    }
+  },
+  "aligned_timestamps": 17519,
+  "aligned_start_utc": "2024-11-16T01:00:00+00:00",
+  "aligned_end_utc": "2026-11-16T00:00:00+00:00",
+  "alignment_policy": "strict continuous series; exact common timestamp intersection; no fill",
+  "aligned_panel_schema": [
+    "ts",
+    "instId",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "aligned_last_bar_open_utc": "2026-11-15T23:00:00+00:00",
+  "artifacts": [
+    {
+      "file": "aligned_1H.csv",
+      "rows": 87595,
+      "bytes": 6025546,
+      "sha256": "2d1d8955a1cfa97d8e87c2b075ddb318b10d1a55d8c9660f87aacf698c28150f",
+      "columns": [
+        "ts",
+        "instId",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "BTC-USDT-SWAP_1H.csv",
+      "rows": 17519,
+      "bytes": 1014963,
+      "sha256": "c434126d4f59939f7d8907937b38c69b349f4dd6b3d9b315eb2e45b4fcd5637c",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "DOGE-USDT-SWAP_1H.csv",
+      "rows": 17519,
+      "bytes": 980777,
+      "sha256": "fcee4ffdaa3045c9902b11ebec58ca9995a1bf8429b0a22e2129e0b67eab76a6",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "ETH-USDT-SWAP_1H.csv",
+      "rows": 17519,
+      "bytes": 989577,
+      "sha256": "2987a4226469b327486e62af49cd07101a2e115f05cc4160ac6039ef3feb4d6c",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "funding_BTC-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 16643,
+      "sha256": "c635dbd295d9ab98a7dcef7afe80d2a495ef8ffd300a5642297e6bf9a8c11783",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_DOGE-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 15729,
+      "sha256": "63d79119af1f5923be1ad4468191a7e32aa3dc617b37337084c019a766aab0f6",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_ETH-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 17071,
+      "sha256": "004e20e17822fcff7ec26b5a532acb3c0e92eaa8234bc59027a7ca83ec8cb612",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_SOL-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 16587,
+      "sha256": "6259fd4ab2dd493fda5cf63f904e3e0028f883039c0d267dd29053b19439e61c",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_XRP-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 15927,
+      "sha256": "af02106223571fec78c7f264637d33b0bac3a85545dbb39db39769c443165c32",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "SOL-USDT-SWAP_1H.csv",
+      "rows": 17519,
+      "bytes": 897482,
+      "sha256": "06cf3a9dbd0a6cc5b8209e8f733dfc71329632f6d9a48935697b96e7545609ee",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "XRP-USDT-SWAP_1H.csv",
+      "rows": 17519,
+      "bytes": 899015,
+      "sha256": "16fdc6d329f034a47163d24e1046708d5a0f0b1bae2cf7d7af2bb5736a3806b3",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    }
+  ]
+}

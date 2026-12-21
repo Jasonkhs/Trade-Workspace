@@ -1,0 +1,175 @@
+{
+  "format": "v5.replay/1",
+  "label": "多轮现货与永续 · 两档买入/退出/空头保护",
+  "initial": {
+    "cash": "1000",
+    "collateral": "1000",
+    "multiplier": "0.001",
+    "leverage": 5,
+    "maintenance_rate": "0.005",
+    "fee_rate": "0.001",
+    "marks": {
+      "BTC-USDT-SWAP": "50000",
+      "BTC-USDT": "50000"
+    },
+    "protection_enabled": true
+  },
+  "execution": {
+    "arrival_delay_ms": 1000,
+    "acknowledgment_ms": 1000
+  },
+  "rounds": [
+    {
+      "close_time": "2026-01-01T07:00:00Z",
+      "instrument_id": "BTC-USDT",
+      "price": "50000",
+      "stop_price": "49000",
+      "direction": 1,
+      "demand": "0.004"
+    },
+    {
+      "close_time": "2026-01-01T08:00:00Z",
+      "instrument_id": "BTC-USDT",
+      "price": "50600",
+      "stop_price": null,
+      "direction": 0,
+      "demand": "0"
+    },
+    {
+      "close_time": "2026-01-01T09:00:00Z",
+      "instrument_id": "BTC-USDT-SWAP",
+      "price": "50200",
+      "stop_price": "51100",
+      "direction": -1,
+      "demand": "-3",
+      "expected_return": -0.002
+    },
+    {
+      "close_time": "2026-01-01T10:00:00Z",
+      "instrument_id": "BTC-USDT-SWAP",
+      "price": "51200",
+      "stop_price": null,
+      "direction": 0,
+      "demand": "0"
+    },
+    {
+      "close_time": "2026-01-01T11:00:00Z",
+      "instrument_id": "BTC-USDT-SWAP",
+      "price": "51000",
+      "stop_price": null,
+      "direction": 0,
+      "demand": "0",
+      "mode": "missing"
+    }
+  ],
+  "actions": [],
+  "events": [
+    {
+      "at": "2026-01-01T07:00:15Z",
+      "kind": "quote",
+      "instrument_id": "BTC-USDT",
+      "version": "S1",
+      "valid_until": "2026-01-01T07:00:25Z",
+      "asks": [
+        [
+          "49998",
+          "0.002"
+        ],
+        [
+          "50000",
+          "0.005"
+        ]
+      ],
+      "bids": [
+        [
+          "49997",
+          "0.02"
+        ]
+      ]
+    },
+    {
+      "at": "2026-01-01T07:00:16Z",
+      "kind": "match",
+      "quantity": "0.002",
+      "order": 1
+    },
+    {
+      "at": "2026-01-01T07:00:17Z",
+      "kind": "match",
+      "order": 1
+    },
+    {
+      "at": "2026-01-01T08:00:00Z",
+      "kind": "mark",
+      "instrument_id": "BTC-USDT",
+      "price": "50600"
+    },
+    {
+      "at": "2026-01-01T08:00:15Z",
+      "kind": "quote",
+      "instrument_id": "BTC-USDT",
+      "version": "S2",
+      "valid_until": "2026-01-01T08:00:25Z",
+      "asks": [
+        [
+          "50620",
+          "0.02"
+        ]
+      ],
+      "bids": [
+        [
+          "50600",
+          "0.01"
+        ]
+      ]
+    },
+    {
+      "at": "2026-01-01T08:00:16Z",
+      "kind": "match",
+      "order": 2
+    },
+    {
+      "at": "2026-01-01T09:00:00Z",
+      "kind": "mark",
+      "instrument_id": "BTC-USDT-SWAP",
+      "price": "50200"
+    },
+    {
+      "at": "2026-01-01T09:00:15Z",
+      "kind": "quote",
+      "instrument_id": "BTC-USDT-SWAP",
+      "version": "P1",
+      "valid_until": "2026-01-01T09:00:25Z",
+      "asks": [
+        [
+          "50202",
+          "10"
+        ]
+      ],
+      "bids": [
+        [
+          "50200",
+          "10"
+        ]
+      ]
+    },
+    {
+      "at": "2026-01-01T09:00:16Z",
+      "kind": "match",
+      "order": 3
+    },
+    {
+      "at": "2026-01-01T10:00:00Z",
+      "kind": "mark",
+      "instrument_id": "BTC-USDT-SWAP",
+      "price": "51200",
+      "execution_price": "51210"
+    },
+    {
+      "at": "2026-01-01T11:00:00Z",
+      "kind": "mark",
+      "instrument_id": "BTC-USDT-SWAP",
+      "price": "51000"
+    }
+  ]
+}

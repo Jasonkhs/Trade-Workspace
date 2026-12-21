@@ -1,0 +1,48 @@
+{
+  "n_tried": 30,
+  "round": 2,
+  "no_progress": 2,
+  "feedback": [
+    {
+      "factor": "range_mean",
+      "outcome": "drop",
+      "stage": "engine",
+      "reasons": [
+        "未通过硬闸门，停止该分支"
+      ]
+    },
+    {
+      "factor": "price_position",
+      "outcome": "drop",
+      "stage": "engine",
+      "reasons": [
+        "未通过硬闸门，停止该分支"
+      ]
+    },
+    {
+      "factor": "funding_change",
+      "outcome": "drop",
+      "stage": "engine",
+      "reasons": [
+        "未通过硬闸门，停止该分支"
+      ]
+    },
+    {
+      "factor": "flow_stability",
+      "outcome": "drop",
+      "stage": "engine",
+      "reasons": [
+        "未通过硬闸门，停止该分支"
+      ]
+    },
+    {
+      "factor": "liquidity_shock",
+      "outcome": "drop",
+      "stage": "engine",
+      "reasons": [
+        "未通过硬闸门，停止该分支"
+      ]
+    }
+  ],
+  "stop_reason": "patience"
+}

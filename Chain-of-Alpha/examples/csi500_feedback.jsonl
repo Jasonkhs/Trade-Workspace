@@ -1,0 +1,12 @@
+{"factor_name":"十日反转","factor_expression":"Sub(1,Div($close,Ref($close,10)))","description":"同一股票池中比较过去十个交易日的跌幅，检验短期价格压力缓解后的相对表现。"}
+{"factor_name":"标准化均价回归","factor_expression":"Div(Sub(Mean($close,10),$close),Std($close,10))","description":"比较各股票相对十日均价的偏离，用各自的价格波动统一尺度。","reason":"首个公式稳定性刚过筛选线。改用十日均价和标准差，减少单个起点价格及股票波动差异的影响。"}
+{"factor_name":"平滑回归与量能","factor_expression":"Mul(Mean(Div(Sub(Mean($close,10),$close),Std($close,10)),3),Div(Mean($amount,20),Mean($amount,5)))","description":"对标准化偏离做三日平均，让近期成交额相对回落的股票获得更大的偏离权重。","reason":"上一版本的换手从约 0.68 增至 1.05，先平滑，再用量能变化区分持续抛压和交易降温。"}
+{"factor_name":"月内低波动","factor_expression":"Sub(0,Std(Div($close,Ref($close,1)),20))","description":"前两条有效公式都依赖价格方向。这里改用过去二十日的日收益波动，检验低波动股票的相对表现。"}
+{"factor_name":"窄幅交易","factor_expression":"Sub(0,Mean(Div(Sub($high,$low),$close),20))","description":"以日内最高最低价的差相对收盘价度量振幅，比较一个月内的平均振幅。","reason":"收盘间波动本身通过筛选，改用日内振幅测试跳空以外的价格不确定性是否提供独立信息。"}
+{"factor_name":"相对振幅收缩","factor_expression":"Div(Mean(Div(Sub($high,$low),$close),40),Mean(Div(Sub($high,$low),$close),5))","description":"比较近五日和过去四十日的振幅，近期相对收缩时得分较高。","reason":"绝对振幅与收盘波动太像，多样性仅 0.13。改看每只股票相对自身基线的变化。"}
+{"factor_name":"成交降温","factor_expression":"Div(Mean($amount,20),Mean($amount,5))","description":"前两组主要依赖价格，单独比较二十日和五日成交金额，检验近期交易降温后的相对表现。"}
+{"factor_name":"成交额稳定度","factor_expression":"Sub(0,Div(Std($amount,20),Mean($amount,20)))","description":"按过去一个月成交金额的相对波动从小到大选股。","reason":"前一版本的稳定性为 0.153。把两段窗口的比值改成单个窗口的相对离散度，检验成交是否持续平稳。"}
+{"factor_name":"成交额日间稳定度","factor_expression":"Sub(0,Mean(Abs(Log(Div($amount,Ref($amount,1)))),20))","description":"比较相邻两天成交额之比的对数绝对值，平滑衡量交易活跃程度跳变。","reason":"相对离散度通过四个门槛，但也会把缓慢趋势当成波动。用相邻日差异区分趋势和突变。"}
+{"factor_name":"收盘相对均价折让","factor_expression":"Mean(Sub(1,Div($close,$vwap)),5)","description":"成交金额的波动已在候选池中。转而检验过去五日收盘价相对当日成交均价持续偏低时的反转。"}
+{"factor_name":"折让持续性","factor_expression":"Div(Sum(Sub($vwap,$close),15),Sum(Abs(Sub($vwap,$close)),15))","description":"对十五日内收盘折让求和并除以全部偏离的绝对值之和，区分偏离方向是否持续。","reason":"五日均值虽合格，换手仍约 0.91。延长观察窗口并按偏离总量缩放，检验换手能否下降。"}
+{"factor_name":"相对放量日折让","factor_expression":"Mean(Mul(Sub(1,Div($close,$vwap)),Div($amount,Mean($amount,20))),10)","description":"按每日成交额与二十日均额之比加权，考察放量伴随收盘折让是否更具信息。","reason":"十五日版本的换手降到约 0.55，稳定性也降到 0.26。取十日观察窗口并用成交参与度调整日权重。"}

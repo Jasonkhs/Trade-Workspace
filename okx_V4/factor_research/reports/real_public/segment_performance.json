@@ -1,0 +1,18 @@
+{
+  "ledger": "reports\\real_public\\data\\backtest__optimized__equal__ledger.csv",
+  "segments": {
+    "train_2023": [
+      "2023-01-02",
+      "2023-12-31"
+    ],
+    "validation_2024": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "oos_2025": [
+      "2025-01-01",
+      "2026-01-01"
+    ]
+  },
+  "note": "equal 无参数训练，按冻结日期切片等价的 walk-forward 评估；OOS 为 2025 全年，未经任何参数选择"
+}

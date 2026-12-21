@@ -1,0 +1,20 @@
+Strategy: ema
+Data: synthetic mechanics sample (not market evidence)
+WARNING: no funding-rate data supplied; funding is omitted from this backtest.
+WARNING: terminal position remains open; no final liquidation fee/slippage is included.
+Bars: 4000
+observations: 4000
+total_return: 0.626805
+annualized_return: 1.902850
+annualized_sharpe: 5.763986
+annualized_sortino: 8.444084
+annualized_volatility: 0.187963
+max_drawdown: -0.075143
+calmar_ratio: 25.323163
+profit_factor_per_bar: 1.168039
+worst_bar_return: -0.007147
+best_bar_return: 0.006467
+win_rate: 0.528500
+mean_turnover_per_bar: 0.033750
+execution_cost_sum: 0.094500
+funding_cost_sum: 0.000000

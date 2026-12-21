@@ -1,0 +1,8 @@
+# Shared dependencies for the root execution layer and nested research layer.
+# Keep in sync with okx_quant_v2_refactor/requirements.txt.
+numpy>=1.24
+pandas>=2.0
+requests>=2.31
+python-dotenv>=1.0
+PyYAML>=6.0
+pytest>=7.4

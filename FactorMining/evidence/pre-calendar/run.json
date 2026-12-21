@@ -1,0 +1,72 @@
+{
+  "protocol_version": 1,
+  "protocol_sha256": "8f0c0b95a288ae7b81719d427a1a4a6765d11bc9697e8f0c86ccf6c2a774a613",
+  "input_sha256": "fec87c0de03da8b3e14fb5474e3b0981e0b730be13cf004326575fb4642d8cf7",
+  "strategy": "dual",
+  "mock": true,
+  "research_only": true,
+  "kind": "crypto_pilot",
+  "data_dir": "data/crypto-pilot",
+  "fields": [
+    "close",
+    "funding_rate",
+    "high",
+    "low",
+    "open",
+    "quote_volume",
+    "taker_buy_ratio",
+    "volume"
+  ],
+  "first_bar": "2022-09-01 00:00:00",
+  "last_bar": "2024-06-30 00:00:00",
+  "bars": 669,
+  "instruments": 30,
+  "train": [
+    "2023-01-01",
+    "2023-12-31"
+  ],
+  "valid": [
+    "2024-01-01",
+    "2024-06-30"
+  ],
+  "loop": {
+    "factors_per_round": 5,
+    "optimize_per_round": 2,
+    "max_rewrites": 2,
+    "max_windows": 3,
+    "max_rounds": 5,
+    "target_accepted": 10,
+    "patience": 2,
+    "max_total_trials": 300,
+    "exec_timeout_sec": 60
+  },
+  "gates": {
+    "min_coverage": 0.6,
+    "min_train_rank_ic": 0.015,
+    "min_train_icir": 0.08,
+    "min_t_base": 2.5,
+    "fwer_alpha": 0.05,
+    "max_valid_ic_decay": 0.5,
+    "min_net_ann_return": 0.0,
+    "min_monotonicity": 0.6,
+    "max_abs_corr_with_library": 0.7
+  },
+  "backtest": {
+    "rebalance_bars": 1,
+    "n_groups": 5,
+    "fee_bps": 5,
+    "slippage_bps": 5,
+    "decay_horizons": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "winsor_q": 0.01
+  },
+  "reviews": [
+    "engine",
+    "deepseek",
+    "glm"
+  ]
+}

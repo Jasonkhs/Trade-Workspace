@@ -1,0 +1,5 @@
+D:\Work\Trade\Aeson-prompts-master\AI编程\代码规范\CodeGuidelines.md
+D:\Work\Trade\Aeson-prompts-master\AI编程\代码规范\CodeStyles.md
+D:\Work\Trade\Aeson-prompts-master\AI编程\全局提示词\ReliableCoding\ClaudeCode.md
+D:\Work\Trade\Aeson-prompts-master\AI编程\全局提示词\ReliableCoding\Codex.md
+D:\Work\Trade\Aeson-prompts-master\AI编程\全局提示词\ReliableCoding\GeminiCli.md

@@ -1,0 +1,43 @@
+{
+  "fingerprint": "81981c2106afd99e5fb129e45a45038232c3a0393c3066a8ca0afe6576ed3a68",
+  "instrument_ids": [
+    "BTC-USDT"
+  ],
+  "phase": "development",
+  "run_id": "development-c94b0b84a0bd413dae72cf97cb52e111",
+  "trading_enabled": false,
+  "versions": {
+    "code": {
+      "__init__.py": "05d5078edd6e264bdd5964099ba6d0c0f5e83b283da1670c278c552dc7a1a6c6",
+      "forecast.py": "de636c7fe9af400ab6d9c633b0ad85136e9062c8a2ff922e477b5ff0388012e5",
+      "ft_native.py": "1339ac6e0f3dbdcd309a51da4bcd70a9f7a4b973ad39da5144bc2239ab70b249",
+      "registry.py": "eb1a15f61007521613b7b09843c50cd5eb6798c814acd64a2fd7849eec90c09d",
+      "scenario.py": "df90316820e5e3e166166e91aecf3fe81147d353a98a1855cd59641e8c593813",
+      "signals.py": "3f9d2f90b9c575d621698d55745953a67170a6e8e91ab7fa2950499259f28716",
+      "spot.py": "b0b33fd285354257e2371ed0e1aad5c0048eb87477dcb6213d8036a8700d6e50",
+      "study.py": "15db7cff13fa01552c619f7f21f4907966b3bbf65cb94cac9a7bdd6ba30a0331"
+    },
+    "data_code": {
+      "__init__.py": "00fe78b2d54b144c63ccc3a85711784feb73a67790826da7a04a169180c2d29d",
+      "adapters.py": "f05fe53eb57972aec51d9f45865698b394e0547a310dad3cbd786f9e159eba53",
+      "contracts.py": "c41e2009a8dc2c9c462186afb72c15aa00d611c687643a16b227691a2590f850",
+      "engine.py": "f6f2c5f4c1d0662ed6fe35eff9a3273d6212e0ff02d0c24940459a20fa119223",
+      "risk.py": "320ab7e3dda00594ded68733e030067173cf1db788fa8596aec5e3d2d70a84b4",
+      "store.py": "8dec9d365a8a60c8151048b5bed1868c32bb18b4bdc30f4d74d9958df3635dca"
+    },
+    "fee_rate": "0.0006",
+    "files": {
+      "F01.json": "a1255a5c50d7be39c932c3672685271e41618df9e67b8057648b3093947b565a",
+      "F02.json": "8a19d09b0a7f0dedb35401a9178b0d3cdba6030937397a5b5e8fe0a7081908d1",
+      "replay.csv": "4a983799dfb64bb395e8e1200631b57041b25b26b029e31227aa0bd3f42228e7",
+      "report.json": "84b55aeb6d0b652fe1fac426d3bff22739193ec0b4f0bb8280a89b0e80b27766",
+      "signals.json": "6992705e22dd63acb65e9a2e4e98b2bcafa18ca69e5f6010259fb7e2a0f954c3",
+      "trials.json": "c340f3dedf2b9dad26c4feb536525d7b2bd0dec90526d8dc0b7e7dcbf98a8269"
+    },
+    "input": "a1e8f8533bd098a9a412cfc9a64592f98477d069f3fd7c4fcebf9055cdb92ccc",
+    "native_config_hash": "d465c8354617f125945d301cafe0fca35deb5d8d8c042308bdde0b10d6e412c8",
+    "native_input_hash": "2e05bea94a1b3e452af897715c5d7f2e0701dbeecadd7480e24e86aff4499cdb",
+    "package": "v5.0",
+    "strategy": "BTC-USDT/EMA12-48/1h/v5.0"
+  }
+}

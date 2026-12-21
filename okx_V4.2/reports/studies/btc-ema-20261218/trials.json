@@ -1,0 +1,320 @@
+[
+  {
+    "params": {
+      "fast": 6,
+      "slow": 36
+    },
+    "folds": [
+      {
+        "train": {
+          "daily_sharpe": 0.05027634611215493,
+          "total_return": 0.6059855027291541,
+          "entries": 298
+        },
+        "validation": {
+          "daily_sharpe": -0.013175768951050043,
+          "total_return": -0.05684118968825014,
+          "entries": 104
+        },
+        "score": -0.04490182648265253
+      },
+      {
+        "train": {
+          "daily_sharpe": 0.023381112816171196,
+          "total_return": 0.17257162229425238,
+          "entries": 292
+        },
+        "validation": {
+          "daily_sharpe": -0.13142545594312038,
+          "total_return": -0.3550600942837502,
+          "entries": 103
+        },
+        "score": -0.20882874032276616
+      },
+      {
+        "train": {
+          "daily_sharpe": -0.014545588365326233,
+          "total_return": -0.21300046331772737,
+          "entries": 296
+        },
+        "validation": {
+          "daily_sharpe": -0.008863257994304222,
+          "total_return": -0.04797236404442029,
+          "entries": 95
+        },
+        "score": -0.008863257994304222
+      }
+    ],
+    "validation": {
+      "daily_sharpe": -0.05286943665762844,
+      "total_return": -0.4208999115836878,
+      "entries": 302
+    },
+    "score": -0.04490182648265253
+  },
+  {
+    "params": {
+      "fast": 6,
+      "slow": 48
+    },
+    "folds": [
+      {
+        "train": {
+          "daily_sharpe": 0.047085316589427974,
+          "total_return": 0.5648227935270176,
+          "entries": 239
+        },
+        "validation": {
+          "daily_sharpe": 0.00814735848352092,
+          "total_return": 0.0030750158699788255,
+          "entries": 83
+        },
+        "score": -0.011321620569432608
+      },
+      {
+        "train": {
+          "daily_sharpe": 0.024253132182707225,
+          "total_return": 0.18556521857097397,
+          "entries": 229
+        },
+        "validation": {
+          "daily_sharpe": -0.1389578866692205,
+          "total_return": -0.36702159125856126,
+          "entries": 85
+        },
+        "score": -0.22056339609518433
+      },
+      {
+        "train": {
+          "daily_sharpe": -0.012310359377119882,
+          "total_return": -0.19846961262394625,
+          "entries": 237
+        },
+        "validation": {
+          "daily_sharpe": 0.0018287152537219764,
+          "total_return": -0.016716970357201433,
+          "entries": 79
+        },
+        "score": 0.0018287152537219764
+      }
+    ],
+    "validation": {
+      "daily_sharpe": -0.044827379045793404,
+      "total_return": -0.37568919212492036,
+      "entries": 247
+    },
+    "score": -0.011321620569432608
+  },
+  {
+    "params": {
+      "fast": 12,
+      "slow": 36
+    },
+    "folds": [
+      {
+        "train": {
+          "daily_sharpe": 0.0430037148557978,
+          "total_return": 0.4892932958917795,
+          "entries": 205
+        },
+        "validation": {
+          "daily_sharpe": 0.03291662808329603,
+          "total_return": 0.07555454842231835,
+          "entries": 70
+        },
+        "score": 0.02787308469704515
+      },
+      {
+        "train": {
+          "daily_sharpe": 0.016309461530596685,
+          "total_return": 0.08192441063339251,
+          "entries": 204
+        },
+        "validation": {
+          "daily_sharpe": -0.11460811228559462,
+          "total_return": -0.32577395020623445,
+          "entries": 72
+        },
+        "score": -0.18006689919369026
+      },
+      {
+        "train": {
+          "daily_sharpe": -0.010803487091955957,
+          "total_return": -0.18492229305027807,
+          "entries": 205
+        },
+        "validation": {
+          "daily_sharpe": -0.022434790104004846,
+          "total_return": -0.0888957171555601,
+          "entries": 71
+        },
+        "score": -0.028250441610029292
+      }
+    ],
+    "validation": {
+      "daily_sharpe": -0.03790376120536092,
+      "total_return": -0.339297336625374,
+      "entries": 213
+    },
+    "score": -0.028250441610029292
+  },
+  {
+    "params": {
+      "fast": 12,
+      "slow": 48
+    },
+    "folds": [
+      {
+        "train": {
+          "daily_sharpe": 0.04388268263395185,
+          "total_return": 0.5068794856156298,
+          "entries": 176
+        },
+        "validation": {
+          "daily_sharpe": 0.026741888495838917,
+          "total_return": 0.057437672223984215,
+          "entries": 63
+        },
+        "score": 0.01817149142678245
+      },
+      {
+        "train": {
+          "daily_sharpe": 0.021173446704655124,
+          "total_return": 0.14441653629029028,
+          "entries": 173
+        },
+        "validation": {
+          "daily_sharpe": -0.12199301042119638,
+          "total_return": -0.3445164085710306,
+          "entries": 60
+        },
+        "score": -0.19357623898412213
+      },
+      {
+        "train": {
+          "daily_sharpe": -0.012894933149555322,
+          "total_return": -0.20453634964325873,
+          "entries": 178
+        },
+        "validation": {
+          "daily_sharpe": -0.011778390716530182,
+          "total_return": -0.05801419426047605,
+          "entries": 60
+        },
+        "score": -0.011778390716530182
+      }
+    ],
+    "validation": {
+      "daily_sharpe": -0.03891327167171627,
+      "total_return": -0.3470785119091855,
+      "entries": 183
+    },
+    "score": -0.011778390716530182
+  },
+  {
+    "params": {
+      "fast": 18,
+      "slow": 36
+    },
+    "folds": [
+      {
+        "train": {
+          "daily_sharpe": 0.037742843069602336,
+          "total_return": 0.400542630030702,
+          "entries": 165
+        },
+        "validation": {
+          "daily_sharpe": 0.025728073158549768,
+          "total_return": 0.053736419154638115,
+          "entries": 59
+        },
+        "score": 0.019720688203023484
+      },
+      {
+        "train": {
+          "daily_sharpe": 0.01607577863956236,
+          "total_return": 0.07882461588141654,
+          "entries": 168
+        },
+        "validation": {
+          "daily_sharpe": -0.0933167514569613,
+          "total_return": -0.2658876915537133,
+          "entries": 55
+        },
+        "score": -0.14801301650522314
+      },
+      {
+        "train": {
+          "daily_sharpe": -0.0043472293910752505,
+          "total_return": -0.12631648676329865,
+          "entries": 165
+        },
+        "validation": {
+          "daily_sharpe": 0.007654667776793324,
+          "total_return": 0.0007774913165754516,
+          "entries": 56
+        },
+        "score": 0.007654667776793324
+      }
+    ],
+    "validation": {
+      "daily_sharpe": -0.02157331691479713,
+      "total_return": -0.2258376879771804,
+      "entries": 170
+    },
+    "score": 0.007654667776793324
+  },
+  {
+    "params": {
+      "fast": 18,
+      "slow": 48
+    },
+    "folds": [
+      {
+        "train": {
+          "daily_sharpe": 0.03724346427686217,
+          "total_return": 0.38639613674168904,
+          "entries": 148
+        },
+        "validation": {
+          "daily_sharpe": 0.029810470188490475,
+          "total_return": 0.06624124251419783,
+          "entries": 52
+        },
+        "score": 0.02609397314430463
+      },
+      {
+        "train": {
+          "daily_sharpe": 0.022444002530583852,
+          "total_return": 0.16043925048687413,
+          "entries": 146
+        },
+        "validation": {
+          "daily_sharpe": -0.08490990070290932,
+          "total_return": -0.24404404155410853,
+          "entries": 47
+        },
+        "score": -0.1385868523196559
+      },
+      {
+        "train": {
+          "daily_sharpe": -0.00146055030660356,
+          "total_return": -0.09585196725573353,
+          "entries": 144
+        },
+        "validation": {
+          "daily_sharpe": -0.007585777874903426,
+          "total_return": -0.04550615876082842,
+          "entries": 47
+        },
+        "score": -0.010648391659053359
+      }
+    ],
+    "validation": {
+      "daily_sharpe": -0.02211868251974836,
+      "total_return": -0.23064797336445864,
+      "entries": 146
+    },
+    "score": -0.010648391659053359
+  }
+]

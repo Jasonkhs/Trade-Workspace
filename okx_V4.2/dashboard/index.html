@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC 持仓看板 · Demo 只读</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><span class="logo"><i></i><i></i><i></i></span>交易看板</div>
+  <span class="demo" title="V4.2 Demo 只读：不发单、不写账户">V4.2 Demo 只读</span>
+  <div class="spacer"></div>
+  <span id="robot"></span><span id="status">行情读取中</span>
+  <button id="refresh" aria-label="刷新行情与执行状态" title="刷新行情与执行状态">↻</button>
+</div></header>
+<main class="wrap">
+  <section class="status" id="runner" data-state="unknown" aria-label="执行状态">
+    <div class="status-top">
+      <span class="status-tag" id="runner-tag" data-tone="muted">状态未知</span>
+      <strong class="status-headline" id="runner-headline">正在读取运行状态…</strong>
+    </div>
+    <div class="status-facts" id="meta">
+      <span>最后成功 <b id="runner-success">—</b></span>
+      <span>距最后成功 <b id="runner-age">—</b></span>
+      <span>最后 BTC 1H <b id="runner-signal">—</b></span>
+      <span>冻结于 <b id="runner-frozen">—</b></span>
+      <span id="runner-unknown-fact" hidden>待核订单 <b id="runner-unknown">—</b></span>
+      <span>实际仓位 <b id="pos-mode">—</b></span>
+      <span>实际杠杆 <b id="pos-leverage">—</b></span>
+      <span>已发生摩擦合计 <b id="pos-friction" title="手续费 + 资金费，有符号净额">—</b></span>
+      <span class="status-tz">北京时间</span>
+    </div>
+  </section>
+  <div id="warning" role="status" hidden></div>
+  <div class="symbol">
+    <span class="coin">₿</span><h1>BTC/USDT</h1><span class="tag">永续</span>
+    <strong id="price">—</strong><span id="price-kind" class="muted">标记价</span>
+    <div class="spacer"></div><span id="side"></span><span id="size"></span>
+  </div>
+  <div class="layout">
+    <section class="plot">
+      <div class="toolbar">
+        <div id="periods"><button data-bar="5m">5分</button><button data-bar="15m" class="active">15分</button><button data-bar="1H">1小时</button><button data-bar="4H">4小时</button><button data-bar="1Dutc">日线</button></div>
+        <strong id="history-period" class="gold" hidden>本地历史 · 1 小时</strong>
+        <div class="spacer"></div>
+        <button id="levels" aria-pressed="true">价格线</button>
+        <button id="reset" title="恢复缩放与位置" aria-label="恢复缩放与位置">⛶</button>
+      </div>
+      <div id="ohlc"></div>
+      <div id="graph"><canvas aria-label="BTC 永续蜡烛图和成交量，滚轮缩放，拖动查看历史"></canvas><div id="loading">正在读取 OKX 模拟盘…</div></div>
+      <div class="legend"><span class="blue">开仓</span><span class="gold">保本</span><span class="green" id="tp">止盈</span><span class="red" id="sl">止损</span><small>北京时间</small></div>
+      <div id="history-key" class="legend" hidden><span class="blue">最近成交</span><small>北京时间</small></div>
+    </section>
+    <aside id="live-account">
+      <section class="profit">
+        <h2>预计平仓净盈亏 <small>USDT</small></h2>
+        <div id="net">—</div>
+        <div id="distance"></div>
+        <dl id="costs"></dl>
+        <details hidden><summary>交易摩擦怎么算？</summary><p id="formula"></p></details>
+      </section>
+      <section class="levels">
+        <h2>持仓价位 <small>USDT</small></h2>
+        <dl id="lines"></dl>
+        <p class="levels-note" id="protection-note">止损覆盖按标记价触发、市价成交。</p>
+      </section>
+    </aside>
+    <aside id="history-account" hidden>
+      <section><h2>最近成交 <small>本地账本</small></h2><dl id="last-fill"></dl></section>
+      <section class="levels"><h2>账户数据待更新</h2>
+        <p class="muted">连接 OKX Demo 后，页面将自动更新持仓、止损、保本价和净盈亏。</p>
+      </section>
+    </aside>
+  </div>
+  <section class="probe" id="probe" aria-labelledby="probe-title">
+    <div class="probe-head">
+      <h2 id="probe-title">全仓动态杠杆试算 <small>只读试算</small></h2>
+      <span class="probe-tag" id="probe-tag" data-tone="muted" aria-live="polite">全仓试算不可用</span>
+      <span class="spacer"></span>
+      <small>交易所设置 / 持仓实际 / 常规与恢复</small>
+    </div>
+    <p class="probe-empty" id="probe-unavailable">等待 OKX Demo 返回全仓设置、可用额度及杠杆档位。</p>
+    <div class="probe-grid" id="probe-grid" hidden>
+      <div class="probe-cell">
+        <h3>交易所当前全仓设置</h3>
+        <dl>
+          <dt>全仓杠杆</dt><dd id="probe-cross">—</dd>
+          <dt>可用保证金</dt><dd id="probe-available">—</dd>
+          <dt>档位上限</dt><dd id="probe-tier">—</dd>
+          <dt>持仓实际倍数</dt><dd id="probe-position">—</dd>
+        </dl>
+      </div>
+      <div class="probe-cell">
+        <h3>试算 · 常规</h3>
+        <dl>
+          <dt>张数</dt><dd id="probe-regular-contracts">—</dd>
+          <dt>名义</dt><dd id="probe-regular-notional">—</dd>
+          <dt>杠杆</dt><dd id="probe-regular-leverage">—</dd>
+          <dt>初始保证金</dt><dd id="probe-regular-margin">—</dd>
+        </dl>
+      </div>
+      <div class="probe-cell">
+        <h3>试算 · 恢复</h3>
+        <dl>
+          <dt>张数</dt><dd id="probe-reduced-contracts">—</dd>
+          <dt>名义</dt><dd id="probe-reduced-notional">—</dd>
+          <dt>杠杆</dt><dd id="probe-reduced-leverage">—</dd>
+          <dt>初始保证金</dt><dd id="probe-reduced-margin">—</dd>
+        </dl>
+      </div>
+      <div class="probe-cell probe-reasons">
+        <h3>全仓试算阻断原因</h3>
+        <ul id="probe-reasons"><li class="muted">全仓试算核验不可用</li></ul>
+      </div>
+    </div>
+    <p class="probe-note">5% 保证金预算为演练假设；阻断仅针对全仓试算，不发单、不改仓位。</p>
+  </section>
+  <section class="history">
+    <h2>成交记录 <small id="count"></small></h2>
+    <div class="scroll"><table>
+    <thead><tr><th>成交时间（北京时间）</th><th>方向</th><th>成交价</th><th>数量（张）</th><th>手续费（USDT）</th><th>已实现盈亏（费前）</th></tr></thead>
+    <tbody></tbody></table></div>
+  </section>
+  <footer>OKX 模拟账户 · 每 15 秒刷新 <span id="stamp"></span><a class="offline-link" href="/offline" title="查看离线风险章程">离线风险章程</a></footer>
+</main>
+</body></html>

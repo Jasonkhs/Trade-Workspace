@@ -1,0 +1,75 @@
+{
+  "format": "v5.replay/1",
+  "label": "R3 第 08 章 · 两轮永续合成回放",
+  "initial": {
+    "cash": "0",
+    "collateral": "1000",
+    "multiplier": "0.001",
+    "leverage": 5,
+    "maintenance_rate": "0.005",
+    "fee_rate": "0.001",
+    "marks": {
+      "BTC-USDT-SWAP": "50000"
+    },
+    "protection_enabled": true
+  },
+  "execution": {
+    "arrival_delay_ms": 1000,
+    "acknowledgment_ms": 1000
+  },
+  "rounds": [
+    {
+      "close_time": "2026-01-01T07:00:00Z",
+      "instrument_id": "BTC-USDT-SWAP",
+      "price": "50000",
+      "stop_price": "49000",
+      "direction": 1,
+      "demand": "10"
+    },
+    {
+      "close_time": "2026-01-01T08:00:00Z",
+      "instrument_id": "BTC-USDT-SWAP",
+      "price": "50000",
+      "stop_price": "49000",
+      "direction": 1,
+      "demand": "6"
+    }
+  ],
+  "actions": [
+    {
+      "at": "2026-01-01T07:00:16Z",
+      "kind": "cancel",
+      "order": 1
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-01-01T07:00:15Z",
+      "kind": "fill",
+      "order": 1,
+      "quantity": "4",
+      "price": "50000"
+    },
+    {
+      "at": "2026-01-01T07:00:17Z",
+      "kind": "fill",
+      "order": 1,
+      "quantity": "2",
+      "price": "50000"
+    },
+    {
+      "at": "2026-01-01T07:00:18Z",
+      "kind": "canceled",
+      "order": 1
+    },
+    {
+      "at": "2026-01-01T08:00:00Z",
+      "kind": "funding",
+      "instrument_id": "BTC-USDT-SWAP",
+      "mark_price": "50000",
+      "funding_rate": "0.0001",
+      "funding_interval_hours": 8,
+      "version": "synthetic-settlement-1"
+    }
+  ]
+}

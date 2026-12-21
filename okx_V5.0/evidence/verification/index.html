@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>F07 · OKX v5.0 离线验收</title><link rel="stylesheet" href="../reader.css">
+</head><body id="start">
+<header><div class="wrap"><a class="logo" href="../../index.html"><i aria-hidden="true"><b></b><b></b><b></b></i>OKX 交易系统 <small>v5.0</small></a>
+<nav aria-label="目录"><a href="../../index.html">返回总览</a><a href="#modules">模块用例</a><a href="#proof">原始证据</a></nav></div></header>
+<main><div class="row"><h1>F07　离线工程验收</h1><span class="badge">两次全量复验通过</span></div>
+<p>2026-12-20 UTC　·　Python 3.14.3　·　pytest 9.0.3　·　Ruff 0.15.11</p>
+<div class="area hero"><h2>349 项测试通过，失败 0，跳过 0</h2>
+<p>本页记录当前离线实现与 R3 场景的对应关系。38 个系统场景和 45 个模块用例有交叉。下列每个编号都有已运行的断言，展开可查看预期、结果和测试文件。</p>
+<p class="warning">G3 未做独立终审。G4 限合成演练。G5 未授权，G6 关闭。本页不代替人工签署。</p>
+<div class="pillbox"><a href="pytest.txt">逐项运行记录</a><a href="F07.md">编号与测试函数</a><a href="result.json">机器可读结果</a><a href="../../docs/release.md">复核范围与限制</a></div>
+</div>
+<section class="section"><h2>跳到系统场景</h2><div class="pillbox"><a href="#t1">01–10　数据与研究</a><a href="#t11">11–16　规划与审批</a><a href="#t17">17–26　异常与恢复</a><a href="#t27">27–38　跨模块交接与续播</a></div>
+<p class="muted">异常分支在按预期拒绝、隔离或冻结时通过。自动断言与独立抽查均限定于本次工程范围。真实账户、通知、实盘成交和最终策略资格均未测。</p></section>
+<section class="section" id="t1"><h2>系统 01–10　数据与研究</h2><div class="area">
+<details id="T01" class="criterion">
+<summary><b>T01</b> 第 1.2 节初版迟到、再修订</summary>
+<div class="desc"><div>预期</div><div>三个时点依次得到不可用、初版、修订版。历史快照指纹不变。</div><div>实测核验</div><div class="actual">按三个模拟时点分别读到不可用、初版和修订版。追加与撤销按发布时间生效，旧冻结结果不变。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a> · <a href="../../tests/test_data_revocation.py">test_data_revocation.py</a> · <a href="../../tests/test_data_sources.py">test_data_sources.py</a> · <a href="../../tests/test_replay_archive.py">test_replay_archive.py</a> · <a href="../../tests/test_replay_integration.py">test_replay_integration.py</a></div></div>
+</details>
+<details id="T02" class="criterion">
+<summary><b>T02</b> 同小时现货、永续成交价和标记价，混入重复事件</summary>
+<div class="desc"><div>预期</div><div>三条独立，重复不增，冲突隔离。检查键和修订记录。</div><div>实测核验</div><div class="actual">同一小时的两种产品和两种价格分别取值。重复输入未增量，同键异文留待核验。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_sources.py">test_data_sources.py</a></div></div>
+</details>
+<details id="T03" class="criterion">
+<summary><b>T03</b> 规则提前公布、稍后生效，另加已过期旧规则</summary>
+<div class="desc"><div>预期</div><div>分别按已知和有效时间选版。空档禁增，留下规则版本。</div><div>实测核验</div><div class="actual">已公布但未生效的新版未提前适用。生效后按新版，规则空档未新增风险。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a></div></div>
+</details>
+<details id="T04" class="criterion">
+<summary><b>T04</b> 双腿仅一腿及时、风险快照发布晚、档案无接收时间</summary>
+<div class="desc"><div>预期</div><div>缺腿拒绝，发布前不可用，未知不进决策。不得凭成交价补盘口。</div><div>实测核验</div><div class="actual">延迟的腿、晚发的风险和不可知的接收时间未被当作完整证据。估计时间只在显式开发视图使用。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a> · <a href="../../tests/test_data_revocation.py">test_data_revocation.py</a> · <a href="../../tests/test_data_sources.py">test_data_sources.py</a></div></div>
+</details>
+<details id="T05" class="criterion">
+<summary><b>T05</b> 增加未来行情、退市品种、跨期标签</summary>
+<div class="desc"><div>预期</div><div>截断前的历史信号相同，名单按当时构造，跨界标签隔离。</div><div>实测核验</div><div class="actual">旧截点在追加未来数据后未漂移。未公布和跨界标签被排除。另对 28,799 个截点重算 48 根窗口。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_acceptance_study.py">test_acceptance_study.py</a> · <a href="../../tests/test_data_engine.py">test_data_engine.py</a> · <a href="../../tests/test_strategy_signals.py">test_strategy_signals.py</a></div></div>
+</details>
+<details id="T06" class="criterion">
+<summary><b>T06</b> 模型漏审、条件通过、硬性淘汰后换名</summary>
+<div class="desc"><div>预期</div><div>均不进正式组合。检查父本、审查证据和累计试验数。</div><div>实测核验</div><div class="actual">漏审、条件审查和被淘汰后改名均未获得正式资格。只演练登记与准入逻辑，没有实际三方策略审查。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_strategy_registry.py">test_strategy_registry.py</a></div></div>
+</details>
+<details id="T07" class="criterion">
+<summary><b>T07</b> 同根触及止损和目标，成交时刻早于到单</summary>
+<div class="desc"><div>预期</div><div>前者保留歧义，后者拒绝。核对逐事件日志。</div><div>实测核验</div><div class="actual">到单前已消失的报价无成交。止损和目标同根出现时保留路径歧义，未用有利顺序抬高结果。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_venue.py">test_replay_venue.py</a></div></div>
+</details>
+<details id="T08" class="criterion">
+<summary><b>T08</b> 双倍费用、延迟一小时、薄成交和资金费变化</summary>
+<div class="desc"><div>预期</div><div>分项报告损失与失效条件。无证据项标未覆盖，不能补零放行。</div><div>实测核验</div><div class="actual">现货长样本双倍费用后为 −46.43%，再延一小时为 +7.20%，薄成交模型为 +11.30%。永续资金费另用合成事件测试。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_strategy_study.py">test_strategy_study.py</a></div></div>
+</details>
+<details id="T09" class="criterion">
+<summary><b>T09</b> 对照引擎原生扣费差异、无交易、故意错一笔</summary>
+<div class="desc"><div>预期</div><div>保留原生与统一口径。无交易失败，错单定位首处分歧。</div><div>实测核验</div><div class="actual">长样本两引擎核对 1,080 笔成交，同口径净值差为零。无成交及注入错单均不通过，保留原生扣费差异。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_acceptance_study.py">test_acceptance_study.py</a> · <a href="../../tests/test_replay_study_view.py">test_replay_study_view.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_strategy_study.py">test_strategy_study.py</a></div></div>
+</details>
+<details id="T10" class="criterion">
+<summary><b>T10</b> 更换目录重复使用终审段、修改冻结产物</summary>
+<div class="desc"><div>预期</div><div>独立复核者在访问前阻断并记录。不能仅依靠同目录登记簿。</div><div>实测核验</div><div class="actual">隔离的登记簿拦截已见区间重用、换目录规避及冻结后修改。只验阻断，不访问真实未见样本。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_strategy_registry.py">test_strategy_registry.py</a> · <a href="../../tests/test_strategy_study.py">test_strategy_study.py</a></div></div>
+</details>
+</div></section>
+<section class="section" id="t11"><h2>系统 11–16　规划与审批</h2><div class="area">
+<details id="T11" class="criterion">
+<summary><b>T11</b> 第 2.2 节算例 A，加上同向挂单</summary>
+<div class="desc"><div>预期</div><div>剩余风险预算 12.50 USDT，新增上界 0.01 BTC，小于最小量时新增为零。再把最小量与步长均设为 0.01 BTC，若目标差额充足且其他检查通过，应可提出 0.01 BTC。</div><div>实测核验</div><div class="actual">原有和在途预算各扣一次。余 12.50 USDT，新增上界 0.01 BTC，最小量 0.02 时拒绝，降至 0.01 时可提议。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="T12" class="criterion">
+<summary><b>T12</b> 第 2.2 节算例 B，仅平对冲腿</summary>
+<div class="desc"><div>预期</div><div>总敞口下降、净暴露上升。重新判定组合上限，不能只凭减仓标记通过。</div><div>实测核验</div><div class="actual">单平空腿使总敞口从 70% 降至 40%，净敞口从 10% 升至 40%。合成净上限 30% 时被否决。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="T13" class="criterion">
+<summary><b>T13</b> 目标合规，取整后、部分成交或先成交单腿后越限</summary>
+<div class="desc"><div>预期</div><div>拒绝原计划，记录触及约束及最坏路径。</div><div>实测核验</div><div class="actual">重算取整、档位和单腿先成交的最坏路径。越限批次被拦。已超限时只允许经核验、不会令风险恶化的降额退出。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_planning.py">test_trade_planning.py</a> · <a href="../../tests/test_trade_safety.py">test_trade_safety.py</a></div></div>
+</details>
+<details id="T14" class="criterion">
+<summary><b>T14</b> 改量、换环境、冒用旧审批、超杠杆档位</summary>
+<div class="desc"><div>预期</div><div>各自发单数为零。50 倍草案不能覆盖 1–30 倍路径。</div><div>实测核验</div><div class="actual">改量、过期、错环境、旧授权及杠杆越界均未越权发单。50 倍草案未进入本范围。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_planning.py">test_trade_planning.py</a> · <a href="../../tests/test_trade_safety.py">test_trade_safety.py</a></div></div>
+</details>
+<details id="T15" class="criterion">
+<summary><b>T15</b> 风险估计过期，对比可靠持仓与未完成对账</summary>
+<div class="desc"><div>预期</div><div>禁止新增。前者可按安全降级重审减仓，后者不发单。</div><div>实测核验</div><div class="actual">可信持仓的安全退出须重新审批。风险估计失效时禁止新增，未匹配账户不投递。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="T16" class="criterion">
+<summary><b>T16</b> 假设同一组数据和版本连续回放两遍</summary>
+<div class="desc"><div>预期</div><div>目标、拒绝理由、成交、分录和净值相同。剔除运行时间等非经济字段后比较。</div><div>实测核验</div><div class="actual">相同输入新建不同运行，去除非经济编号后逐项相符。余额、目标、成交、保护和未交易原因一致。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a> · <a href="../../tests/test_replay_archive.py">test_replay_archive.py</a> · <a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_replay_study_view.py">test_replay_study_view.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a></div></div>
+</details>
+</div></section>
+<section class="section" id="t17"><h2>系统 17–26　异常与恢复</h2><div class="area">
+<details id="T17" class="criterion">
+<summary><b>T17</b> 发送登记前、发出后回报前、成交后落账前分别崩溃</summary>
+<div class="desc"><div>预期</div><div>可证明未发的记未发送，已发且拒单的留拒单回执，不明的按原编号查单。补记后重复经济影响为零。</div><div>实测核验</div><div class="actual">未发、可能已发与明确拒绝分别处理。投递前异常无残留未决单，回执未知沿用原编号查询。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a> · <a href="../../tests/test_trade_safety.py">test_trade_safety.py</a></div></div>
+</details>
+<details id="T18" class="criterion">
+<summary><b>T18</b> 先成交 4 张，撤单期间再成交 2 张，回报重复乱序</summary>
+<div class="desc"><div>预期</div><div>最终 6 张，剩余 4 张已撤，保护覆盖 6 张，手续费仅一次计入。</div><div>实测核验</div><div class="actual">首笔 4 张、撤单期间 2 张、剩余 4 张确认撤销。乱序与重复回报未使成交或费用重复。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a></div></div>
+</details>
+<details id="T19" class="criterion">
+<summary><b>T19</b> 第 3.3 节正费率，另测空头、空仓和重复账单</summary>
+<div class="desc"><div>预期</div><div>多头现金 999.67 USDT，空头同额反向，空仓资金费零，重复不入账。</div><div>实测核验</div><div class="actual">多头结算 −0.03，空头同额反向，空仓为零。重复账单无新增经济影响，多头抵押品 999.67。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a></div></div>
+</details>
+<details id="T20" class="criterion">
+<summary><b>T20</b> 保护不足、未知单、人工改单、资金费差异分别注入</summary>
+<div class="desc"><div>预期</div><div>保持禁增并逐事件人工处理。联网、看板刷新和旧批准都不能解锁。</div><div>实测核验</div><div class="actual">保护不足、未知单、外部干预和账实差异分别触发限制。即使补查后账实相符也保留原锁。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_monitor_dashboard.py">test_monitor_dashboard.py</a> · <a href="../../tests/test_monitor_governance.py">test_monitor_governance.py</a> · <a href="../../tests/test_monitor_governance_recovery.py">test_monitor_governance_recovery.py</a> · <a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a> · <a href="../../tests/test_trade_planning.py">test_trade_planning.py</a> · <a href="../../tests/test_trade_safety.py">test_trade_safety.py</a></div></div>
+</details>
+<details id="T21" class="criterion">
+<summary><b>T21</b> 新临时断网，分别移除降额批准、完整对账和无旧锁条件</summary>
+<div class="desc"><div>预期</div><div>任一缺失不自动恢复。条件全具备只按被批范围观察，同小时不补发。</div><div>实测核验</div><div class="actual">仅在合成的 4.2 特定事故且证据齐全时给出观察提议。逐项缺证、旧锁及 5.0 场景均不自动恢复。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_monitor_dashboard.py">test_monitor_dashboard.py</a> · <a href="../../tests/test_monitor_governance_recovery.py">test_monitor_governance_recovery.py</a> · <a href="../../tests/test_trade_safety.py">test_trade_safety.py</a></div></div>
+</details>
+<details id="T22" class="criterion">
+<summary><b>T22</b> 两个进程争写，磁盘满或提交事务失败</summary>
+<div class="desc"><div>预期</div><div>最多一个合法写入者。不能留证就不发，恢复后检查未决事件。</div><div>实测核验</div><div class="actual">并发写入只投递一次。用失败注入模拟磁盘已满与提交中断，不能持久留证时零投递。没有填满真实磁盘。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a> · <a href="../../tests/test_data_sources.py">test_data_sources.py</a> · <a href="../../tests/test_monitor_governance.py">test_monitor_governance.py</a> · <a href="../../tests/test_monitor_governance_recovery.py">test_monitor_governance_recovery.py</a> · <a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a> · <a href="../../tests/test_trade_safety.py">test_trade_safety.py</a></div></div>
+</details>
+<details id="T23" class="criterion">
+<summary><b>T23</b> 告警心跳中断、时钟漂移、旧数据仍可显示</summary>
+<div class="desc"><div>预期</div><div>标明最后成功时刻，触发对应限制及备用通知，旧行情不放行。</div><div>实测核验</div><div class="actual">心跳中断和时钟偏移各自零投递，保留历史时点和告警证据。只使用模拟收件箱。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_monitor_dashboard.py">test_monitor_dashboard.py</a> · <a href="../../tests/test_monitor_dashboard_publication.py">test_monitor_dashboard_publication.py</a> · <a href="../../tests/test_monitor_governance.py">test_monitor_governance.py</a> · <a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="T24" class="criterion">
+<summary><b>T24</b> 错账户、模拟环境标记缺失、凭据进入测试日志</summary>
+<div class="desc"><div>预期</div><div>外发前阻断，证据中无敏感值。只用虚构标记测试。</div><div>实测核验</div><div class="actual">错账户、错环境和虚构敏感字段均被拒绝或过滤。测试中没有交易凭据和外发通知。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_sources.py">test_data_sources.py</a> · <a href="../../tests/test_monitor_dashboard.py">test_monitor_dashboard.py</a> · <a href="../../tests/test_monitor_dashboard_publication.py">test_monitor_dashboard_publication.py</a> · <a href="../../tests/test_monitor_governance.py">test_monitor_governance.py</a> · <a href="../../tests/test_replay_archive.py">test_replay_archive.py</a> · <a href="../../tests/test_replay_desktop.py">test_replay_desktop.py</a> · <a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_replay_study_view.py">test_replay_study_view.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_trade_execution.py">test_trade_execution.py</a></div></div>
+</details>
+<details id="T25" class="criterion">
+<summary><b>T25</b> 发布中断后回滚并重建、冻结仍在、出现迟到成交</summary>
+<div class="desc"><div>预期</div><div>保留冻结和全部成交，按当前事实重建，未对账前零发送。</div><div>实测核验</div><div class="actual">重建时保留冻结和迟到成交。校验拒绝改写状态或混用运行，未向外部账户执行回滚。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_monitor_dashboard.py">test_monitor_dashboard.py</a> · <a href="../../tests/test_monitor_dashboard_publication.py">test_monitor_dashboard_publication.py</a> · <a href="../../tests/test_monitor_governance.py">test_monitor_governance.py</a> · <a href="../../tests/test_monitor_governance_recovery.py">test_monitor_governance_recovery.py</a> · <a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_trade_checkpoint.py">test_trade_checkpoint.py</a></div></div>
+</details>
+<details id="T26" class="criterion">
+<summary><b>T26</b> 策略停用时仍有保护、未决单和待结算费用</summary>
+<div class="desc"><div>预期</div><div>禁止新开，保留必要监控及保护，核清后才允许退役。</div><div>实测核验</div><div class="actual">停用后仍有未决委托、保护或待结算费用时，拒绝退役建议。保留核验路径。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_monitor_governance.py">test_monitor_governance.py</a> · <a href="../../tests/test_monitor_governance_recovery.py">test_monitor_governance_recovery.py</a></div></div>
+</details>
+</div></section>
+<section class="section" id="t27"><h2>系统 27–38　跨模块交接与续播</h2><div class="area">
+<details id="T27" class="criterion">
+<summary><b>T27</b> 正常、缺字段和未知主版本各送一次，再将金额改为错误单位</summary>
+<div class="desc"><div>预期</div><div>合法对象保留精度，其余按字段定位拒收。无审批和发送副作用</div><div>实测核验</div><div class="actual">有效对象保留精度。字段缺失、未知主版本和币种单位错误触发拒绝，未生成有效发送。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_sources.py">test_data_sources.py</a> · <a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a> · <a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="T28" class="criterion">
+<summary><b>T28</b> 成交线完整、报价缺失，或用小时成交量代替连续盘口事件</summary>
+<div class="desc"><div>预期</div><div>依赖该字段的特征为空并注明原因，相关新增路径停止，保留现有保护</div><div>实测核验</div><div class="actual">缺盘口时不拿小时成交量或收盘价替代。明确保留未形成观点与保持原保护的语义。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a> · <a href="../../tests/test_data_sources.py">test_data_sources.py</a> · <a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="T29" class="criterion">
+<summary><b>T29</b> 同一结算同时来自数据库及场景，另测仅有数据库事件</summary>
+<div class="desc"><div>预期</div><div>双源冲突在接入前拦截，唯一来源只入账一次。原始账单、估算和实际分录能对应</div><div>实测核验</div><div class="actual">双源结算在消费前被拦，单一来源及重复账单只入账一次。仅使用隔离数据库及模拟账单。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_sources.py">test_data_sources.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a></div></div>
+</details>
+<details id="T30" class="criterion">
+<summary><b>T30</b> 交换两资产顺序但保持矩阵大小不变，再让收益和风险期限不同</summary>
+<div class="desc"><div>预期</div><div>检出顺序与期限错误。只有经过验证的显式重排或转换才能继续，保留映射前后值</div><div>实测核验</div><div class="actual">拒绝产品顺序错位、非半正定和期限不一致。另用两产品共同 48 个收益样本重算协方差。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a> · <a href="../../tests/test_strategy_registry.py">test_strategy_registry.py</a> · <a href="../../tests/test_strategy_signals.py">test_strategy_signals.py</a> · <a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="T31" class="criterion">
+<summary><b>T31</b> 旧四态和目标五态逐项对照，故意把旧只减仓映为正常</summary>
+<div class="desc"><div>预期</div><div>扩权转换被拒绝。记录原状态、允许动作、退出条件与不能表示的差异</div><div>实测核验</div><div class="actual">旧风险状态按权限收紧映射，保留原始语义。扩大权限的转换被拒绝。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="T32" class="criterion">
+<summary><b>T32</b> 两腿中一笔被否决，或被批意图的数量被替换</summary>
+<div class="desc"><div>预期</div><div>原批次不得按整批通过。任何新组合须重做最坏路径检查和审批</div><div>实测核验</div><div class="actual">整批审批绑定全部意图。缺一腿、换量和临发账户变化均未用旧批准投递。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_archive.py">test_replay_archive.py</a> · <a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="T33" class="criterion">
+<summary><b>T33</b> 同一旧意图在编号分配后重启，另测编号相同但内容不同</summary>
+<div class="desc"><div>预期</div><div>前者取回原对应关系，后者隔离，不能出现第二次发送</div><div>实测核验</div><div class="actual">重启后沿用原客户号，不同内容不可复用该号。已发未知只查询。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_trade_execution.py">test_trade_execution.py</a></div></div>
+</details>
+<details id="T34" class="criterion">
+<summary><b>T34</b> 第 08 章主路径，逐项对照永续抵押品和现货现金</summary>
+<div class="desc"><div>预期</div><div>两笔成交共 6 张，保护 6 张，手续费 0.30，资金费 −0.03，抵押品 999.67 USDT，现货现金不动</div><div>实测核验</div><div class="actual">手续费 0.30，资金费 −0.03，保护 6 张，永续抵押品 999.67，现货现金 0。逐笔分录均可反查 D1。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a> · <a href="../../tests/test_monitor_dashboard.py">test_monitor_dashboard.py</a> · <a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a></div></div>
+</details>
+<details id="T35" class="criterion">
+<summary><b>T35</b> 相同实仓 6 张，依次输入目标 6 张、目标零和缺失观点</summary>
+<div class="desc"><div>预期</div><div>第一种保持，第二种评估退出，第三种记录无新决策。三者证据可区分</div><div>实测核验</div><div class="actual">目标已满足记录保持。目标零走退出复核。缺少观点记录无新决策。D2 没有再追 4 张。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_archive.py">test_replay_archive.py</a> · <a href="../../tests/test_replay_desktop.py">test_replay_desktop.py</a> · <a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_strategy_signals.py">test_strategy_signals.py</a> · <a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="T36" class="criterion">
+<summary><b>T36</b> 同秒成交与结算没有可靠先后，或补入一条较晚修订</summary>
+<div class="desc"><div>预期</div><div>缺顺序证据则保留不同结果或执行预定保守路径。晚到修订不改旧决策</div><div>实测核验</div><div class="actual">没有同秒顺序证据时拒绝任意排序。迟到修订只影响此后允许看见它的截点。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a></div></div>
+</details>
+<details id="T37" class="criterion">
+<summary><b>T37</b> 将第 08 章回放交监控，再混入独立演练的同名产品数据</summary>
+<div class="desc"><div>预期</div><div>只按当前运行的来源和指纹展示，能反查两笔成交与账户。独立演练不能被误认成本轮，缺连接须显示未接入</div><div>实测核验</div><div class="actual">不同运行数据不能混合显示。桌面和窄屏实测可从成交回查决策、筛选事件，并展示历史和待核标记。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_monitor_dashboard.py">test_monitor_dashboard.py</a> · <a href="../../tests/test_monitor_dashboard_publication.py">test_monitor_dashboard_publication.py</a> · <a href="../../tests/test_monitor_governance.py">test_monitor_governance.py</a> · <a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_replay_study_view.py">test_replay_study_view.py</a></div></div>
+</details>
+<details id="T38" class="criterion">
+<summary><b>T38</b> 从中途检查点重建，比较一次完成和恢复后完成的结果</summary>
+<div class="desc"><div>预期</div><div>逐项核对意图、分录、有效保护、交易次数、净值、冻结和下一轮不交易原因。差异定位到首个事件</div><div>实测核验</div><div class="actual">第 08 章和五小时组合各自在首笔成交后续播，均与连续版逐事件相符。篡改检查点则拒绝继续。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_monitor_dashboard_publication.py">test_monitor_dashboard_publication.py</a> · <a href="../../tests/test_monitor_governance.py">test_monitor_governance.py</a> · <a href="../../tests/test_replay_archive.py">test_replay_archive.py</a> · <a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a> · <a href="../../tests/test_trade_checkpoint.py">test_trade_checkpoint.py</a> · <a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a></div></div>
+</details>
+</div></section>
+<section class="section" id="modules"><div class="row"><h2>九模块用例</h2><a href="#start">回到顶部 ↑</a></div><div class="pillbox"><a href="#m1">M01 来源与接入</a><a href="#m2">M02 发布与快照</a><a href="#m3">M03 观点与预测</a><a href="#m4">M04 仓位规划</a><a href="#m5">M05 独立风控</a><a href="#m6">M06 委托与回报</a><a href="#m7">M07 账本与对账</a><a href="#m8">M08 执行模拟</a><a href="#m9">M09 监控与治理</a></div></section>
+<section class="section" id="m1"><h2>M01　来源与接入</h2><div class="area">
+<details id="M01-A1" class="criterion">
+<summary><b>M01-A1</b> 同产品同小时的成交价、标记价和一条重复成交线，T02</summary>
+<div class="desc"><div>预期</div><div>两种价格分别可取。重读后有效记录仍为 2 条，原始引用可查</div><div>实测核验</div><div class="actual">成交价与标记价分开取，重复投递不增加行数，同一键不同原文被隔离。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_sources.py">test_data_sources.py</a></div></div>
+</details>
+<details id="M01-A2" class="criterion">
+<summary><b>M01-A2</b> 未完结线先到，完结线后到，再到迟发旧部分线，T01</summary>
+<div class="desc"><div>预期</div><div>决策端只选可见的完结线，保留各次到达时间</div><div>实测核验</div><div class="actual">早到的部分线没有代替终值，迟发旧部分线也没有覆盖终值。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_sources.py">test_data_sources.py</a></div></div>
+</details>
+<details id="M01-A3" class="criterion">
+<summary><b>M01-A3</b> 上条序号 10，下一条前序 10 且本序 15。再送前序为 12 的消息</summary>
+<div class="desc"><div>预期</div><div>第一条可接，第二条隔离并报告断点。重建前不发布连续盘口</div><div>实测核验</div><div class="actual">前序吻合时允许 10 到 15 的跳号。前序 12 与 15 不一致时报告缺口，等待核实。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_sources.py">test_data_sources.py</a></div></div>
+</details>
+<details id="M01-A4" class="criterion">
+<summary><b>M01-A4</b> 批次落盘后未确认即重启，同键再传不同内容，T22</summary>
+<div class="desc"><div>预期</div><div>可重读未确认批次，原事实不重复，不同内容不覆盖，留下冲突清单</div><div>实测核验</div><div class="actual">未确认批次可在重启后恢复，冲突单列，已确认输入不重复发布。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_sources.py">test_data_sources.py</a></div></div>
+</details>
+<details id="M01-A5" class="criterion">
+<summary><b>M01-A5</b> 只读模式传入写请求，再模拟发送后超时，T17、T24</summary>
+<div class="desc"><div>预期</div><div>前者发送 0 次。后者原尝试 1 次，查证前再发送 0 次，保留原编号</div><div>实测核验</div><div class="actual">只读写请求被拦截。回执未知的模拟写入只按原编号查证。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_sources.py">test_data_sources.py</a></div></div>
+</details>
+</div></section>
+<section class="section" id="m2"><h2>M02　发布与快照</h2><div class="area">
+<details id="M02-A1" class="criterion">
+<summary><b>M02-A1</b> 10:00 收盘，初版 10:00:07 可得，修订 10:04 可得，T01</summary>
+<div class="desc"><div>预期</div><div>10:00:05 查无值、10:01 取初版、10:05 取修订，旧快照内容指纹不变</div><div>实测核验</div><div class="actual">回放截点分别返回未可用、初版和修订版。撤销记录生效后旧版不再可用。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a> · <a href="../../tests/test_data_revocation.py">test_data_revocation.py</a></div></div>
+</details>
+<details id="M02-A2" class="criterion">
+<summary><b>M02-A2</b> 新规则 11:52 已知、12:00 生效，11:55 规划到单，T03</summary>
+<div class="desc"><div>预期</div><div>到单 11:59 选旧版，12:05 选新版。若新规未校验且届时旧规失效，返回规则未知</div><div>实测核验</div><div class="actual">11:55 使用仍有效的规则。12:00 生效后才切换，过期及空档另测。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a></div></div>
+</details>
+<details id="M02-A3" class="criterion">
+<summary><b>M02-A3</b> 仅一腿及时，另一腿迟到或风险快照尚未发布，T04、T28</summary>
+<div class="desc"><div>预期</div><div>不发布合格组合。缺腿、缺报价分别给出来源和原因，不造零收益</div><div>实测核验</div><div class="actual">缺一腿、缺报价和风险发布晚均有独立阻断原因。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a></div></div>
+</details>
+<details id="M02-A4" class="criterion">
+<summary><b>M02-A4</b> 协方差矩阵对角均为 1、非对角均为 2，另测资产顺序交换，T30</summary>
+<div class="desc"><div>预期</div><div>前者存在负特征值 −1，后者顺序错位，两者均被拒绝</div><div>实测核验</div><div class="actual">对角为 1、非对角为 2 的矩阵被拒绝。只交换顺序不视为已校准。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a></div></div>
+</details>
+<details id="M02-A5" class="criterion">
+<summary><b>M02-A5</b> 同一数据库两次回放，第二次增加截止后的修订并中断一次发布，T16、T22</summary>
+<div class="desc"><div>预期</div><div>截止前选版和特征一致，未完成批次不可见，恢复后仅一份有效发布</div><div>实测核验</div><div class="actual">发布中断不污染完整版本。新增的未来修订不改变已冻结的输入。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_data_engine.py">test_data_engine.py</a></div></div>
+</details>
+</div></section>
+<section class="section" id="m3"><h2>M03　观点与预测</h2><div class="area">
+<details id="M03-A1" class="criterion">
+<summary><b>M03-A1</b> 向序列末尾追加一次极端上涨，重算所有旧截点，T05</summary>
+<div class="desc"><div>预期</div><div>截点前的信号、特征版本、拒绝原因和预测不变。列出首个差异或一致指纹</div><div>实测核验</div><div class="actual">追加极端上涨后原有截点未变化。另以独立加权求和逐小时复核长样本。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_strategy_signals.py">test_strategy_signals.py</a></div></div>
+</details>
+<details id="M03-A2" class="criterion">
+<summary><b>M03-A2</b> 训练截止 10:00，某标签结束于 10:15，另一个 09:55 结束但 10:03 发布</summary>
+<div class="desc"><div>预期</div><div>两者均未进入本次拟合或参数选择，附训练清单和剔除原因</div><div>实测核验</div><div class="actual">标签结束晚于截止或发布时间迟于截止均未进入训练。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_strategy_signals.py">test_strategy_signals.py</a></div></div>
+</details>
+<details id="M03-A3" class="criterion">
+<summary><b>M03-A3</b> 测试桩设最低 4 个可见样本。单标的 BTC 一小时简单毛收益按序 0、0、2%、2%，两两成块甲、乙。固定重采样为甲甲、甲乙、乙乙。另测只剩三个已知样本和未来收益 20%</summary>
+<div class="desc"><div>预期</div><div>四个样本时均值 0.01，三次重采样均值 0、0.01、0.02，样本标准差 0.01。交 M04 的 ForecastBundle 均值与标准误各为 0.01，期限和产品顺序正确。三样本分支不发布，未来值不参与</div><div>实测核验</div><div class="actual">四个样本均值 0.01，三个指定重采样均值的标准误 0.01。样本不足未补零，未来收益未混入。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_strategy_signals.py">test_strategy_signals.py</a></div></div>
+</details>
+<details id="M03-A4" class="criterion">
+<summary><b>M03-A4</b> 分别输入明确目标零、维持观点和缺失必需特征，T35</summary>
+<div class="desc"><div>预期</div><div>只在明确退出语义下转退出评估。另两种分别留保持与缺证原因，无直接订单</div><div>实测核验</div><div class="actual">零目标、维持和缺必要特征保留各自不同的状态与原因。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_strategy_signals.py">test_strategy_signals.py</a></div></div>
+</details>
+<details id="M03-A5" class="criterion">
+<summary><b>M03-A5</b> 漏审或被淘汰后换名，另测修改冻结版本、重复使用已见终审段或换掉产品顺序，T06、T10、T30</summary>
+<div class="desc"><div>预期</div><div>阻断原试验资格或原交接，保留版本差异、全部尝试和样本状态</div><div>实测核验</div><div class="actual">缺审查、淘汰改名、已见样本重用、冻结版本和产品顺序变动均被拦截。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_strategy_registry.py">test_strategy_registry.py</a> · <a href="../../tests/test_strategy_study.py">test_strategy_study.py</a></div></div>
+</details>
+</div></section>
+<section class="section" id="m4"><h2>M04　仓位规划</h2><div class="area">
+<details id="M04-A1" class="criterion">
+<summary><b>M04-A1</b> B 为 12.50，P 为 50,000，S 为 49,000，C 为 250，每张 0.001 BTC</summary>
+<div class="desc"><div>预期</div><div>每张压力损失 1.25 USDT，最多 10 张。空仓且其他条件充足，目标需求 10 张时提出 10 张</div><div>实测核验</div><div class="actual">每张计划损失 1.25 USDT，最多 10 张，首轮按上限记录目标。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="M04-A2" class="criterion">
+<summary><b>M04-A2</b> 总预算 100，已有 0.05 BTC，在途 0.02 BTC，每 BTC 风险 1,250，T11</summary>
+<div class="desc"><div>预期</div><div>剩余预算 12.50，上限 0.01 BTC。最小量 0.02 时不发意图，最小量和步长 0.01 且目标充足时提出 0.01</div><div>实测核验</div><div class="actual">在途量和实仓各占一次预算。最小数量测试分别得到 0 和 0.01 BTC。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="M04-A3" class="criterion">
+<summary><b>M04-A3</b> 实仓 6 张，开仓挂单 0，保护 6 张，新目标 6 张，T35</summary>
+<div class="desc"><div>预期</div><div>买入意图 0，保护不当开仓挂单扣减。D2 引用实际 A1 并记录保持原因</div><div>实测核验</div><div class="actual">持有与保护均为 6 张，目标保持 6 张，无新增意图。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="M04-A4" class="criterion">
+<summary><b>M04-A4</b> 净值 10,000，现货 +4,000、永续 −3,000，单独平空，T12</summary>
+<div class="desc"><div>预期</div><div>总敞口由 70% 到 40%，净敞口由 10% 到 40%。超过指定净上限的路径不会获无条件放行</div><div>实测核验</div><div class="actual">平空腿后净敞口 40%，要求组合重审。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="M04-A5" class="criterion">
+<summary><b>M04-A5</b> 风险期限缺失、合约乘数缺失、目标已过期、无可行解各一次</summary>
+<div class="desc"><div>预期</div><div>依赖缺证的新增意图 0，各有独立原因。已有保护仍可被跟踪，安全退出交 M05 重审</div><div>实测核验</div><div class="actual">关键期限、乘数或有效性缺失以及无可行解时均未创建可执行意图。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+</div></section>
+<section class="section" id="m5"><h2>M05　独立风控</h2><div class="area">
+<details id="M05-A1" class="criterion">
+<summary><b>M05-A1</b> 净值 10,000、现货 +4,000、永续 −3,000，合成净上限 30%，拟单独平空。另从空仓计划同时建这两腿，先只成交现货，T12、T13</summary>
+<div class="desc"><div>预期</div><div>两种路径的净暴露均可达 40%，即使双腿全成仅为 10%，也拒绝这两份原计划。列出超限路径，发送 0 次</div><div>实测核验</div><div class="actual">平掉对冲与空仓时先成现货均可使净敞口达到 40%，超过 30% 时拒绝。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_planning.py">test_trade_planning.py</a> · <a href="../../tests/test_trade_safety.py">test_trade_safety.py</a></div></div>
+</details>
+<details id="M05-A2" class="criterion">
+<summary><b>M05-A2</b> 分别输入完整有效的普通批次、可安全退出的只减仓批次，再测试一腿换量、登记后心跳中断或账户出现新挂单，T14、T32</summary>
+<div class="desc"><div>预期</div><div>前两组分别返回 allow 与 reduce_only，临发复查通过。后三组原批不可再用，零新增发送。已可能发送的订单另查证</div><div>实测核验</div><div class="actual">普通和安全退出分别审批。改变绑定条件后旧审批无效，HALT 不继承旧授权。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_planning.py">test_trade_planning.py</a> · <a href="../../tests/test_trade_safety.py">test_trade_safety.py</a></div></div>
+</details>
+<details id="M05-A3" class="criterion">
+<summary><b>M05-A3</b> 风险估计过期，分别配可信的单腿减仓、未匹配账户和反向开仓，T15</summary>
+<div class="desc"><div>预期</div><div>仅第一种可走新的减仓审批，另两种均不发。不能沿用旧决定</div><div>实测核验</div><div class="actual">可信减仓须重新核验。账户未匹配或反向增仓不予放行。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="M05-A4" class="criterion">
+<summary><b>M05-A4</b> 输入旧只减仓状态、丢失告警心跳，再提供一份其他事件的旧确认，T20、T23、T31</summary>
+<div class="desc"><div>预期</div><div>不转正常，不增风险，不解锁。每个阻断原因与原事件可追溯</div><div>实测核验</div><div class="actual">旧只减仓权限不提升，心跳和事件批准均独立检查。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_planning.py">test_trade_planning.py</a></div></div>
+</details>
+<details id="M05-A5" class="criterion">
+<summary><b>M05-A5</b> 使用上述四个等概率损失并交换顺序；另删一个必需情景</summary>
+<div class="desc"><div>预期</div><div>顺序不影响尾部均值，按四位小数为 26.6667。缺情景不凭剩余数据放行，保留输入和权重</div><div>实测核验</div><div class="actual">重排后尾部平均损失保持 26.6667 USDT。缺必需情景、错误单位或概率质量被拒。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_planning.py">test_trade_planning.py</a> · <a href="../../tests/test_trade_safety.py">test_trade_safety.py</a></div></div>
+</details>
+</div></section>
+<section class="section" id="m6"><h2>M06　委托与回报</h2><div class="area">
+<details id="M06-A1" class="criterion">
+<summary><b>M06-A1</b> T14、T32 两个独立单意图批次分别获有效 allow 和安全 reduce_only。另测改量、缺腿、过期、错环境及登记后心跳丢失或账户变化</summary>
+<div class="desc"><div>预期</div><div>正例各向模拟端发送恰好一次，反例各零次。核对审批和调用顺序，临发变化须留 M05 复查记录及原因。</div><div>实测核验</div><div class="actual">核准意图投递一次。缺腿、换量、过期、错环境和发送前条件变化均禁止投递。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_execution.py">test_trade_execution.py</a></div></div>
+</details>
+<details id="M06-A2" class="criterion">
+<summary><b>M06-A2</b> T17、T33 编号分配后或可能已发时重启，另测同号异内容</summary>
+<div class="desc"><div>预期</div><div>恢复原号。可能已发时只有补查无重发。冲突隔离，保留前后投递日志。</div><div>实测核验</div><div class="actual">未投递异常确认无发送，可能已发时查原号。不同内容复用客户号被拦。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_execution.py">test_trade_execution.py</a></div></div>
+</details>
+<details id="M06-A3" class="criterion">
+<summary><b>M06-A3</b> T18 第 08 章委托 10 张，成交 4 张后撤单，再成交 2 张并重投乱序回报</summary>
+<div class="desc"><div>预期</div><div>订单已撤、成交 6 张、余 4 张撤销。仅两笔不同成交，保护覆盖 6 张，留终态及保护回执。</div><div>实测核验</div><div class="actual">累计成交 6 张，剩余 4 张撤销。保护和费用按两笔实际成交确定。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_safety.py">test_trade_safety.py</a></div></div>
+</details>
+<details id="M06-A4" class="criterion">
+<summary><b>M06-A4</b> T15、T20 只减仓标记缺失、保护不足或状态未知</summary>
+<div class="desc"><div>预期</div><div>未满足条件的意图不发。已有保护保留，新增被拦截，异常记录能定位本次订单。</div><div>实测核验</div><div class="actual">缺只减仓、保护不足及保护不明未获放行。已成交的事实仍记账。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_safety.py">test_trade_safety.py</a></div></div>
+</details>
+<details id="M06-A5" class="criterion">
+<summary><b>M06-A5</b> T22 两执行进程同时提交，另注入登记事务失败</summary>
+<div class="desc"><div>预期</div><div>前者最多一次投递，后者零次。核对写入者记录、提交结果及模拟器调用计数。</div><div>实测核验</div><div class="actual">两个进程竞争仅一次合法投递，注册事务失败无外部副作用。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_checkpoint.py">test_trade_checkpoint.py</a> · <a href="../../tests/test_trade_execution.py">test_trade_execution.py</a> · <a href="../../tests/test_trade_safety.py">test_trade_safety.py</a></div></div>
+</details>
+</div></section>
+<section class="section" id="m7"><h2>M07　账本与对账</h2><div class="area">
+<details id="M07-A1" class="criterion">
+<summary><b>M07-A1</b> T18、T34 两笔永续成交、累计回报及结算</summary>
+<div class="desc"><div>预期</div><div>仓位 6 张，手续费 0.30，资金费 −0.03，抵押品 999.67，现货现金未变。逐笔列出分录来源。</div><div>实测核验</div><div class="actual">两笔手续费按 0.20 与 0.10 入账，资金费只记一次。抵押品 999.67。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a></div></div>
+</details>
+<details id="M07-A2" class="criterion">
+<summary><b>M07-A2</b> T19、T29 同额空头、空仓、重复账单及双源冲突</summary>
+<div class="desc"><div>预期</div><div>空头收 0.03，空仓零。重投无增量，双源冲突在入账前阻断，留来源选择记录。</div><div>实测核验</div><div class="actual">多空资金费方向相反，空仓为零，双源和重复结算均未导致重复记账。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a></div></div>
+</details>
+<details id="M07-A3" class="criterion">
+<summary><b>M07-A3</b> T17、T22、T38 分录写入后提交前中断，另测提交后确认丢失</summary>
+<div class="desc"><div>预期</div><div>重放结果与连续执行逐项一致，无半笔分录、重复扣费或跳过的流水。对比已提交位置。</div><div>实测核验</div><div class="actual">提交前回滚，提交后确认丢失只补查，重新投影不重复产生经济影响。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a></div></div>
+</details>
+<details id="M07-A4" class="criterion">
+<summary><b>M07-A4</b> T20、T36 账单缺页、方向反记或同秒顺序不明。另删本地 F2 明细但保留相同累计量与余额</summary>
+<div class="desc"><div>预期</div><div>缺页及歧义待核，反记差额为 +0.06 USDT。独立来源证据齐全但本地缺 F2 时报告 mismatch。保留两侧原值，不发布已匹配结果。</div><div>实测核验</div><div class="actual">页不全、错方向、先后不明、少一笔明细均未形成可靠匹配。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a></div></div>
+</details>
+<details id="M07-A5" class="criterion">
+<summary><b>M07-A5</b> T16、T27 现货买卖各一笔，费用用基础币扣，另注入错误单位</summary>
+<div class="desc"><div>预期</div><div>正确输入按币逐笔守恒，重放分录和净值一致。错误单位隔离，持仓及余额不变。</div><div>实测核验</div><div class="actual">基础币计费分别更新资产分录，错误币种单位被拒绝。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_trade_ledger.py">test_trade_ledger.py</a></div></div>
+</details>
+</div></section>
+<section class="section" id="m8"><h2>M08　执行模拟</h2><div class="area">
+<details id="M08-A1" class="criterion">
+<summary><b>M08-A1</b> 第 08 章两轮合成回放，T16、T34、T35</summary>
+<div class="desc"><div>预期</div><div>提议 10 张，实成 6 张，保护 6 张，永续抵押品 999.67，D2 不补 4 张。可反查两笔成交和一次资金费</div><div>实测核验</div><div class="actual">完成两轮回放，从 D1 追踪到 F1、F2、保护与资金费。D2 未补单。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_integration.py">test_replay_integration.py</a></div></div>
+</details>
+<details id="M08-A2" class="criterion">
+<summary><b>M08-A2</b> 订单到达前唯一报价消失。另用同根线同时触及止损和目标，T07</summary>
+<div class="desc"><div>预期</div><div>前者不按旧报价成交。后者输出路径歧义和保守结果或区间，不默认先止盈</div><div>实测核验</div><div class="actual">撤走的报价不能成交，同根双触发保留歧义。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_venue.py">test_replay_venue.py</a></div></div>
+</details>
+<details id="M08-A3" class="criterion">
+<summary><b>M08-A3</b> 卖盘仅一档 5 张，同一报价版本先后到达两个获准且立即可成交的市价买单各 4 张，无其他限制、排队或补量</summary>
+<div class="desc"><div>预期</div><div>第一笔成交 4 张，第二笔成交 1 张、未成 3 张。模拟可用卖量归零，历史盘口原文仍为 5 张</div><div>实测核验</div><div class="actual">同一档 5 张被两次请求分别消耗 4 和 1 张，后单余 3 张。历史报价原文未改。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_venue.py">test_replay_venue.py</a></div></div>
+</details>
+<details id="M08-A4" class="criterion">
+<summary><b>M08-A4</b> 同一冻结序列跑双倍手续费和延迟一小时，再注入一笔错误成交，T08、T09</summary>
+<div class="desc"><div>预期</div><div>报告独立情景。成交不变时费用精确翻倍。若路径改变则逐笔解释，差异报告能定位错单</div><div>实测核验</div><div class="actual">费用、延迟和薄成交分别报告。故意错一笔可定位首个偏差。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_venue.py">test_replay_venue.py</a></div></div>
+</details>
+<details id="M08-A5" class="criterion">
+<summary><b>M08-A5</b> 在 F1 成交后中断，再从检查点继续，另跑风控拒绝副本，T38</summary>
+<div class="desc"><div>预期</div><div>恢复后与连续执行的经济结果一致。拒绝分支发送和成交均为零，不能消费主路径的成交脚本</div><div>实测核验</div><div class="actual">首笔后续播与连续版一致，拒绝分支没有消费成交或结算结果。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_replay_integration.py">test_replay_integration.py</a> · <a href="../../tests/test_replay_venue.py">test_replay_venue.py</a></div></div>
+</details>
+</div></section>
+<section class="section" id="m9"><h2>M09　监控与治理</h2><div class="area">
+<details id="M09-A1" class="criterion">
+<summary><b>M09-A1</b> T37 第 08 章回放混入同名产品的独立演练</summary>
+<div class="desc"><div>预期</div><div>只展示本轮两笔成交及对应账户。可追溯来源和指纹，断开连接后显示历史或未接入。</div><div>实测核验</div><div class="actual">同名产品跨运行证据被拒。断线显示历史值或未接入，不能当作当前事实。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_monitor_dashboard.py">test_monitor_dashboard.py</a> · <a href="../../tests/test_monitor_dashboard_publication.py">test_monitor_dashboard_publication.py</a> · <a href="../../tests/test_monitor_governance.py">test_monitor_governance.py</a></div></div>
+</details>
+<details id="M09-A2" class="criterion">
+<summary><b>M09-A2</b> T23、T24 告警心跳中断、时钟偏移，日志夹带虚构密钥</summary>
+<div class="desc"><div>预期</div><div>留下最后成功时刻、备用通知提议和阻断证据。模拟收件箱、日志和导出均不含测试密钥。</div><div>实测核验</div><div class="actual">心跳、时钟和模拟收件箱分别检查。测试敏感标记未进入导出，不发送外部消息。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_monitor_dashboard.py">test_monitor_dashboard.py</a> · <a href="../../tests/test_monitor_dashboard_publication.py">test_monitor_dashboard_publication.py</a> · <a href="../../tests/test_monitor_governance.py">test_monitor_governance.py</a></div></div>
+</details>
+<details id="M09-A3" class="criterion">
+<summary><b>M09-A3</b> T20、T25 旧冻结、未知单、人工改单、保护缺口或账实差异逐项注入</summary>
+<div class="desc"><div>预期</div><div>每项给出独立原因和人工核验要求。旧批准无效，重启后锁仍在，无交易写入。</div><div>实测核验</div><div class="actual">单项事故和重新计算摘要的混跑均未获自动恢复。看板生成前后业务文件内容相同。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_monitor_dashboard.py">test_monitor_dashboard.py</a> · <a href="../../tests/test_monitor_dashboard_publication.py">test_monitor_dashboard_publication.py</a> · <a href="../../tests/test_monitor_governance.py">test_monitor_governance.py</a> · <a href="../../tests/test_monitor_governance_recovery.py">test_monitor_governance_recovery.py</a></div></div>
+</details>
+<details id="M09-A4" class="criterion">
+<summary><b>M09-A4</b> T21 符合条件的新临时网络故障，再依次删去一项恢复证据</summary>
+<div class="desc"><div>预期</div><div>全部满足时只提议受限观察。任一缺失列明阻断项，重复输入不重复通知，不补发旧意图。</div><div>实测核验</div><div class="actual">完整的特定演练最多得到受限观察提议。逐项删证、换事件和旧批准均不生效。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_monitor_dashboard.py">test_monitor_dashboard.py</a> · <a href="../../tests/test_monitor_governance_recovery.py">test_monitor_governance_recovery.py</a></div></div>
+</details>
+<details id="M09-A5" class="criterion">
+<summary><b>M09-A5</b> T26、T38 停用策略后从检查点重建并补入迟到成交</summary>
+<div class="desc"><div>预期</div><div>原事故、保护和费用仍可追踪，未完成事项阻止退役建议。对比连续运行与恢复后的事件链及交班单。</div><div>实测核验</div><div class="actual">保留旧锁、保护、费用与迟到成交。仍有未清事项时不建议退役。</div>
+<div>对应测试</div><div class="ref"><a href="../../tests/test_monitor_dashboard_publication.py">test_monitor_dashboard_publication.py</a> · <a href="../../tests/test_monitor_governance.py">test_monitor_governance.py</a> · <a href="../../tests/test_monitor_governance_recovery.py">test_monitor_governance_recovery.py</a></div></div>
+</details>
+</div></section>
+<section id="proof" class="section"><h2>可独立查阅的证据</h2>
+<div class="choices">
+<a href="../cases/main/dashboard.html"><span>查看 →</span><b>两轮决策、两笔成交</b><p>一张委托，分两笔成交。第二轮按真实模拟持仓决策。</p></a>
+<a href="../cases/funding-sign/dashboard.html"><span>查看 →</span><b>账实差异与冻结</b><p>资金费方向相反，差额 0.06 USDT，净值待核。</p></a>
+<a href="../study/review.json"><span>查看 →</span><b>28,799 根逐时算术复核</b><p>独立十进制计算、原始行情核对、钱包差额和费用压力。</p></a>
+<a href="../F10-check.json"><span>查看 →</span><b>F10 接口交接核对</b><p>19 个运行合计 770 条一致，4 条已知注入差异，49 条未观察。</p></a>
+</div>
+<div class="pillbox"><a href="lint.txt">代码检查</a><a href="format.txt">格式检查</a><a href="../../acceptance/criteria.json">R3 原始条目</a><a href="../cases/cases.json">回放比较</a><a href="#start">回到顶部 ↑</a></div></section>
+</main><footer>报告仅记录已做的核验。原始测试按运行编号归档。未签发任何执行、通知或解冻许可。</footer></body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC 持仓看板 · OKX Demo</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><span class="logo"><i></i><i></i><i></i></span>交易看板</div>
+  <span class="demo">OKX DEMO</span>
+  <div class="spacer"></div>
+  <span id="robot"></span><span id="status">连接中</span>
+  <button id="refresh" aria-label="刷新数据" title="刷新数据">↻</button>
+</div></header>
+<main class="wrap">
+  <div class="symbol">
+    <span class="coin">₿</span><h1>BTC/USDT</h1><span class="tag">永续</span>
+    <strong id="price">—</strong><span class="muted">标记价</span>
+    <div class="spacer"></div><span id="side"></span><span id="size"></span>
+  </div>
+  <div id="warning" hidden></div>
+  <div class="layout">
+    <section class="plot">
+      <div class="toolbar">
+        <div id="periods"><button data-bar="5m">5分</button><button data-bar="15m" class="active">15分</button><button data-bar="1H">1小时</button><button data-bar="4H">4小时</button><button data-bar="1Dutc">日线</button></div>
+        <div class="spacer"></div>
+        <button id="levels" aria-pressed="true">价格线</button>
+        <button id="reset" title="恢复缩放与位置" aria-label="恢复缩放与位置">⛶</button>
+      </div>
+      <div id="ohlc"></div>
+      <div id="graph"><canvas aria-label="BTC 永续蜡烛图和成交量，滚轮缩放，拖动查看历史"></canvas><div id="loading">正在读取 OKX 模拟盘…</div></div>
+      <div class="legend"><span class="blue">开仓</span><span class="gold">保本</span><span class="green" id="tp">止盈</span><span class="red" id="sl">止损</span><small>北京时间</small></div>
+    </section>
+    <aside>
+      <section class="profit">
+        <h2>预计平仓净盈亏 <small>USDT</small></h2>
+        <div id="net">—</div>
+        <div id="distance"></div>
+        <dl id="costs"></dl>
+        <details><summary>交易摩擦怎么算？</summary><p id="formula"></p></details>
+      </section>
+      <section class="levels">
+        <h2>持仓价位 <small>USDT</small></h2>
+        <dl id="lines"></dl>
+      </section>
+    </aside>
+  </div>
+  <section class="history">
+    <h2>成交记录 <small id="count"></small></h2>
+    <div class="scroll"><table>
+    <thead><tr><th>成交时间（北京时间）</th><th>方向</th><th>成交价</th><th>数量（张）</th><th>手续费（USDT）</th><th>已实现盈亏（费前）</th></tr></thead>
+    <tbody></tbody></table></div>
+  </section>
+  <footer>OKX 模拟账户 · 每 15 秒刷新 <span id="stamp"></span></footer>
+</main>
+</body></html>

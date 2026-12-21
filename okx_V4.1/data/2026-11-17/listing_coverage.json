@@ -1,0 +1,70 @@
+{
+  "source": "OKX public/instruments",
+  "products": {
+    "QQQ": {
+      "instId": "QQQ-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2026-03-04T08:45:00+00:00"
+    },
+    "SPY": {
+      "instId": "SPY-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2026-03-04T09:00:00+00:00"
+    },
+    "SNDK": {
+      "instId": "SNDK-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2026-03-04T07:30:00+00:00"
+    },
+    "AAPL": {
+      "instId": "AAPL-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2026-03-04T08:15:00+00:00"
+    },
+    "AMD": {
+      "instId": "AMD-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2026-03-11T10:00:00+00:00"
+    },
+    "NVDA": {
+      "instId": "NVDA-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2026-03-04T07:00:00+00:00"
+    },
+    "INTC": {
+      "instId": "INTC-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2026-02-26T07:00:00+00:00"
+    },
+    "XAU": {
+      "instId": "XAU-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2025-04-09T10:00:00.563000+00:00"
+    },
+    "CL": {
+      "instId": "CL-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2026-03-04T12:15:00+00:00"
+    },
+    "BTC": {
+      "instId": "BTC-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2019-11-12T11:16:48+00:00"
+    },
+    "ETH": {
+      "instId": "ETH-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2019-11-12T11:16:48+00:00"
+    },
+    "SOL": {
+      "instId": "SOL-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2021-01-22T07:00:00+00:00"
+    },
+    "XRP": {
+      "instId": "XRP-USDT-SWAP",
+      "state": "live",
+      "listed_at_utc": "2019-11-12T11:16:48+00:00"
+    }
+  }
+}

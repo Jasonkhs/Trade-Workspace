@@ -1,0 +1,580 @@
+{
+  "audit": {
+    "BTCUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "b0e8ee3aabefce4d",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\BTCUSDT\\BTCUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "ETHUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "049e443b333c910b",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\ETHUSDT\\ETHUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "DOGEUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "7752a489bbc10fc5",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\DOGEUSDT\\DOGEUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "BNBUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "149b7568e78e39c7",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\BNBUSDT\\BNBUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "XRPUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "d08cad144b0d985a",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\XRPUSDT\\XRPUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "LTCUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "879d288e23c1756c",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\LTCUSDT\\LTCUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "SOLUSDT": {
+      "raw_events": 3729,
+      "ingested_events": 3729,
+      "dropped_duplicates": 0,
+      "series_sha256": "a86dbced1cc67c67",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\SOLUSDT\\SOLUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3628,
+        "2.0": 99,
+        "4.0": 2
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "AXSUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "ea47fc72e016cd72",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\AXSUSDT\\AXSUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "MASKUSDT": {
+      "raw_events": 5028,
+      "ingested_events": 5028,
+      "dropped_duplicates": 0,
+      "series_sha256": "abac6179ed1aefb2",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\MASKUSDT\\MASKUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3031,
+        "1.0": 999,
+        "4.0": 998
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "MATICUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "087dfba1a19951c5",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\MATICUSDT\\MATICUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2024-09-05",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 1445,
+      "tail_rate_unique": 1,
+      "tail_constant_placeholder": true
+    },
+    "APEUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "1b51272661405159",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\APEUSDT\\APEUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "LINKUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "bd379f299548080b",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\LINKUSDT\\LINKUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "CHZUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "1129168d8e74af10",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\CHZUSDT\\CHZUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "BNXUSDT": {
+      "raw_events": 2998,
+      "ingested_events": 2998,
+      "dropped_duplicates": 0,
+      "series_sha256": "08118760c08e1b62",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\BNXUSDT\\BNXUSDT-fundingRate-2023-02.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 870,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 2219,
+        "4.0": 779
+      },
+      "price_last": "2025-03-18",
+      "funding_last": "2025-06-19",
+      "n_after_price_end": 554,
+      "tail_rate_unique": 1,
+      "tail_constant_placeholder": true
+    },
+    "FTMUSDT": {
+      "raw_events": 3068,
+      "ingested_events": 3068,
+      "dropped_duplicates": 0,
+      "series_sha256": "3d7dc45e1da2e04e",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\FTMUSDT\\FTMUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1023,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3068
+      },
+      "price_last": "2025-01-07",
+      "funding_last": "2025-06-19",
+      "n_after_price_end": 488,
+      "tail_rate_unique": 1,
+      "tail_constant_placeholder": true
+    },
+    "DYDXUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "f9e44d13afefd3be",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\DYDXUSDT\\DYDXUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "ETCUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "356c77ee4d3fdf8c",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\ETCUSDT\\ETCUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "ADAUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "7e716d5cdb146164",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\ADAUSDT\\ADAUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "WAVESUSDT": {
+      "raw_events": 3068,
+      "ingested_events": 3068,
+      "dropped_duplicates": 0,
+      "series_sha256": "647a17358eddc194",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\WAVESUSDT\\WAVESUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1023,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3068
+      },
+      "price_last": "2024-06-12",
+      "funding_last": "2025-06-19",
+      "n_after_price_end": 1114,
+      "tail_rate_unique": 1,
+      "tail_constant_placeholder": true
+    },
+    "OCEANUSDT": {
+      "raw_events": 3068,
+      "ingested_events": 3068,
+      "dropped_duplicates": 0,
+      "series_sha256": "c7c943a346c9117c",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\OCEANUSDT\\OCEANUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1023,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3068
+      },
+      "price_last": "2024-06-26",
+      "funding_last": "2025-06-19",
+      "n_after_price_end": 1072,
+      "tail_rate_unique": 1,
+      "tail_constant_placeholder": true
+    },
+    "EOSUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "ed1c876f62b62ba8",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\EOSUSDT\\EOSUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2025-05-22",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 669,
+      "tail_rate_unique": 1,
+      "tail_constant_placeholder": true
+    },
+    "DOTUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "dd133f7e878eca18",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\DOTUSDT\\DOTUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "OPUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "adf59933bbcad96c",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\OPUSDT\\OPUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "FILUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "d3897cf7625316f2",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\FILUSDT\\FILUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "RENUSDT": {
+      "raw_events": 3068,
+      "ingested_events": 3068,
+      "dropped_duplicates": 0,
+      "series_sha256": "338fee28272b2b1d",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\RENUSDT\\RENUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1023,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3068
+      },
+      "price_last": "2024-12-04",
+      "funding_last": "2025-06-19",
+      "n_after_price_end": 590,
+      "tail_rate_unique": 1,
+      "tail_constant_placeholder": true
+    },
+    "BANDUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "f57ad759d630715b",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\BANDUSDT\\BANDUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "NEARUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "13ff26e21e950b79",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\NEARUSDT\\NEARUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "AVAXUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "23b55e08e0524f2a",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\AVAXUSDT\\AVAXUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "RLCUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "a2faeebe7599e6ab",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\RLCUSDT\\RLCUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    },
+    "GMTUSDT": {
+      "raw_events": 3654,
+      "ingested_events": 3654,
+      "dropped_duplicates": 0,
+      "series_sha256": "4c73fbbbf6c6119a",
+      "first_path": "data_store\\real\\raw\\um\\fundingRate\\GMTUSDT\\GMTUSDT-fundingRate-2022-09.zip",
+      "max_day_total_diff": 0.0,
+      "n_days": 1218,
+      "missing_days": [],
+      "n_missing_days": 0,
+      "interval_counts": {
+        "8.0": 3654
+      },
+      "price_last": "2026-01-01",
+      "funding_last": "2025-12-31",
+      "n_after_price_end": 0,
+      "tail_rate_unique": 0,
+      "tail_constant_placeholder": false
+    }
+  },
+  "missing_days_total": 0
+}

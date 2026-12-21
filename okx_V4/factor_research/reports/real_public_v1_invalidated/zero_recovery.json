@@ -1,0 +1,29 @@
+{
+  "assumption": "按最后 close 结算（乐观） vs 最后一根 close 归零（悲观）；只量化持仓敞口，不修改价格、不重跑回测",
+  "terminal_symbols": [
+    "EOSUSDT",
+    "MATICUSDT"
+  ],
+  "rows": [
+    {
+      "symbol": "EOSUSDT",
+      "last_date": "2025-05-22",
+      "held": true,
+      "units": -0.02601752634936627,
+      "last_close": 0.746,
+      "notional_usd": -0.019409074656627237
+    },
+    {
+      "symbol": "MATICUSDT",
+      "last_date": "2024-09-12",
+      "held": true,
+      "units": -0.039029373130034614,
+      "last_close": 0.3846,
+      "notional_usd": -0.015010696905811312
+    }
+  ],
+  "worst_case_pnl_usd": -0.03441977156243855,
+  "final_nav_usd": 598701.018998151,
+  "worst_case_pct_of_final_nav": -5.749075159423581e-08,
+  "note": "若该值很小，说明末端结算假设对结论影响有限；报告中必须同时给出该数字"
+}

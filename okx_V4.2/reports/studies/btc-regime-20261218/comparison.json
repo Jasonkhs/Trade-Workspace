@@ -1,0 +1,2841 @@
+{
+  "verdict": "matched",
+  "checks": {
+    "position_and_time": true,
+    "open_price": true,
+    "fee_rate": true,
+    "normalized_equity": true,
+    "wallet": true,
+    "no_forced_exit": true
+  },
+  "bars": 28799,
+  "position_mismatch_bars": 0,
+  "first_position_mismatch_ts": null,
+  "reference_trades": 156,
+  "freqtrade_trades": 156,
+  "max_price_error": 0.0,
+  "max_fee_rate_error": 0.0,
+  "wallet_error_usdt": 2.230990503448993e-09,
+  "reference_return": -0.19863365445506342,
+  "freqtrade_return": -0.19847052474600002,
+  "raw_return_gap": 0.00016312970906340318,
+  "max_raw_equity_gap": 0.0004391495032751713,
+  "normalized_return": -0.19863365445506342,
+  "max_normalized_equity_error": 0.0,
+  "note": "matched 只表示成交与自研扣费口径一致。原生钱包按实际币量扣双边费用，自研按各期初净值扣费。收益单位为小数。",
+  "fills": [
+    {
+      "ts": 1708473600000,
+      "side": "buy",
+      "amount_btc": 0.1913308013,
+      "ft_price": 52265.5,
+      "reference_open": 52265.5,
+      "ft_fee_usdt": 5.999999997207089,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1708502400000,
+      "side": "sell",
+      "amount_btc": 0.1913308013,
+      "ft_price": 51565.6,
+      "reference_open": 51565.6,
+      "ft_fee_usdt": 5.919652540509167,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1708635600000,
+      "side": "buy",
+      "amount_btc": 0.189503958,
+      "ft_price": 51999.8,
+      "reference_open": 51999.8,
+      "ft_fee_usdt": 5.912500749125039,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1708642800000,
+      "side": "sell",
+      "amount_btc": 0.189503958,
+      "ft_price": 51448.0,
+      "reference_open": 51448.0,
+      "ft_fee_usdt": 5.8497597787104,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1708804800000,
+      "side": "buy",
+      "amount_btc": 0.1888689469,
+      "ft_price": 51558.7,
+      "reference_open": 51558.7,
+      "ft_fee_usdt": 5.8427024235198175,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1708941600000,
+      "side": "sell",
+      "amount_btc": 0.1888689469,
+      "ft_price": 50949.9,
+      "reference_open": 50949.9,
+      "ft_fee_usdt": 5.773712374596186,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1708963200000,
+      "side": "buy",
+      "amount_btc": 0.1818822014,
+      "ft_price": 52843.2,
+      "reference_open": 52843.2,
+      "ft_fee_usdt": 5.766742527012288,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1709676000000,
+      "side": "sell",
+      "amount_btc": 0.1818822014,
+      "ft_price": 63256.3,
+      "reference_open": 63256.3,
+      "ft_fee_usdt": 6.903117057851292,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1709719200000,
+      "side": "buy",
+      "amount_btc": 0.173797638,
+      "ft_price": 66125.9,
+      "reference_open": 66125.9,
+      "ft_fee_usdt": 6.8955151383745195,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1710439200000,
+      "side": "sell",
+      "amount_btc": 0.173797638,
+      "ft_price": 71032.6,
+      "reference_open": 71032.6,
+      "ft_fee_usdt": 7.40717886059928,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1710741600000,
+      "side": "buy",
+      "amount_btc": 0.1795048426,
+      "ft_price": 68694.5,
+      "reference_open": 68694.5,
+      "ft_fee_usdt": 7.398597245991419,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1710777600000,
+      "side": "sell",
+      "amount_btc": 0.1795048426,
+      "ft_price": 67478.3,
+      "reference_open": 67478.3,
+      "ft_fee_usdt": 7.267608972249348,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1710975600000,
+      "side": "buy",
+      "amount_btc": 0.1787650688,
+      "ft_price": 67675.5,
+      "reference_open": 67675.5,
+      "ft_fee_usdt": 7.25880924814464,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1711108800000,
+      "side": "sell",
+      "amount_btc": 0.1787650688,
+      "ft_price": 64232.2,
+      "reference_open": 64232.2,
+      "ft_fee_usdt": 6.889484191305216,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1711220400000,
+      "side": "buy",
+      "amount_btc": 0.1754102992,
+      "ft_price": 65380.0,
+      "reference_open": 65380.0,
+      "ft_fee_usdt": 6.8809952170176,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1711238400000,
+      "side": "sell",
+      "amount_btc": 0.1754102992,
+      "ft_price": 63987.2,
+      "reference_open": 63987.2,
+      "ft_fee_usdt": 6.734408338182144,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1711281600000,
+      "side": "buy",
+      "amount_btc": 0.1715770522,
+      "ft_price": 65337.4,
+      "reference_open": 65337.4,
+      "ft_fee_usdt": 6.726239094247368,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1711573200000,
+      "side": "sell",
+      "amount_btc": 0.1715770522,
+      "ft_price": 68907.5,
+      "reference_open": 68907.5,
+      "ft_fee_usdt": 7.093767434682899,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1711605600000,
+      "side": "buy",
+      "amount_btc": 0.1694014239,
+      "ft_price": 69710.9,
+      "reference_open": 69710.9,
+      "ft_fee_usdt": 7.085475432810305,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1711731600000,
+      "side": "sell",
+      "amount_btc": 0.1694014239,
+      "ft_price": 69191.2,
+      "reference_open": 69191.2,
+      "ft_fee_usdt": 7.032652680809806,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1711818000000,
+      "side": "buy",
+      "amount_btc": 0.1668417653,
+      "ft_price": 70168.1,
+      "reference_open": 70168.1,
+      "ft_fee_usdt": 7.024181803048157,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1711828800000,
+      "side": "sell",
+      "amount_btc": 0.1668417653,
+      "ft_price": 69886.4,
+      "reference_open": 69886.4,
+      "ft_fee_usdt": 6.995982207877152,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1711868400000,
+      "side": "buy",
+      "amount_btc": 0.1658518376,
+      "ft_price": 70219.0,
+      "reference_open": 70219.0,
+      "ft_fee_usdt": 6.987570110660639,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1711962000000,
+      "side": "sell",
+      "amount_btc": 0.1658518376,
+      "ft_price": 69394.0,
+      "reference_open": 69394.0,
+      "ft_fee_usdt": 6.905473451048639,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1712246400000,
+      "side": "buy",
+      "amount_btc": 0.1699223409,
+      "ft_price": 67649.9,
+      "reference_open": 67649.9,
+      "ft_fee_usdt": 6.897137621790545,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1712682000000,
+      "side": "sell",
+      "amount_btc": 0.1699223409,
+      "ft_price": 68600.1,
+      "reference_open": 68600.1,
+      "ft_fee_usdt": 6.994013746784454,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1712797200000,
+      "side": "buy",
+      "amount_btc": 0.1651177376,
+      "ft_price": 70512.1,
+      "reference_open": 70512.1,
+      "ft_fee_usdt": 6.985679055254977,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1712941200000,
+      "side": "sell",
+      "amount_btc": 0.1651177376,
+      "ft_price": 68833.4,
+      "reference_open": 68833.4,
+      "ft_fee_usdt": 6.819369167589503,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1713186000000,
+      "side": "buy",
+      "amount_btc": 0.1719215835,
+      "ft_price": 66029.0,
+      "reference_open": 66029.0,
+      "ft_fee_usdt": 6.811086142152899,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1713193200000,
+      "side": "sell",
+      "amount_btc": 0.1719215835,
+      "ft_price": 64238.6,
+      "reference_open": 64238.6,
+      "ft_fee_usdt": 6.62640110029386,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1713470400000,
+      "side": "buy",
+      "amount_btc": 0.1737370349,
+      "ft_price": 63490.0,
+      "reference_open": 63490.0,
+      "ft_fee_usdt": 6.6183386074806,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1713495600000,
+      "side": "sell",
+      "amount_btc": 0.1737370349,
+      "ft_price": 61354.2,
+      "reference_open": 61354.2,
+      "ft_fee_usdt": 6.3956980719969465,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1713510000000,
+      "side": "buy",
+      "amount_btc": 0.1647491079,
+      "ft_price": 64622.4,
+      "reference_open": 64622.4,
+      "ft_fee_usdt": 6.387889650214175,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1713974400000,
+      "side": "sell",
+      "amount_btc": 0.1647491079,
+      "ft_price": 64613.9,
+      "reference_open": 64613.9,
+      "ft_fee_usdt": 6.387049429763886,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1714330800000,
+      "side": "buy",
+      "amount_btc": 0.1663132681,
+      "ft_price": 63929.4,
+      "reference_open": 63929.4,
+      "ft_fee_usdt": 6.379384465003283,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1714345200000,
+      "side": "sell",
+      "amount_btc": 0.1663132681,
+      "ft_price": 63149.8,
+      "reference_open": 63149.8,
+      "ft_fee_usdt": 6.301589770716827,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1714438800000,
+      "side": "buy",
+      "amount_btc": 0.1624286743,
+      "ft_price": 64582.0,
+      "reference_open": 64582.0,
+      "ft_fee_usdt": 6.293981186185559,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1714467600000,
+      "side": "sell",
+      "amount_btc": 0.1624286743,
+      "ft_price": 61920.7,
+      "reference_open": 61920.7,
+      "ft_fee_usdt": 6.034618327636805,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1714708800000,
+      "side": "buy",
+      "amount_btc": 0.1681911635,
+      "ft_price": 59725.9,
+      "reference_open": 59725.9,
+      "ft_fee_usdt": 6.02722116725079,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1715108400000,
+      "side": "sell",
+      "amount_btc": 0.1681911635,
+      "ft_price": 63176.5,
+      "reference_open": 63176.5,
+      "ft_fee_usdt": 6.37543742451465,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1715302800000,
+      "side": "buy",
+      "amount_btc": 0.1688917488,
+      "ft_price": 62841.0,
+      "reference_open": 62841.0,
+      "ft_fee_usdt": 6.367995831804479,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1715360400000,
+      "side": "sell",
+      "amount_btc": 0.1688917488,
+      "ft_price": 61073.8,
+      "reference_open": 61073.8,
+      "ft_fee_usdt": 6.188916532716863,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1715558400000,
+      "side": "buy",
+      "amount_btc": 0.1675792647,
+      "ft_price": 61477.2,
+      "reference_open": 61477.2,
+      "ft_fee_usdt": 6.181382383088903,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1715576400000,
+      "side": "sell",
+      "amount_btc": 0.1675792647,
+      "ft_price": 60986.6,
+      "reference_open": 60986.6,
+      "ft_fee_usdt": 6.132053750731811,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1715587200000,
+      "side": "buy",
+      "amount_btc": 0.1637491181,
+      "ft_price": 62337.9,
+      "reference_open": 62337.9,
+      "ft_fee_usdt": 6.124665689523594,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1715706000000,
+      "side": "sell",
+      "amount_btc": 0.1637491181,
+      "ft_price": 61430.2,
+      "reference_open": 61430.2,
+      "ft_fee_usdt": 6.035484644823971,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1715767200000,
+      "side": "buy",
+      "amount_btc": 0.1603668144,
+      "ft_price": 62650.0,
+      "reference_open": 62650.0,
+      "ft_fee_usdt": 6.028188553296,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1716159600000,
+      "side": "sell",
+      "amount_btc": 0.1603668144,
+      "ft_price": 66361.4,
+      "reference_open": 66361.4,
+      "ft_fee_usdt": 6.3852997902744955,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1716184800000,
+      "side": "buy",
+      "amount_btc": 0.1583408359,
+      "ft_price": 67132.1,
+      "reference_open": 67132.1,
+      "ft_fee_usdt": 6.377851697833434,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1716188400000,
+      "side": "sell",
+      "amount_btc": 0.1583408359,
+      "ft_price": 66416.1,
+      "reference_open": 66416.1,
+      "ft_fee_usdt": 6.309828474730794,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1716192000000,
+      "side": "buy",
+      "amount_btc": 0.1571639798,
+      "ft_price": 66832.7,
+      "reference_open": 66832.7,
+      "ft_fee_usdt": 6.302215867667675,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1716472800000,
+      "side": "sell",
+      "amount_btc": 0.1571639798,
+      "ft_price": 68019.8,
+      "reference_open": 68019.8,
+      "ft_fee_usdt": 6.4141574839200235,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1716609600000,
+      "side": "buy",
+      "amount_btc": 0.1552977894,
+      "ft_price": 68755.3,
+      "reference_open": 68755.3,
+      "ft_fee_usdt": 6.406527659720291,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1716764400000,
+      "side": "sell",
+      "amount_btc": 0.1552977894,
+      "ft_price": 68548.1,
+      "reference_open": 68548.1,
+      "ft_fee_usdt": 6.387221038542084,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1716778800000,
+      "side": "buy",
+      "amount_btc": 0.1538368834,
+      "ft_price": 69115.9,
+      "reference_open": 69115.9,
+      "ft_fee_usdt": 6.379544789631636,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1716786000000,
+      "side": "sell",
+      "amount_btc": 0.1538368834,
+      "ft_price": 68772.0,
+      "reference_open": 68772.0,
+      "ft_fee_usdt": 6.34780208711088,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1716825600000,
+      "side": "buy",
+      "amount_btc": 0.1501609019,
+      "ft_price": 70370.8,
+      "reference_open": 70370.8,
+      "ft_fee_usdt": 6.340165677254712,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1716872400000,
+      "side": "sell",
+      "amount_btc": 0.1501609019,
+      "ft_price": 67795.3,
+      "reference_open": 67795.3,
+      "ft_fee_usdt": 6.108122035548641,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1717088400000,
+      "side": "buy",
+      "amount_btc": 0.1480307003,
+      "ft_price": 68686.8,
+      "reference_open": 68686.8,
+      "ft_fee_usdt": 6.100653063219624,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1717167600000,
+      "side": "sell",
+      "amount_btc": 0.1480307003,
+      "ft_price": 67488.0,
+      "reference_open": 67488.0,
+      "ft_fee_usdt": 5.99417754110784,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1717336800000,
+      "side": "buy",
+      "amount_btc": 0.1463899292,
+      "ft_price": 68161.8,
+      "reference_open": 68161.8,
+      "ft_fee_usdt": 5.986920645686736,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1717786800000,
+      "side": "sell",
+      "amount_btc": 0.1463899292,
+      "ft_price": 69148.3,
+      "reference_open": 69148.3,
+      "ft_fee_usdt": 6.073568844780215,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1718042400000,
+      "side": "buy",
+      "amount_btc": 0.1443704913,
+      "ft_price": 70032.0,
+      "reference_open": 70032.0,
+      "ft_fee_usdt": 6.066332548032959,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1718067600000,
+      "side": "sell",
+      "amount_btc": 0.1443704913,
+      "ft_price": 69416.6,
+      "reference_open": 69416.6,
+      "ft_fee_usdt": 6.013025187825348,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1718208000000,
+      "side": "buy",
+      "amount_btc": 0.1435383042,
+      "ft_price": 69734.9,
+      "reference_open": 69734.9,
+      "ft_fee_usdt": 6.005777573733947,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1718251200000,
+      "side": "sell",
+      "amount_btc": 0.1435383042,
+      "ft_price": 67463.9,
+      "reference_open": 67463.9,
+      "ft_fee_usdt": 5.810192280431027,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1718553600000,
+      "side": "buy",
+      "amount_btc": 0.1449878925,
+      "ft_price": 66707.9,
+      "reference_open": 66707.9,
+      "ft_fee_usdt": 5.803102700460449,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1718607600000,
+      "side": "sell",
+      "amount_btc": 0.1449878925,
+      "ft_price": 66137.7,
+      "reference_open": 66137.7,
+      "ft_fee_usdt": 5.75349944267835,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1718877600000,
+      "side": "buy",
+      "amount_btc": 0.1457244623,
+      "ft_price": 65724.1,
+      "reference_open": 65724.1,
+      "ft_fee_usdt": 5.746565479590858,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1718902800000,
+      "side": "sell",
+      "amount_btc": 0.1457244623,
+      "ft_price": 64895.5,
+      "reference_open": 64895.5,
+      "ft_fee_usdt": 5.67411710591379,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1719514800000,
+      "side": "buy",
+      "amount_btc": 0.1526158568,
+      "ft_price": 61890.3,
+      "reference_open": 61890.3,
+      "ft_fee_usdt": 5.6672646972654235,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1719586800000,
+      "side": "sell",
+      "amount_btc": 0.1526158568,
+      "ft_price": 60923.5,
+      "reference_open": 60923.5,
+      "ft_fee_usdt": 5.57873529105288,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1719738000000,
+      "side": "buy",
+      "amount_btc": 0.1508988329,
+      "ft_price": 61542.2,
+      "reference_open": 61542.2,
+      "ft_fee_usdt": 5.571987692459028,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1719943200000,
+      "side": "sell",
+      "amount_btc": 0.1508988329,
+      "ft_price": 62156.0,
+      "reference_open": 62156.0,
+      "ft_fee_usdt": 5.62756071463944,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1720915200000,
+      "side": "buy",
+      "amount_btc": 0.1582347747,
+      "ft_price": 59203.6,
+      "reference_open": 59203.6,
+      "ft_fee_usdt": 5.620840984457351,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1721325600000,
+      "side": "sell",
+      "amount_btc": 0.1582347747,
+      "ft_price": 63566.0,
+      "reference_open": 63566.0,
+      "ft_fee_usdt": 6.03501101314812,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1721401200000,
+      "side": "buy",
+      "amount_btc": 0.1528149378,
+      "ft_price": 65744.2,
+      "reference_open": 65744.2,
+      "ft_fee_usdt": 6.028017500226455,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1721721600000,
+      "side": "sell",
+      "amount_btc": 0.1528149378,
+      "ft_price": 66584.0,
+      "reference_open": 66584.0,
+      "ft_fee_usdt": 6.105017891085119,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1721962800000,
+      "side": "buy",
+      "amount_btc": 0.1516952151,
+      "ft_price": 66995.5,
+      "reference_open": 66995.5,
+      "ft_fee_usdt": 6.09773806993923,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1722286800000,
+      "side": "sell",
+      "amount_btc": 0.1516952151,
+      "ft_price": 67375.9,
+      "reference_open": 67375.9,
+      "ft_fee_usdt": 6.132360985833652,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1724457600000,
+      "side": "buy",
+      "amount_btc": 0.159385768,
+      "ft_price": 64048.2,
+      "reference_open": 64048.2,
+      "ft_fee_usdt": 6.12502292761056,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1724698800000,
+      "side": "sell",
+      "amount_btc": 0.159385768,
+      "ft_price": 63647.4,
+      "reference_open": 63647.4,
+      "ft_fee_usdt": 6.08669383812192,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1727222400000,
+      "side": "buy",
+      "amount_btc": 0.1576375247,
+      "ft_price": 64275.8,
+      "reference_open": 64275.8,
+      "ft_fee_usdt": 6.079366806067356,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1727294400000,
+      "side": "sell",
+      "amount_btc": 0.1576375247,
+      "ft_price": 63183.6,
+      "reference_open": 63183.6,
+      "ft_fee_usdt": 5.976063783380951,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1727395200000,
+      "side": "buy",
+      "amount_btc": 0.1526631649,
+      "ft_price": 65163.4,
+      "reference_open": 65163.4,
+      "ft_fee_usdt": 5.968830527786796,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1727665200000,
+      "side": "sell",
+      "amount_btc": 0.1526631649,
+      "ft_price": 64371.7,
+      "reference_open": 64371.7,
+      "ft_fee_usdt": 5.896312471195998,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1728950400000,
+      "side": "buy",
+      "amount_btc": 0.1485147096,
+      "ft_price": 66089.9,
+      "reference_open": 66089.9,
+      "ft_fee_usdt": 5.889193383595822,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1729519200000,
+      "side": "sell",
+      "amount_btc": 0.1485147096,
+      "ft_price": 67314.8,
+      "reference_open": 67314.8,
+      "ft_fee_usdt": 5.998342784269247,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1729778400000,
+      "side": "buy",
+      "amount_btc": 0.1470462261,
+      "ft_price": 67906.2,
+      "reference_open": 67906.2,
+      "ft_fee_usdt": 5.991210263275091,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1729890000000,
+      "side": "sell",
+      "amount_btc": 0.1470462261,
+      "ft_price": 66937.5,
+      "reference_open": 66937.5,
+      "ft_fee_usdt": 5.905744055741249,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1730037600000,
+      "side": "buy",
+      "amount_btc": 0.1453949412,
+      "ft_price": 67615.9,
+      "reference_open": 67615.9,
+      "ft_fee_usdt": 5.898605882811046,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1730394000000,
+      "side": "sell",
+      "amount_btc": 0.1453949412,
+      "ft_price": 70402.2,
+      "reference_open": 70402.2,
+      "ft_fee_usdt": 6.141674237610382,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1730818800000,
+      "side": "buy",
+      "amount_btc": 0.1461207494,
+      "ft_price": 69970.1,
+      "reference_open": 69970.1,
+      "ft_fee_usdt": 6.134450068555764,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1731636000000,
+      "side": "sell",
+      "amount_btc": 0.1461207494,
+      "ft_price": 88098.1,
+      "reference_open": 88098.1,
+      "ft_fee_usdt": 7.723776235629684,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1731675600000,
+      "side": "buy",
+      "amount_btc": 0.1432741905,
+      "ft_price": 89751.7,
+      "reference_open": 89751.7,
+      "ft_fee_usdt": 7.715461298099309,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1731877200000,
+      "side": "sell",
+      "amount_btc": 0.1432741905,
+      "ft_price": 89640.5,
+      "reference_open": 89640.5,
+      "ft_fee_usdt": 7.70590204410915,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1731913200000,
+      "side": "buy",
+      "amount_btc": 0.1393225619,
+      "ft_price": 92072.3,
+      "reference_open": 92072.3,
+      "ft_fee_usdt": 7.696649229615222,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1732453200000,
+      "side": "sell",
+      "amount_btc": 0.1393225619,
+      "ft_price": 96894.2,
+      "reference_open": 96894.2,
+      "ft_fee_usdt": 8.099728906350586,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1732525200000,
+      "side": "buy",
+      "amount_btc": 0.1372865731,
+      "ft_price": 98216.1,
+      "reference_open": 98216.1,
+      "ft_fee_usdt": 8.090251075348146,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1732546800000,
+      "side": "sell",
+      "amount_btc": 0.1372865731,
+      "ft_price": 95395.2,
+      "reference_open": 95395.2,
+      "ft_fee_usdt": 7.857888058913471,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1732730400000,
+      "side": "buy",
+      "amount_btc": 0.13593369,
+      "ft_price": 96227.3,
+      "reference_open": 96227.3,
+      "ft_fee_usdt": 7.8483191806422,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1733130000000,
+      "side": "sell",
+      "amount_btc": 0.13593369,
+      "ft_price": 95047.9,
+      "reference_open": 95047.9,
+      "ft_fee_usdt": 7.752127064250598,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1733295600000,
+      "side": "buy",
+      "amount_btc": 0.1336804121,
+      "ft_price": 96533.3,
+      "reference_open": 96533.3,
+      "ft_fee_usdt": 7.7427667952237575,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1733331600000,
+      "side": "sell",
+      "amount_btc": 0.1336804121,
+      "ft_price": 94831.5,
+      "reference_open": 94831.5,
+      "ft_fee_usdt": 7.606268400036689,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1733342400000,
+      "side": "buy",
+      "amount_btc": 0.1302558251,
+      "ft_price": 97206.9,
+      "reference_open": 97206.9,
+      "ft_fee_usdt": 7.597058978947913,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1733468400000,
+      "side": "sell",
+      "amount_btc": 0.1302558251,
+      "ft_price": 98080.5,
+      "reference_open": 98080.5,
+      "ft_fee_usdt": 7.665333872232329,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1733508000000,
+      "side": "buy",
+      "amount_btc": 0.126531974,
+      "ft_price": 100846.4,
+      "reference_open": 100846.4,
+      "ft_fee_usdt": 7.656176437676159,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1733727600000,
+      "side": "sell",
+      "amount_btc": 0.126531974,
+      "ft_price": 99048.5,
+      "reference_open": 99048.5,
+      "ft_fee_usdt": 7.519681336043399,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1733925600000,
+      "side": "buy",
+      "amount_btc": 0.1267820855,
+      "ft_price": 98733.4,
+      "reference_open": 98733.4,
+      "ft_fee_usdt": 7.510575816303419,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1734505200000,
+      "side": "sell",
+      "amount_btc": 0.1267820855,
+      "ft_price": 103786.7,
+      "reference_open": 103786.7,
+      "ft_fee_usdt": 7.89497656389771,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1735059600000,
+      "side": "buy",
+      "amount_btc": 0.1334594731,
+      "ft_price": 98478.5,
+      "reference_open": 98478.5,
+      "ft_fee_usdt": 7.885733233007009,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1735214400000,
+      "side": "sell",
+      "amount_btc": 0.1334594731,
+      "ft_price": 95692.2,
+      "reference_open": 95692.2,
+      "ft_fee_usdt": 7.662618355067891,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1735657200000,
+      "side": "buy",
+      "amount_btc": 0.1333113394,
+      "ft_price": 95681.9,
+      "reference_open": 95681.9,
+      "ft_fee_usdt": 7.653289347202115,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1735722000000,
+      "side": "sell",
+      "amount_btc": 0.1333113394,
+      "ft_price": 93434.8,
+      "reference_open": 93434.8,
+      "ft_fee_usdt": 7.473551000742672,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1735747200000,
+      "side": "buy",
+      "amount_btc": 0.1317281817,
+      "ft_price": 94442.9,
+      "reference_open": 94442.9,
+      "ft_fee_usdt": 7.464474894884956,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1736276400000,
+      "side": "sell",
+      "amount_btc": 0.1317281817,
+      "ft_price": 96749.3,
+      "reference_open": 96749.3,
+      "ft_fee_usdt": 7.646765621848686,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1736550000000,
+      "side": "buy",
+      "amount_btc": 0.1343128265,
+      "ft_price": 94775.0,
+      "reference_open": 94775.0,
+      "ft_fee_usdt": 7.6376988789224995,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1736568000000,
+      "side": "sell",
+      "amount_btc": 0.1343128265,
+      "ft_price": 94209.7,
+      "reference_open": 94209.7,
+      "ft_fee_usdt": 7.59214265443023,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1736632800000,
+      "side": "buy",
+      "amount_btc": 0.1331179844,
+      "ft_price": 94940.9,
+      "reference_open": 94940.9,
+      "ft_fee_usdt": 7.583004747073175,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1736676000000,
+      "side": "sell",
+      "amount_btc": 0.1331179844,
+      "ft_price": 93905.4,
+      "reference_open": 93905.4,
+      "ft_fee_usdt": 7.500298543365455,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1736697600000,
+      "side": "buy",
+      "amount_btc": 0.1313232577,
+      "ft_price": 95073.9,
+      "reference_open": 95073.9,
+      "ft_fee_usdt": 7.491248562146417,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1736748000000,
+      "side": "sell",
+      "amount_btc": 0.1313232577,
+      "ft_price": 94171.3,
+      "reference_open": 94171.3,
+      "ft_fee_usdt": 7.420129138706406,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1736830800000,
+      "side": "buy",
+      "amount_btc": 0.1298472937,
+      "ft_price": 95126.9,
+      "reference_open": 95126.9,
+      "ft_fee_usdt": 7.411182313842317,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1737338400000,
+      "side": "sell",
+      "amount_btc": 0.1298472937,
+      "ft_price": 100691.6,
+      "reference_open": 100691.6,
+      "ft_fee_usdt": 7.844719054993751,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1737360000000,
+      "side": "buy",
+      "amount_btc": 0.1218711701,
+      "ft_price": 107156.4,
+      "reference_open": 107156.4,
+      "ft_fee_usdt": 7.835565511022182,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1737417600000,
+      "side": "sell",
+      "amount_btc": 0.1218711701,
+      "ft_price": 102263.9,
+      "reference_open": 102263.9,
+      "ft_fee_usdt": 7.477812691193633,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1737486000000,
+      "side": "buy",
+      "amount_btc": 0.1164794802,
+      "ft_price": 106866.1,
+      "reference_open": 106866.1,
+      "ft_fee_usdt": 7.468624667400732,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1737579600000,
+      "side": "sell",
+      "amount_btc": 0.1164794802,
+      "ft_price": 104321.6,
+      "reference_open": 104321.6,
+      "ft_fee_usdt": 7.290795444979392,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1737698400000,
+      "side": "buy",
+      "amount_btc": 0.1153348062,
+      "ft_price": 105229.0,
+      "reference_open": 105229.0,
+      "ft_fee_usdt": 7.28193979297188,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1737936000000,
+      "side": "sell",
+      "amount_btc": 0.1153348062,
+      "ft_price": 102600.7,
+      "reference_open": 102600.7,
+      "ft_fee_usdt": 7.100059110290603,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1738072800000,
+      "side": "buy",
+      "amount_btc": 0.1151940703,
+      "ft_price": 102601.2,
+      "reference_open": 102601.2,
+      "ft_fee_usdt": 7.091429907398616,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1738098000000,
+      "side": "sell",
+      "amount_btc": 0.1151940703,
+      "ft_price": 101254.3,
+      "reference_open": 101254.3,
+      "ft_fee_usdt": 6.998336971426374,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1738141200000,
+      "side": "buy",
+      "amount_btc": 0.1133864996,
+      "ft_price": 102744.2,
+      "reference_open": 102744.2,
+      "ft_fee_usdt": 6.9898831153213905,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1738170000000,
+      "side": "sell",
+      "amount_btc": 0.1133864996,
+      "ft_price": 102092.5,
+      "reference_open": 102092.5,
+      "ft_fee_usdt": 6.945546726247799,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1738173600000,
+      "side": "buy",
+      "amount_btc": 0.112895477,
+      "ft_price": 102413.1,
+      "reference_open": 102413.1,
+      "ft_fee_usdt": 6.93718546532922,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1738357200000,
+      "side": "sell",
+      "amount_btc": 0.112895477,
+      "ft_price": 101660.0,
+      "reference_open": 101660.0,
+      "ft_fee_usdt": 6.886172515091999,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1738623600000,
+      "side": "buy",
+      "amount_btc": 0.1127241288,
+      "ft_price": 101691.9,
+      "reference_open": 101691.9,
+      "ft_fee_usdt": 6.8778785001100315,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1738706400000,
+      "side": "sell",
+      "amount_btc": 0.1127241288,
+      "ft_price": 96505.9,
+      "reference_open": 96505.9,
+      "ft_fee_usdt": 6.527126100935951,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1738850400000,
+      "side": "buy",
+      "amount_btc": 0.1101830394,
+      "ft_price": 98609.9,
+      "reference_open": 98609.9,
+      "ft_fee_usdt": 6.519083098158036,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1738857600000,
+      "side": "sell",
+      "amount_btc": 0.1101830394,
+      "ft_price": 97338.7,
+      "reference_open": 97338.7,
+      "ft_fee_usdt": 6.435044290346868,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1738940400000,
+      "side": "buy",
+      "amount_btc": 0.1074114226,
+      "ft_price": 99729.8,
+      "reference_open": 99729.8,
+      "ft_fee_usdt": 6.427271816168088,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1738962000000,
+      "side": "sell",
+      "amount_btc": 0.1074114226,
+      "ft_price": 95754.3,
+      "reference_open": 95754.3,
+      "ft_fee_usdt": 6.171063349840308,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1739178000000,
+      "side": "buy",
+      "amount_btc": 0.1051537024,
+      "ft_price": 97690.4,
+      "reference_open": 97690.4,
+      "ft_fee_usdt": 6.163504349362175,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1739300400000,
+      "side": "sell",
+      "amount_btc": 0.1051537024,
+      "ft_price": 95459.9,
+      "reference_open": 95459.9,
+      "ft_fee_usdt": 6.022777149440254,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1739401200000,
+      "side": "buy",
+      "amount_btc": 0.1025068593,
+      "ft_price": 97805.9,
+      "reference_open": 97805.9,
+      "ft_fee_usdt": 6.0154653780059215,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1739440800000,
+      "side": "sell",
+      "amount_btc": 0.1025068593,
+      "ft_price": 96263.0,
+      "reference_open": 96263.0,
+      "ft_fee_usdt": 5.9205706780775404,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1739516400000,
+      "side": "buy",
+      "amount_btc": 0.1017728394,
+      "ft_price": 96840.0,
+      "reference_open": 96840.0,
+      "ft_fee_usdt": 5.9134090604975995,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1739718000000,
+      "side": "sell",
+      "amount_btc": 0.1017728394,
+      "ft_price": 96978.7,
+      "reference_open": 96978.7,
+      "ft_fee_usdt": 5.9218785961924665,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1739973600000,
+      "side": "buy",
+      "amount_btc": 0.1023699744,
+      "ft_price": 96297.4,
+      "reference_open": 96297.4,
+      "ft_fee_usdt": 5.914777423671935,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1740175200000,
+      "side": "sell",
+      "amount_btc": 0.1023699744,
+      "ft_price": 95390.7,
+      "reference_open": 95390.7,
+      "ft_fee_usdt": 5.859086110198847,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1740808800000,
+      "side": "buy",
+      "amount_btc": 0.1139516177,
+      "ft_price": 85592.2,
+      "reference_open": 85592.2,
+      "ft_fee_usdt": 5.852021791501163,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1741042800000,
+      "side": "sell",
+      "amount_btc": 0.1139516177,
+      "ft_price": 86646.9,
+      "reference_open": 86646.9,
+      "ft_fee_usdt": 5.924132654214077,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1741165200000,
+      "side": "buy",
+      "amount_btc": 0.1123721316,
+      "ft_price": 87760.0,
+      "reference_open": 87760.0,
+      "ft_fee_usdt": 5.917066961529599,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1741316400000,
+      "side": "sell",
+      "amount_btc": 0.1123721316,
+      "ft_price": 87236.3,
+      "reference_open": 87236.3,
+      "ft_fee_usdt": 5.881757390338247,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1741824000000,
+      "side": "buy",
+      "amount_btc": 0.1169901766,
+      "ft_price": 83691.9,
+      "reference_open": 83691.9,
+      "ft_fee_usdt": 5.874678096593723,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1741885200000,
+      "side": "sell",
+      "amount_btc": 0.1169901766,
+      "ft_price": 80870.9,
+      "reference_open": 80870.9,
+      "ft_fee_usdt": 5.676660523680562,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1741996800000,
+      "side": "buy",
+      "amount_btc": 0.1125099065,
+      "ft_price": 83988.6,
+      "reference_open": 83988.6,
+      "ft_fee_usdt": 5.66972971983954,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1742133600000,
+      "side": "sell",
+      "amount_btc": 0.1125099065,
+      "ft_price": 82612.0,
+      "reference_open": 82612.0,
+      "ft_fee_usdt": 5.5768010374668,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1742428800000,
+      "side": "buy",
+      "amount_btc": 0.1068980463,
+      "ft_price": 86843.7,
+      "reference_open": 86843.7,
+      "ft_fee_usdt": 5.570053118077984,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1742515200000,
+      "side": "sell",
+      "amount_btc": 0.1068980463,
+      "ft_price": 84223.3,
+      "reference_open": 84223.3,
+      "ft_fee_usdt": 5.401983733763274,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1742774400000,
+      "side": "buy",
+      "amount_btc": 0.1044607228,
+      "ft_price": 86083.4,
+      "reference_open": 86083.4,
+      "ft_fee_usdt": 5.395400511048911,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1743015600000,
+      "side": "sell",
+      "amount_btc": 0.1044607228,
+      "ft_price": 86201.7,
+      "reference_open": 86201.7,
+      "ft_fee_usdt": 5.402815133153256,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1743044400000,
+      "side": "buy",
+      "amount_btc": 0.1027012046,
+      "ft_price": 87573.4,
+      "reference_open": 87573.4,
+      "ft_fee_usdt": 5.396336202550583,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1743084000000,
+      "side": "sell",
+      "amount_btc": 0.1027012046,
+      "ft_price": 86390.1,
+      "reference_open": 86390.1,
+      "ft_fee_usdt": 5.323420401308676,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1743120000000,
+      "side": "buy",
+      "amount_btc": 0.1015917776,
+      "ft_price": 87228.0,
+      "reference_open": 87228.0,
+      "ft_fee_usdt": 5.316988545895679,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1743130800000,
+      "side": "sell",
+      "amount_btc": 0.1015917776,
+      "ft_price": 86984.7,
+      "reference_open": 86984.7,
+      "ft_fee_usdt": 5.302158178201632,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1745366400000,
+      "side": "buy",
+      "amount_btc": 0.094451579,
+      "ft_price": 93448.0,
+      "reference_open": 93448.0,
+      "ft_fee_usdt": 5.295786692635199,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1745762400000,
+      "side": "sell",
+      "amount_btc": 0.094451579,
+      "ft_price": 94072.0,
+      "reference_open": 94072.0,
+      "ft_fee_usdt": 5.331149363812799,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1745784000000,
+      "side": "buy",
+      "amount_btc": 0.0939749884,
+      "ft_price": 94436.0,
+      "reference_open": 94436.0,
+      "ft_fee_usdt": 5.3247732027254395,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1745798400000,
+      "side": "sell",
+      "amount_btc": 0.0939749884,
+      "ft_price": 93744.0,
+      "reference_open": 93744.0,
+      "ft_fee_usdt": 5.28575478754176,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1745830800000,
+      "side": "buy",
+      "amount_btc": 0.0929123016,
+      "ft_price": 94702.0,
+      "reference_open": 94702.0,
+      "ft_fee_usdt": 5.2793884716739194,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1746021600000,
+      "side": "sell",
+      "amount_btc": 0.0929123016,
+      "ft_price": 93046.2,
+      "reference_open": 93046.2,
+      "ft_fee_usdt": 5.187081958280352,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1746079200000,
+      "side": "buy",
+      "amount_btc": 0.0907558949,
+      "ft_price": 95141.7,
+      "reference_open": 95141.7,
+      "ft_fee_usdt": 5.180802075484397,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1746298800000,
+      "side": "sell",
+      "amount_btc": 0.0907558949,
+      "ft_price": 96155.1,
+      "reference_open": 96155.1,
+      "ft_fee_usdt": 5.235985289819394,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1746576000000,
+      "side": "buy",
+      "amount_btc": 0.0900120346,
+      "ft_price": 96834.0,
+      "reference_open": 96834.0,
+      "ft_fee_usdt": 5.229735215073839,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1747072800000,
+      "side": "sell",
+      "amount_btc": 0.0900120346,
+      "ft_price": 102558.0,
+      "reference_open": 102558.0,
+      "ft_fee_usdt": 5.53887254670408,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1747159200000,
+      "side": "buy",
+      "amount_btc": 0.0884402736,
+      "ft_price": 104258.9,
+      "reference_open": 104258.9,
+      "ft_fee_usdt": 5.532411384741023,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1747274400000,
+      "side": "sell",
+      "amount_btc": 0.0884402736,
+      "ft_price": 103034.3,
+      "reference_open": 103034.3,
+      "ft_fee_usdt": 5.467429009310687,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1747357200000,
+      "side": "buy",
+      "amount_btc": 0.0877150315,
+      "ft_price": 103760.8,
+      "reference_open": 103760.8,
+      "ft_fee_usdt": 5.460829104279119,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1747476000000,
+      "side": "sell",
+      "amount_btc": 0.0877150315,
+      "ft_price": 102916.0,
+      "reference_open": 102916.0,
+      "ft_fee_usdt": 5.416368109112399,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1747555200000,
+      "side": "buy",
+      "amount_btc": 0.0867562445,
+      "ft_price": 103928.0,
+      "reference_open": 103928.0,
+      "ft_fee_usdt": 5.4098417870376,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1747648800000,
+      "side": "sell",
+      "amount_btc": 0.0867562445,
+      "ft_price": 103073.8,
+      "reference_open": 103073.8,
+      "ft_fee_usdt": 5.36537747660646,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1747674000000,
+      "side": "buy",
+      "amount_btc": 0.0847669503,
+      "ft_price": 105365.6,
+      "reference_open": 105365.6,
+      "ft_fee_usdt": 5.3589123471178075,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1748034000000,
+      "side": "sell",
+      "amount_btc": 0.0847669503,
+      "ft_price": 108250.8,
+      "reference_open": 108250.8,
+      "ft_fee_usdt": 5.505654110121144,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1748228400000,
+      "side": "buy",
+      "amount_btc": 0.0837879218,
+      "ft_price": 109386.0,
+      "reference_open": 109386.0,
+      "ft_fee_usdt": 5.499135368408879,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1748412000000,
+      "side": "sell",
+      "amount_btc": 0.0837879218,
+      "ft_price": 108980.1,
+      "reference_open": 108980.1,
+      "ft_fee_usdt": 5.478729657933707,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1748815200000,
+      "side": "buy",
+      "amount_btc": 0.0864549672,
+      "ft_price": 105491.2,
+      "reference_open": 105491.2,
+      "ft_fee_usdt": 5.472142941533183,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1748869200000,
+      "side": "sell",
+      "amount_btc": 0.0864549672,
+      "ft_price": 104200.0,
+      "reference_open": 104200.0,
+      "ft_fee_usdt": 5.405164549344,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1748908800000,
+      "side": "buy",
+      "amount_btc": 0.0850054207,
+      "ft_price": 105848.9,
+      "reference_open": 105848.9,
+      "ft_fee_usdt": 5.398638165079337,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1749060000000,
+      "side": "sell",
+      "amount_btc": 0.0850054207,
+      "ft_price": 105051.9,
+      "reference_open": 105051.9,
+      "ft_fee_usdt": 5.357988572900597,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1749236400000,
+      "side": "buy",
+      "amount_btc": 0.0853399142,
+      "ft_price": 104514.1,
+      "reference_open": 104514.1,
+      "ft_fee_usdt": 5.351534596014132,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1749700800000,
+      "side": "sell",
+      "amount_btc": 0.0853399142,
+      "ft_price": 107863.7,
+      "reference_open": 107863.7,
+      "ft_fee_usdt": 5.523047341976723,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1750046400000,
+      "side": "buy",
+      "amount_btc": 0.0868038622,
+      "ft_price": 105919.3,
+      "reference_open": 105919.3,
+      "ft_fee_usdt": 5.516522592912275,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1750168800000,
+      "side": "sell",
+      "amount_btc": 0.0868038622,
+      "ft_price": 105361.1,
+      "reference_open": 105361.1,
+      "ft_fee_usdt": 5.487450243384251,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1750410000000,
+      "side": "buy",
+      "amount_btc": 0.0862143483,
+      "ft_price": 105953.9,
+      "reference_open": 105953.9,
+      "ft_fee_usdt": 5.480847863006021,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1750442400000,
+      "side": "sell",
+      "amount_btc": 0.0862143483,
+      "ft_price": 103270.1,
+      "reference_open": 103270.1,
+      "ft_fee_usdt": 5.342018622225497,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1750712400000,
+      "side": "buy",
+      "amount_btc": 0.0857195055,
+      "ft_price": 103740.0,
+      "reference_open": 103740.0,
+      "ft_fee_usdt": 5.3355249003419996,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1751310000000,
+      "side": "sell",
+      "amount_btc": 0.0857195055,
+      "ft_price": 107240.0,
+      "reference_open": 107240.0,
+      "ft_fee_usdt": 5.515535861891999,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1751457600000,
+      "side": "buy",
+      "amount_btc": 0.0854271372,
+      "ft_price": 107480.0,
+      "reference_open": 107480.0,
+      "ft_fee_usdt": 5.5090252237536,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1751644800000,
+      "side": "sell",
+      "amount_btc": 0.0854271372,
+      "ft_price": 107592.1,
+      "reference_open": 107592.1,
+      "ft_fee_usdt": 5.514771053001672,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1751814000000,
+      "side": "buy",
+      "amount_btc": 0.0842735314,
+      "ft_price": 108934.1,
+      "reference_open": 108934.1,
+      "ft_fee_usdt": 5.508156778128444,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1751911200000,
+      "side": "sell",
+      "amount_btc": 0.0842735314,
+      "ft_price": 107950.0,
+      "reference_open": 107950.0,
+      "ft_fee_usdt": 5.458396628778,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1751979600000,
+      "side": "buy",
+      "amount_btc": 0.0833994447,
+      "ft_price": 108949.9,
+      "reference_open": 108949.9,
+      "ft_fee_usdt": 5.451816696072318,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1752559200000,
+      "side": "sell",
+      "amount_btc": 0.0833994447,
+      "ft_price": 117318.1,
+      "reference_open": 117318.1,
+      "ft_fee_usdt": 5.870558635955442,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1752674400000,
+      "side": "buy",
+      "amount_btc": 0.0823440864,
+      "ft_price": 118684.2,
+      "reference_open": 118684.2,
+      "ft_fee_usdt": 5.863765211468928,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1752757200000,
+      "side": "sell",
+      "amount_btc": 0.0823440864,
+      "ft_price": 117868.6,
+      "reference_open": 117868.6,
+      "ft_fee_usdt": 5.823469309348225,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1752768000000,
+      "side": "buy",
+      "amount_btc": 0.0815479571,
+      "ft_price": 118876.0,
+      "reference_open": 118876.0,
+      "ft_fee_usdt": 5.816456968931759,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1752858000000,
+      "side": "sell",
+      "amount_btc": 0.0815479571,
+      "ft_price": 117552.1,
+      "reference_open": 117552.1,
+      "ft_fee_usdt": 5.7516801646889455,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753081200000,
+      "side": "buy",
+      "amount_btc": 0.0803341841,
+      "ft_price": 119184.2,
+      "reference_open": 119184.2,
+      "ft_fee_usdt": 5.7447392787667315,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753124400000,
+      "side": "sell",
+      "amount_btc": 0.0803341841,
+      "ft_price": 117147.1,
+      "reference_open": 117147.1,
+      "ft_fee_usdt": 5.646550018908666,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753185600000,
+      "side": "buy",
+      "amount_btc": 0.078886382,
+      "ft_price": 119152.7,
+      "reference_open": 119152.7,
+      "ft_fee_usdt": 5.63971524511884,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753282800000,
+      "side": "sell",
+      "amount_btc": 0.078886382,
+      "ft_price": 118223.9,
+      "reference_open": 118223.9,
+      "ft_fee_usdt": 5.595753442157879,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753318800000,
+      "side": "buy",
+      "amount_btc": 0.0782396764,
+      "ft_price": 119057.5,
+      "reference_open": 119057.5,
+      "ft_fee_usdt": 5.5890121637957995,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753336800000,
+      "side": "sell",
+      "amount_btc": 0.0782396764,
+      "ft_price": 117600.9,
+      "reference_open": 117600.9,
+      "ft_fee_usdt": 5.520633816209255,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753369200000,
+      "side": "buy",
+      "amount_btc": 0.0771887567,
+      "ft_price": 119058.1,
+      "reference_open": 119058.1,
+      "ft_fee_usdt": 5.513968028438562,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753408800000,
+      "side": "sell",
+      "amount_btc": 0.0771887567,
+      "ft_price": 117368.1,
+      "reference_open": 117368.1,
+      "ft_fee_usdt": 5.4356986291447615,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753527600000,
+      "side": "buy",
+      "amount_btc": 0.0766956098,
+      "ft_price": 117980.0,
+      "reference_open": 117980.0,
+      "ft_fee_usdt": 5.4291288265223985,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753732800000,
+      "side": "sell",
+      "amount_btc": 0.0766956098,
+      "ft_price": 118074.0,
+      "reference_open": 118074.0,
+      "ft_fee_usdt": 5.433454458915119,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753776000000,
+      "side": "buy",
+      "amount_btc": 0.0760757322,
+      "ft_price": 118893.3,
+      "reference_open": 118893.3,
+      "ft_fee_usdt": 5.426936910704556,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753804800000,
+      "side": "sell",
+      "amount_btc": 0.0760757322,
+      "ft_price": 117384.1,
+      "reference_open": 117384.1,
+      "ft_fee_usdt": 5.358048813682812,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753945200000,
+      "side": "buy",
+      "amount_btc": 0.0751427055,
+      "ft_price": 118698.1,
+      "reference_open": 118698.1,
+      "ft_fee_usdt": 5.351577823025731,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1753992000000,
+      "side": "sell",
+      "amount_btc": 0.0751427055,
+      "ft_price": 116781.0,
+      "reference_open": 116781.0,
+      "ft_fee_usdt": 5.2651441745972996,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1754269200000,
+      "side": "buy",
+      "amount_btc": 0.0762739433,
+      "ft_price": 114909.8,
+      "reference_open": 114909.8,
+      "ft_fee_usdt": 5.258774141888603,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1754406000000,
+      "side": "sell",
+      "amount_btc": 0.0762739433,
+      "ft_price": 113039.2,
+      "reference_open": 113039.2,
+      "ft_fee_usdt": 5.1731673188864145,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1754496000000,
+      "side": "buy",
+      "amount_btc": 0.0746127584,
+      "ft_price": 115416.1,
+      "reference_open": 115416.1,
+      "ft_fee_usdt": 5.1669081508621435,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1754992800000,
+      "side": "sell",
+      "amount_btc": 0.0746127584,
+      "ft_price": 118408.1,
+      "reference_open": 118408.1,
+      "ft_fee_usdt": 5.300852974741825,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1755014400000,
+      "side": "buy",
+      "amount_btc": 0.0735757641,
+      "ft_price": 119934.7,
+      "reference_open": 119934.7,
+      "ft_fee_usdt": 5.294572316762561,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1755187200000,
+      "side": "sell",
+      "amount_btc": 0.0735757641,
+      "ft_price": 118237.9,
+      "reference_open": 118237.9,
+      "ft_fee_usdt": 5.219666302847633,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1755442800000,
+      "side": "buy",
+      "amount_btc": 0.0735365325,
+      "ft_price": 118158.0,
+      "reference_open": 118158.0,
+      "ft_fee_usdt": 5.213357764281,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1755453600000,
+      "side": "sell",
+      "amount_btc": 0.0735365325,
+      "ft_price": 117903.5,
+      "reference_open": 117903.5,
+      "ft_fee_usdt": 5.20212873576825,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1755878400000,
+      "side": "buy",
+      "amount_btc": 0.074413265,
+      "ft_price": 116374.4,
+      "reference_open": 116374.4,
+      "ft_fee_usdt": 5.1958794398496,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1756044000000,
+      "side": "sell",
+      "amount_btc": 0.074413265,
+      "ft_price": 114560.0,
+      "reference_open": 114560.0,
+      "ft_fee_usdt": 5.11487018304,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1756314000000,
+      "side": "buy",
+      "amount_btc": 0.075943085,
+      "ft_price": 112116.5,
+      "reference_open": 112116.5,
+      "ft_fee_usdt": 5.108683733641499,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1756447200000,
+      "side": "sell",
+      "amount_btc": 0.075943085,
+      "ft_price": 111312.1,
+      "reference_open": 111312.1,
+      "ft_fee_usdt": 5.072030563097099,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1756753200000,
+      "side": "buy",
+      "amount_btc": 0.0772948601,
+      "ft_price": 109233.7,
+      "reference_open": 109233.7,
+      "ft_fee_usdt": 5.065922135823221,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1756764000000,
+      "side": "sell",
+      "amount_btc": 0.0772948601,
+      "ft_price": 107790.4,
+      "reference_open": 107790.4,
+      "ft_fee_usdt": 4.998986332873824,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1756778400000,
+      "side": "buy",
+      "amount_btc": 0.0761313142,
+      "ft_price": 109305.6,
+      "reference_open": 109305.6,
+      "ft_fee_usdt": 4.9929473864517115,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1756998000000,
+      "side": "sell",
+      "amount_btc": 0.0761313142,
+      "ft_price": 109832.7,
+      "reference_open": 109832.7,
+      "ft_fee_usdt": 5.017024675880603,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1757048400000,
+      "side": "buy",
+      "amount_btc": 0.0749434478,
+      "ft_price": 111440.0,
+      "reference_open": 111440.0,
+      "ft_fee_usdt": 5.0110186936991985,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1757134800000,
+      "side": "sell",
+      "amount_btc": 0.0749434478,
+      "ft_price": 110872.4,
+      "reference_open": 110872.4,
+      "ft_fee_usdt": 4.985495953116431,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1757250000000,
+      "side": "buy",
+      "amount_btc": 0.0746830009,
+      "ft_price": 111125.2,
+      "reference_open": 111125.2,
+      "ft_fee_usdt": 4.979498046967608,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1757455200000,
+      "side": "sell",
+      "amount_btc": 0.0746830009,
+      "ft_price": 111301.2,
+      "reference_open": 111301.2,
+      "ft_fee_usdt": 4.9873845718626475,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1757494800000,
+      "side": "buy",
+      "amount_btc": 0.0738812656,
+      "ft_price": 112374.1,
+      "reference_open": 112374.1,
+      "ft_fee_usdt": 4.981404437196575,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1757901600000,
+      "side": "sell",
+      "amount_btc": 0.0738812656,
+      "ft_price": 115232.7,
+      "reference_open": 115232.7,
+      "ft_fee_usdt": 5.108122628703071,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1757912400000,
+      "side": "buy",
+      "amount_btc": 0.0732747619,
+      "ft_price": 116048.8,
+      "reference_open": 116048.8,
+      "ft_fee_usdt": 5.102068913268432,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1757930400000,
+      "side": "sell",
+      "amount_btc": 0.0732747619,
+      "ft_price": 114866.5,
+      "reference_open": 114866.5,
+      "ft_fee_usdt": 5.0500892626718095,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1758009600000,
+      "side": "buy",
+      "amount_btc": 0.0725753433,
+      "ft_price": 115833.6,
+      "reference_open": 115833.6,
+      "ft_fee_usdt": 5.043997971404927,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1758034800000,
+      "side": "sell",
+      "amount_btc": 0.0725753433,
+      "ft_price": 115291.1,
+      "reference_open": 115291.1,
+      "ft_fee_usdt": 5.020374697160777,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1758038400000,
+      "side": "buy",
+      "amount_btc": 0.072094779,
+      "ft_price": 115920.0,
+      "reference_open": 115920.0,
+      "ft_fee_usdt": 5.014336069007999,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1758142800000,
+      "side": "sell",
+      "amount_btc": 0.072094779,
+      "ft_price": 115622.0,
+      "reference_open": 115622.0,
+      "ft_fee_usdt": 5.001445522522799,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1758150000000,
+      "side": "buy",
+      "amount_btc": 0.0714269626,
+      "ft_price": 116562.8,
+      "reference_open": 116562.8,
+      "ft_fee_usdt": 4.995436053690767,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1758290400000,
+      "side": "sell",
+      "amount_btc": 0.0714269626,
+      "ft_price": 116288.0,
+      "reference_open": 116288.0,
+      "ft_fee_usdt": 4.983659176097279,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1758736800000,
+      "side": "buy",
+      "amount_btc": 0.0729265079,
+      "ft_price": 113760.0,
+      "reference_open": 113760.0,
+      "ft_fee_usdt": 4.9776717232224,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1758776400000,
+      "side": "sell",
+      "amount_btc": 0.0729265079,
+      "ft_price": 111740.1,
+      "reference_open": 111740.1,
+      "ft_fee_usdt": 4.889289171238074,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1759082400000,
+      "side": "buy",
+      "amount_btc": 0.0738533406,
+      "ft_price": 110204.2,
+      "reference_open": 110204.2,
+      "ft_fee_usdt": 4.883368990890311,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1759856400000,
+      "side": "sell",
+      "amount_btc": 0.0738533406,
+      "ft_price": 121694.9,
+      "reference_open": 121694.9,
+      "ft_fee_usdt": 5.392544939389763,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1760317200000,
+      "side": "buy",
+      "amount_btc": 0.077873796,
+      "ft_price": 115280.1,
+      "reference_open": 115280.1,
+      "ft_fee_usdt": 5.386379394155759,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1760421600000,
+      "side": "sell",
+      "amount_btc": 0.077873796,
+      "ft_price": 112498.0,
+      "reference_open": 112498.0,
+      "ft_fee_usdt": 5.2563877814448,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1760918400000,
+      "side": "buy",
+      "amount_btc": 0.0805341532,
+      "ft_price": 108649.6,
+      "reference_open": 108649.6,
+      "ft_fee_usdt": 5.250002118911231,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1761037200000,
+      "side": "sell",
+      "amount_btc": 0.0805341532,
+      "ft_price": 107698.6,
+      "reference_open": 107698.6,
+      "ft_fee_usdt": 5.204049331095312,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1761062400000,
+      "side": "buy",
+      "amount_btc": 0.0763750434,
+      "ft_price": 113426.6,
+      "reference_open": 113426.6,
+      "ft_fee_usdt": 5.197776898628663,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1761105600000,
+      "side": "sell",
+      "amount_btc": 0.0763750434,
+      "ft_price": 108219.7,
+      "reference_open": 108219.7,
+      "ft_fee_usdt": 4.959170570540987,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1761264000000,
+      "side": "buy",
+      "amount_btc": 0.0749962284,
+      "ft_price": 110073.9,
+      "reference_open": 110073.9,
+      "ft_fee_usdt": 4.953076407167255,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1761696000000,
+      "side": "sell",
+      "amount_btc": 0.0749962284,
+      "ft_price": 112892.9,
+      "reference_open": 112892.9,
+      "ft_fee_usdt": 5.079925027883015,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1762002000000,
+      "side": "buy",
+      "amount_btc": 0.0768681277,
+      "ft_price": 110013.2,
+      "reference_open": 110013.2,
+      "ft_fee_usdt": 5.0739052237713835,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1762135200000,
+      "side": "sell",
+      "amount_btc": 0.0768681277,
+      "ft_price": 109672.0,
+      "reference_open": 109672.0,
+      "ft_fee_usdt": 5.058168780668639,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1787184000000,
+      "side": "buy",
+      "amount_btc": 0.1214376876,
+      "ft_price": 69337.2,
+      "reference_open": 69337.2,
+      "ft_fee_usdt": 5.052089539595231,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1787756400000,
+      "side": "sell",
+      "amount_btc": 0.1214376876,
+      "ft_price": 77795.5,
+      "reference_open": 77795.5,
+      "ft_fee_usdt": 5.668383375411479,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1787803200000,
+      "side": "buy",
+      "amount_btc": 0.1196937718,
+      "ft_price": 78839.4,
+      "reference_open": 78839.4,
+      "ft_fee_usdt": 5.6619510914693505,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1787936400000,
+      "side": "sell",
+      "amount_btc": 0.1196937718,
+      "ft_price": 77785.9,
+      "reference_open": 77785.9,
+      "ft_fee_usdt": 5.586292658314571,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1788102000000,
+      "side": "buy",
+      "amount_btc": 0.1180404635,
+      "ft_price": 78780.1,
+      "reference_open": 78780.1,
+      "ft_fee_usdt": 5.57954371114581,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1788141600000,
+      "side": "sell",
+      "amount_btc": 0.1180404635,
+      "ft_price": 77641.0,
+      "reference_open": 77641.0,
+      "ft_fee_usdt": 5.4988677759621,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1788195600000,
+      "side": "buy",
+      "amount_btc": 0.1164053952,
+      "ft_price": 78636.4,
+      "reference_open": 78636.4,
+      "ft_fee_usdt": 5.492220731463168,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1788264000000,
+      "side": "sell",
+      "amount_btc": 0.1164053952,
+      "ft_price": 78087.8,
+      "reference_open": 78087.8,
+      "ft_fee_usdt": 5.453904731579136,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1788436800000,
+      "side": "buy",
+      "amount_btc": 0.1164922717,
+      "ft_price": 77935.6,
+      "reference_open": 77935.6,
+      "ft_fee_usdt": 5.447337054181511,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1788768000000,
+      "side": "sell",
+      "amount_btc": 0.1164922717,
+      "ft_price": 79401.3,
+      "reference_open": 79401.3,
+      "ft_fee_usdt": 5.549782687759925,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1788958800000,
+      "side": "buy",
+      "amount_btc": 0.1160497667,
+      "ft_price": 79609.3,
+      "reference_open": 79609.3,
+      "ft_fee_usdt": 5.543184415290186,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1788969600000,
+      "side": "sell",
+      "amount_btc": 0.1160497667,
+      "ft_price": 78595.3,
+      "reference_open": 78595.3,
+      "ft_fee_usdt": 5.472579737229905,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1789365600000,
+      "side": "buy",
+      "amount_btc": 0.1173826549,
+      "ft_price": 77609.0,
+      "reference_open": 77609.0,
+      "ft_fee_usdt": 5.465970278480459,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1789466400000,
+      "side": "sell",
+      "amount_btc": 0.1173826549,
+      "ft_price": 76980.7,
+      "reference_open": 76980.7,
+      "ft_fee_usdt": 5.421719365236258,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1789657200000,
+      "side": "buy",
+      "amount_btc": 0.1179766911,
+      "ft_price": 76500.8,
+      "reference_open": 76500.8,
+      "ft_fee_usdt": 5.415186750301728,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1790190000000,
+      "side": "sell",
+      "amount_btc": 0.1179766911,
+      "ft_price": 84323.9,
+      "reference_open": 84323.9,
+      "ft_fee_usdt": 5.968952821588373,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1790474400000,
+      "side": "buy",
+      "amount_btc": 0.1176109941,
+      "ft_price": 84489.3,
+      "reference_open": 84489.3,
+      "ft_fee_usdt": 5.962122338287878,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1790564400000,
+      "side": "sell",
+      "amount_btc": 0.1176109941,
+      "ft_price": 83436.0,
+      "reference_open": 83436.0,
+      "ft_fee_usdt": 5.88779454223656,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1790686800000,
+      "side": "buy",
+      "amount_btc": 0.1162246217,
+      "ft_price": 84329.3,
+      "reference_open": 84329.3,
+      "ft_fee_usdt": 5.880684594435486,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1790697600000,
+      "side": "sell",
+      "amount_btc": 0.1162246217,
+      "ft_price": 83080.2,
+      "reference_open": 83080.2,
+      "ft_fee_usdt": 5.793578889456204,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1790773200000,
+      "side": "buy",
+      "amount_btc": 0.1130824179,
+      "ft_price": 85285.5,
+      "reference_open": 85285.5,
+      "ft_fee_usdt": 5.7865743310862685,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1791014400000,
+      "side": "sell",
+      "amount_btc": 0.1130824179,
+      "ft_price": 84573.9,
+      "reference_open": 84573.9,
+      "ft_fee_usdt": 5.738292661939685,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1791050400000,
+      "side": "buy",
+      "amount_btc": 0.1123729489,
+      "ft_price": 85005.3,
+      "reference_open": 85005.3,
+      "ft_fee_usdt": 5.7313777398775025,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1791338400000,
+      "side": "sell",
+      "amount_btc": 0.1123729489,
+      "ft_price": 84388.0,
+      "reference_open": 84388.0,
+      "ft_fee_usdt": 5.68975704706392,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1791644400000,
+      "side": "buy",
+      "amount_btc": 0.114124033,
+      "ft_price": 82993.1,
+      "reference_open": 82993.1,
+      "ft_fee_usdt": 5.68290436990338,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1791824400000,
+      "side": "sell",
+      "amount_btc": 0.114124033,
+      "ft_price": 82508.4,
+      "reference_open": 82508.4,
+      "ft_fee_usdt": 5.649714818626319,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1791882000000,
+      "side": "buy",
+      "amount_btc": 0.1125159414,
+      "ft_price": 83586.9,
+      "reference_open": 83586.9,
+      "ft_fee_usdt": 5.642915245324596,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1791986400000,
+      "side": "sell",
+      "amount_btc": 0.1125159414,
+      "ft_price": 82333.5,
+      "reference_open": 82333.5,
+      "ft_fee_usdt": 5.55829875675414,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1792152000000,
+      "side": "buy",
+      "amount_btc": 0.1119660742,
+      "ft_price": 82637.8,
+      "reference_open": 82637.8,
+      "ft_fee_usdt": 5.551578027914855,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1792159200000,
+      "side": "sell",
+      "amount_btc": 0.1119660742,
+      "ft_price": 82028.0,
+      "reference_open": 82028.0,
+      "ft_fee_usdt": 5.51061188068656,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1792321200000,
+      "side": "buy",
+      "amount_btc": 0.1117433498,
+      "ft_price": 82092.5,
+      "reference_open": 82092.5,
+      "ft_fee_usdt": 5.5039745660739,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1792335600000,
+      "side": "sell",
+      "amount_btc": 0.1117433498,
+      "ft_price": 81103.5,
+      "reference_open": 81103.5,
+      "ft_fee_usdt": 5.43766606230258,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1792375200000,
+      "side": "buy",
+      "amount_btc": 0.1097944062,
+      "ft_price": 82443.5,
+      "reference_open": 82443.5,
+      "ft_fee_usdt": 5.43110107652982,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1792483200000,
+      "side": "sell",
+      "amount_btc": 0.1097944062,
+      "ft_price": 81566.6,
+      "reference_open": 81566.6,
+      "ft_fee_usdt": 5.373333847651752,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1792508400000,
+      "side": "buy",
+      "amount_btc": 0.107415953,
+      "ft_price": 83272.1,
+      "reference_open": 83272.1,
+      "ft_fee_usdt": 5.36685118788678,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1792663200000,
+      "side": "sell",
+      "amount_btc": 0.107415953,
+      "ft_price": 81960.5,
+      "reference_open": 81960.5,
+      "ft_fee_usdt": 5.282319129513899,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1793131200000,
+      "side": "buy",
+      "amount_btc": 0.1088169654,
+      "ft_price": 80807.4,
+      "reference_open": 80807.4,
+      "ft_fee_usdt": 5.275929629918375,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1793253600000,
+      "side": "sell",
+      "amount_btc": 0.1088169654,
+      "ft_price": 80236.7,
+      "reference_open": 80236.7,
+      "ft_fee_usdt": 5.2386685246261075,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1793293200000,
+      "side": "buy",
+      "amount_btc": 0.1073027231,
+      "ft_price": 81271.0,
+      "reference_open": 81271.0,
+      "ft_fee_usdt": 5.23235976543606,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1793307600000,
+      "side": "sell",
+      "amount_btc": 0.1073027231,
+      "ft_price": 78858.1,
+      "reference_open": 78858.1,
+      "ft_fee_usdt": 5.077013321095266,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1793552400000,
+      "side": "buy",
+      "amount_btc": 0.1081579987,
+      "ft_price": 78139.2,
+      "reference_open": 78139.2,
+      "ft_fee_usdt": 5.070827695211423,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1793635200000,
+      "side": "sell",
+      "amount_btc": 0.1081579987,
+      "ft_price": 77514.1,
+      "reference_open": 77514.1,
+      "ft_fee_usdt": 5.030261956219001,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1793746800000,
+      "side": "buy",
+      "amount_btc": 0.1075200062,
+      "ft_price": 77880.1,
+      "reference_open": 77880.1,
+      "ft_fee_usdt": 5.024201300913972,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1793754000000,
+      "side": "sell",
+      "amount_btc": 0.1075200062,
+      "ft_price": 77243.4,
+      "reference_open": 77243.4,
+      "ft_fee_usdt": 4.983126508145448,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1793782800000,
+      "side": "buy",
+      "amount_btc": 0.1056752864,
+      "ft_price": 78497.1,
+      "reference_open": 78497.1,
+      "ft_fee_usdt": 4.977122114441664,
+      "reference_fee_rate": 0.0006
+    },
+    {
+      "ts": 1793901600000,
+      "side": "sell",
+      "amount_btc": 0.1056752864,
+      "ft_price": 75941.0,
+      "reference_open": 75941.0,
+      "ft_fee_usdt": 4.81505215470144,
+      "reference_fee_rate": 0.0006
+    }
+  ],
+  "freqtrade_version": "2026.4",
+  "initial_usdt": 10000.0,
+  "fee": 0.0006,
+  "replay_sha256": "43800f255dccf2bb43e34eacc59d98b536b947d4cc6d44d9a0d628ffdacca464",
+  "adapter_sha256": "565c70c9432bccbcc498d020119f5f7a680de5425ceae079e1100e04b23147e5"
+}

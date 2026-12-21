@@ -1,0 +1,65 @@
+{
+  "source": "OKX V5 public API",
+  "candles_endpoint": "/api/v5/market/history-candles",
+  "funding_endpoint": null,
+  "bar": "1H",
+  "interval_ms": 3600000,
+  "window_start_inclusive_utc": "2026-01-20T17:22:45.479000+00:00",
+  "window_end_exclusive_utc": "2026-11-16T17:22:45.479000+00:00",
+  "fetched_at_utc": "2026-11-16T17:23:03.239271+00:00",
+  "candle_timestamp_semantics": "UTC millisecond candle open time",
+  "candle_volume_semantics": "OKX vol field; contracts for derivatives",
+  "funding_stats": {},
+  "instruments": {
+    "BTC-USDT": {
+      "rows": 7199,
+      "first_ts": 1768932000000,
+      "last_ts": 1794844800000
+    }
+  },
+  "aligned_timestamps": 7199,
+  "aligned_panel_schema": [
+    "ts",
+    "instId",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "aligned_start_utc": "2026-01-20T18:00:00+00:00",
+  "aligned_end_utc": "2026-11-16T17:00:00+00:00",
+  "aligned_last_bar_open_utc": "2026-11-16T16:00:00+00:00",
+  "alignment_policy": "strict continuous series; exact common timestamp intersection; no fill",
+  "artifacts": [
+    {
+      "file": "BTC-USDT_1H.csv",
+      "rows": 7199,
+      "bytes": 429796,
+      "sha256": "1748616d2c4f996f9db450cd6fe9ef06a8997e8be983ca3a05f1b275a70ceef8",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "aligned_1H.csv",
+      "rows": 7199,
+      "bytes": 494594,
+      "sha256": "44868a6dc383d8ba70460e444f03ec199ca4a3b04298c09af5b4221f0c1b44ee",
+      "columns": [
+        "ts",
+        "instId",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    }
+  ]
+}

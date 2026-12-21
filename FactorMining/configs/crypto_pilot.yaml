@@ -1,0 +1,30 @@
+# 冻结的 30 个 USDⓈ-M 合约，日线按 UTC 开盘日命名。
+# 只覆盖数据与分段，沿用主配置的费用、闸门和试验预算。
+research_only: true
+data:
+  dir: data/crypto-pilot
+  kind: crypto_pilot
+  freq: 1d
+  bars_per_year: 365
+  warmup_start: "2022-09-01"
+  universe_top_n: 30
+  min_listing_days: 90
+  liquidity_window: 30
+  require_funding: true
+  # 合约公告以最后一次更新后的次日 UTC 00:00 起视为可知。
+  # 限制时刻均为 USDⓈ-M 永续合约事件，日内结算不能冒充日收盘价。
+  contract_events:
+    - symbol: WAVESUSDT
+      available_at: "2024-06-04T00:00:00Z"
+      no_open_at: "2024-06-11T08:30:00Z"
+      settlement_at: "2024-06-11T09:00:00Z"
+      source: "https://www.binance.com/en/support/announcement/detail/f65faeeefe07417a8b6dd2900ba8da7e"
+    - symbol: OCEANUSDT
+      available_at: "2024-06-21T00:00:00Z"
+      no_open_at: "2024-06-25T08:30:00Z"
+      settlement_at: "2024-06-25T09:00:00Z"
+      source: "https://www.binance.com/en/support/announcement/detail/e485541c370240adba3929fded74f269"
+splits:
+  train: ["2023-01-01", "2023-12-31"]
+  valid: ["2024-01-01", "2024-06-30"]
+  test: ["2024-07-01", "2025-12-31"]

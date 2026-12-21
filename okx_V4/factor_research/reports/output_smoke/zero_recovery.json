@@ -1,0 +1,39 @@
+{
+  "settlements": [
+    {
+      "date": "2022-03-18",
+      "symbol": "SYN009",
+      "units": 7026.032392347732,
+      "last_close": 0.015149303478504694,
+      "price": 0.0,
+      "recovery_mode": "zero",
+      "cost_usd": 0.0,
+      "settlement_pnl_usd": -106.43949696148015
+    },
+    {
+      "date": "2022-04-05",
+      "symbol": "SYN037",
+      "units": 170692.31370811097,
+      "last_close": 0.016379081668601886,
+      "price": 0.0,
+      "recovery_mode": "zero",
+      "cost_usd": 0.0,
+      "settlement_pnl_usd": -2795.783346427763
+    },
+    {
+      "date": "2022-05-03",
+      "symbol": "SYN012",
+      "units": 130607.5693057888,
+      "last_close": 0.012620025090403744,
+      "price": 0.0,
+      "recovery_mode": "zero",
+      "cost_usd": 0.0,
+      "settlement_pnl_usd": -1648.2708016357005
+    }
+  ],
+  "n_settlements": 3,
+  "base_oos_return": null,
+  "zero_oos_return": null,
+  "oos_delta": null,
+  "assumption": "zero 场景只改退市结算价，不改信号/成本；结算发生在末根 bar 次日缺价时，空头在零回收下为正收益"
+}

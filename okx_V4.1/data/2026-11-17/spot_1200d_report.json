@@ -1,0 +1,89 @@
+{
+  "kind": "long_only_spot_fixed_ema_half_kelly_holdout",
+  "data_sha256": "48b428c28a137a8aca0f77657dfa6391fb9c7a7a5aee032b62b7172a9b8d558b",
+  "first_bar_utc": "2023-08-04T22:00:00+00:00",
+  "last_bar_utc": "2026-11-16T20:00:00+00:00",
+  "holdout_start_utc": "2025-07-24T21:00:00+00:00",
+  "bars": 28799,
+  "instruments": [
+    "BTC-USDT",
+    "ETH-USDT",
+    "SOL-USDT",
+    "XRP-USDT"
+  ],
+  "weights": {
+    "BTC-USDT": 0.11682242990654207,
+    "ETH-USDT": 0.11682242990654207,
+    "SOL-USDT": 0.11682242990654207,
+    "XRP-USDT": 0.11682242990654207
+  },
+  "btc_ahr999_gate": {
+    "source": "BTC-USDT spot 1H resampled to complete UTC days",
+    "history_sha256": "10cc59fb11c7b8cc0053ad1e8e547244a1ec07ad000cb4094366dc9e33797efe",
+    "long_veto_bars": 2245,
+    "short_veto_bars": 0,
+    "rule": "Ahr999 > 1.2 vetoes BTC longs; Ahr999 < 0.45 vetoes BTC shorts. Anti-Ahr999 is its reciprocal."
+  },
+  "train": {
+    "observations": 17279,
+    "total_return": 0.6264721450373598,
+    "annualized_return": 0.27966562294141695,
+    "annualized_sharpe": 1.5356879703959383,
+    "annualized_sortino": 2.2011103336372293,
+    "annualized_volatility": 0.1699849248729823,
+    "max_drawdown": -0.21401580480784166,
+    "calmar_ratio": 1.3067521961404687,
+    "profit_factor_per_bar": 1.0625629723585706,
+    "worst_bar_return": -0.023331506841881,
+    "best_bar_return": 0.03659890273882857,
+    "win_rate": 0.36518317032235664
+  },
+  "holdout": {
+    "observations": 11520,
+    "total_return": -0.22112215222427956,
+    "annualized_return": -0.17306478537893344,
+    "annualized_sharpe": -1.220906158257619,
+    "annualized_sortino": -1.7267339877359922,
+    "annualized_volatility": 0.14681819383347317,
+    "max_drawdown": -0.28035255865381725,
+    "calmar_ratio": -0.6173112391409844,
+    "profit_factor_per_bar": 0.9483880183053514,
+    "worst_bar_return": -0.02025199896594501,
+    "best_bar_return": 0.019378145723409283,
+    "win_rate": 0.29609375
+  },
+  "holdout_double_execution_cost": {
+    "observations": 11520,
+    "total_return": -0.2914704128664508,
+    "annualized_return": -0.23049805498541132,
+    "annualized_sharpe": -1.708225814993121,
+    "annualized_sortino": -2.4056914590788603,
+    "annualized_volatility": 0.14705179305866328,
+    "max_drawdown": -0.3313326607568867,
+    "calmar_ratio": -0.695669586146045,
+    "profit_factor_per_bar": 0.9286641058713039,
+    "worst_bar_return": -0.02025199896594501,
+    "best_bar_return": 0.019378145723409283,
+    "win_rate": 0.29348958333333336
+  },
+  "holdout_remove_one_asset_total_return": {
+    "BTC-USDT": -0.18175025367883757,
+    "ETH-USDT": -0.1805894814014677,
+    "SOL-USDT": -0.16738577899269558,
+    "XRP-USDT": -0.14593187353231696
+  },
+  "holdout_uncertainty": {
+    "status": "descriptive_only",
+    "daily_observations": 481,
+    "block_days": 7,
+    "bootstrap_draws": 2000,
+    "mean_daily_return_ci95": [
+      -0.0012233792368960277,
+      0.0003636439905359925
+    ],
+    "bootstrap_fraction_mean_positive": 0.1115,
+    "interpretation": "Conditional uncertainty for this fixed historical sample; not live-system success probability. Selection and regime uncertainty are not covered."
+  },
+  "research_evidence_status": "insufficient_or_failed",
+  "limitations": "Full fills at next open, fixed costs, no order book or terminal liquidation cost; historical holdout is not live profitability probability."
+}

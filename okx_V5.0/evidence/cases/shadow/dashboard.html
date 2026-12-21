@@ -1,0 +1,3288 @@
+<!doctype html>
+<!-- OKX V5 OFFLINE MONITOR -->
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-uKEr3Qbi2eKoENMS4h8iAXT7acZ6zLpd'; style-src 'nonce-uKEr3Qbi2eKoENMS4h8iAXT7acZ6zLpd'; object-src 'none'; frame-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>交易回放台 · OKX v5.0</title>
+<style nonce="uKEr3Qbi2eKoENMS4h8iAXT7acZ6zLpd">/* 所有视觉资源随页面发布。系统字体支持离线打开。 */
+:root{
+  color-scheme:dark;
+  --bg:#0b111a;
+  --panel:#121b27;
+  --soft:#162230;
+  --line:#263444;
+  --faint:#1f2c3a;
+  --text:#edf3fa;
+  --sub:#aec0d1;
+  --muted:#93a6bb;
+  --teal:#70e3c4;
+  --teal-soft:#16362f;
+  --coral:#ff8e8e;
+  --amber:#f5c175;
+  --blue:#88b7ff;
+  --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --gap:16px;
+  --pad:22px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{border:0;padding:0;background:none;cursor:pointer}
+a{text-decoration:none;color:var(--teal)}
+a,button,input,select,summary{outline-offset:3px}
+:focus-visible{outline:2px solid var(--teal)}
+::selection{background:#156151;color:white}
+h1,h2,h3,dl,dd,p,pre{margin:0}
+h1{font:650 clamp(22px,2.2vw,29px)/1.2 "Segoe UI","Microsoft YaHei UI",sans-serif;letter-spacing:-.6px}
+h2{font-size:16px;font-weight:600;line-height:1.5}
+h3{font-size:14px;font-weight:600}
+code,time,.mono,pre{font-family:var(--mono)}
+code{color:#bdcde1;font-size:.96em}
+time{color:#c2d0df}
+.ico{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+.shell{width:min(1380px,93.5%);margin-inline:auto}
+.top{background:#101925;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.bar,.brand,.bar nav,.bar button,.local,.context,.product,.context-facts,.context-facts>span,.attention,.attention button,footer,footer>span,.link,.code-link,.risk-foot,.section-head,.segments,.chart-note,.chart-info,.chart-info>span,.reason-line,.event-item summary,.filterbar,.filterbar label,.raw summary,.references,.references a{display:flex;align-items:center}
+.bar{min-height:66px;gap:clamp(22px,4vw,64px)}
+.brand{gap:10px;white-space:nowrap}
+.brand strong{font-size:18px;font-weight:640}
+.brand span{border:1px solid #364659;border-radius:5px;color:var(--sub);font:12px/20px var(--mono);padding:0 6px}
+.bar nav{align-self:stretch;gap:clamp(15px,2.2vw,34px)}
+.bar button{gap:7px;color:var(--sub);border-bottom:2px solid transparent;padding:2px 0 0;white-space:nowrap;min-height:100%}
+.bar button:hover,.bar button[aria-selected=true]{color:var(--teal)}
+.bar button[aria-selected=true]{border-bottom-color:currentColor}
+.tab-short{display:none}
+.local{gap:9px;margin-left:auto;white-space:nowrap;color:var(--sub);font-size:13px}
+.local i,.dot,.key{display:inline-block;flex:none;width:7px;height:7px;background:var(--muted);border-radius:50%}
+.local i{background:#86a6cb;box-shadow:0 0 0 4px #213448}
+.context{padding:25px 0 21px;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.product,.context-facts{flex-wrap:wrap;gap:12px}
+.meta{color:var(--sub);font-size:13px}
+.meta.date{border-left:1px solid #405368;line-height:16px;padding-left:12px}
+.context-facts{font-size:13px;gap:20px;color:var(--muted)}
+.context-facts>span,footer>span{gap:7px}
+.context-facts time,.context-facts code{font-size:13px}
+.attention{background:#32281d;border:1px solid #60462b;border-radius:10px;margin:0 0 var(--gap);gap:11px;padding:12px var(--pad);color:var(--amber);overflow-wrap:anywhere}
+.attention button{margin-left:auto;color:#ffe2b6;gap:6px;white-space:nowrap}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0;overflow:hidden}
+.view{display:grid;gap:var(--gap);outline-offset:3px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.view:focus{outline:none}
+.metrics,.breakdown,.costs{display:grid;align-items:start;padding:20px 0;grid-template-columns:repeat(5,minmax(0,1fr))}
+.metrics>div,.breakdown>div,.costs>div{min-width:0;padding:0 var(--pad);border-left:1px solid var(--line);overflow-wrap:anywhere}
+.metrics>:first-child,.breakdown>:first-child,.costs>:first-child{border:0}
+dt,.note,.muted,.chart-note{color:var(--muted);font-size:13px}
+.metric .big{font:600 clamp(23px,2.1vw,29px)/1.15 var(--mono);letter-spacing:-.7px;margin:9px 0 6px}
+.metric small{font-size:13px;color:var(--sub);font-weight:400;letter-spacing:0}
+.metric .note span{font-family:var(--mono)}
+.source-label:hover,.source-label:focus-visible{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.gain,.good{color:var(--teal)}
+.loss,.bad{color:var(--coral)}
+.neutral{color:var(--sub)}
+.separator{padding:0 4px;color:#516378}
+.primary-grid{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(318px,1fr);gap:var(--gap)}
+.section-head{padding:16px var(--pad);min-height:56px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.badge,.token{display:inline-flex;align-items:center;padding:3px 9px;border-radius:5px;background:#213042;color:#bacbdf;font-size:12px;font-weight:500;line-height:18px;justify-self:start;max-width:100%;overflow-wrap:anywhere}
+.badge.good{color:var(--teal);background:#18362f}
+.badge.bad{color:var(--coral);background:#40262f}
+.badge.warn{color:var(--amber);background:#392f22}
+.token{font:600 13px/18px var(--mono);color:var(--blue);background:#1c304c}
+.risk-panel,.chart-panel{display:flex;flex-direction:column}
+.risk-panel .section-head{padding-bottom:12px}
+.risk-lines{display:grid;padding:0 var(--pad) 11px;flex:1}
+.pair{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:30px;padding:3px 0}
+.pair dd{text-align:right;overflow-wrap:anywhere}
+.pair dt{flex:none}
+.risk-lines .pair dd,.decision-cards dd{font:14px/1.4 var(--mono)}
+.pair .badge{font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+.risk-foot{color:var(--sub);background:#121f2d;padding:12px var(--pad);gap:8px;width:100%;border-top:1px solid var(--line);font-size:13px}
+.risk-foot .ico:last-child{margin-left:auto}
+.risk-foot:hover,.link:hover,.code-link:hover,.reset:hover{color:var(--teal)}
+.chart-panel .section-head{padding-bottom:12px}
+.segments{gap:3px;background:#0d1520;padding:3px;border-radius:8px;flex-wrap:wrap}
+.segments button{color:var(--muted);border-radius:5px;padding:5px 13px;line-height:19px;font-size:13px}
+.segments [aria-pressed=true]{background:#1c3938;color:var(--teal)}
+.segments button:hover{color:var(--text)}
+.chart-info{padding:2px var(--pad) 10px;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;min-height:36px}
+.chart-info>span{gap:7px}
+.chart-info strong{font:600 16px/1.4 var(--mono);color:var(--text)}
+.tentative,.chart-info .tentative strong{color:var(--amber)}
+.chart-info .tentative .key{background:var(--amber)}
+.chart-info time{margin-left:auto;font-size:12px;color:var(--muted)}
+.key{background:var(--teal)}
+.key.k1{background:var(--coral)}
+.key.k2{background:var(--blue)}
+#chart-host{position:relative;min-height:210px;flex:1;margin:0 calc(var(--pad) - 6px)}
+#chart{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair;overflow:visible}
+#chart text{fill:var(--muted);font:12px var(--mono)}
+#chart .chart-empty{font:14px "Segoe UI","Microsoft YaHei UI",sans-serif}
+#chart .axis{stroke:#2a394a;stroke-dasharray:3 4}
+#chart .pointer{stroke:#607d98;stroke-dasharray:3 3}
+.chart-note{padding:7px var(--pad) 15px;justify-content:space-between;gap:8px;font-size:12px}
+.breakdown{grid-template-columns:.86fr repeat(6,minmax(0,1fr));padding-block:16px}
+.breakdown dd,.costs dd{font:600 17px/1.4 var(--mono);margin-top:3px}
+.unit dt{color:var(--text);font-size:14px;font-weight:600}
+.unit dd{font-size:13px;color:var(--muted);font-weight:400}
+.costs{padding-top:3px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.link,.code-link{gap:5px;color:#9bc5eb;font-size:13px;white-space:nowrap}
+.code-link{font:600 14px var(--mono);color:var(--teal)}
+.code-link .ico,.link .ico{width:15px;height:15px}
+.scroll{overflow:auto;scrollbar-color:#3b4e65 var(--soft);scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:12px var(--pad);border-top:1px solid var(--faint)}
+th{background:#162130;color:var(--muted);font-weight:400;font-size:12px;padding-block:9px}
+td{color:#d6e1ed;font-family:var(--mono),"Microsoft YaHei UI",sans-serif}
+td .badge,.overview-table td:last-child{font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+.overview-table td:last-child{white-space:normal;min-width:200px;color:var(--sub)}
+tbody tr:hover,summary:hover{background:var(--soft)}
+.empty{color:var(--muted);padding:25px var(--pad);text-align:center;border-top:1px solid var(--faint)}
+.filterbar{flex-wrap:wrap;gap:10px 14px;padding:4px var(--pad) 18px;color:var(--muted);font-size:13px}
+.filterbar label{gap:7px}
+select,input{appearance:auto;background:#0f1823;border:1px solid #354659;padding:7px 9px;border-radius:7px;color:var(--text);max-width:210px;font-size:13px;min-height:34px}
+input::placeholder{color:var(--muted)}
+output{margin-left:auto;font-family:var(--mono)}
+.reset{color:#a2c5ec}
+summary{list-style:none;cursor:pointer;outline-offset:-3px}
+summary::-webkit-details-marker{display:none}
+summary .ico{color:var(--muted);justify-self:end}
+details[open]>summary>.ico{transform:rotate(180deg)}
+.decision-item,.event-item,.raw{border-top:1px solid var(--faint);min-width:0}
+.decision-item>summary,.event-item>summary{display:grid;align-items:center;grid-template-columns:8% 22% 22% 22% 1fr 18px;gap:8px;padding:15px var(--pad);overflow-wrap:anywhere}
+.decision-item[open]>summary,.event-item[open]>summary{background:#162433}
+.detail-content{padding:18px var(--pad);background:#0f1824}
+.decision-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.decision-cards>div{padding:14px var(--pad);border-radius:9px;background:var(--panel);border:1px solid var(--line)}
+.decision-cards h3{margin-bottom:8px}
+.reason-line{justify-content:space-between;padding:15px 0;color:var(--sub);gap:10px}
+.raw summary{font-size:13px;color:var(--sub);padding:12px var(--pad);gap:9px}
+.detail-content .raw summary{padding-inline:8px}
+.raw pre{max-height:400px;overflow:auto;padding:14px var(--pad);background:#0a121d;font-size:13px;color:#bed3e7;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#3b4e65 var(--soft)}
+.event-item>summary{grid-template-columns:15px 10% 21% 16% 17% 9% 1fr 18px;font-size:13px;padding-block:13px}
+.event-item .dot{background:#6897bd;box-shadow:0 0 0 4px #1d3147;position:relative}
+.event-item[data-state=blocked] .dot,.event-item[data-state=reject] .dot,.event-item[data-state=mismatch] .dot{background:var(--coral);box-shadow:0 0 0 4px #3b222e}
+.event-item[data-state=matched] .dot,.event-item[data-state=filled] .dot{background:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.event-hashes{display:grid;grid-template-columns:80px 1fr;gap:7px;color:var(--muted);font-size:13px;padding-bottom:10px;overflow-wrap:anywhere}
+.event-item .code-link{margin-top:12px}
+.audit-facts{padding:0 var(--pad) 16px;display:grid;gap:5px}
+.audit-facts .pair{justify-content:flex-start;gap:15px}
+.audit-facts dt{width:120px}
+.audit-facts dd{text-align:left}
+.restricted,.references{padding:14px var(--pad);color:var(--sub);font-size:13px;border-top:1px solid var(--line)}
+.references{gap:11px 20px;flex-wrap:wrap}
+.references a{gap:6px}
+footer{justify-content:space-between;font-size:12px;color:var(--muted);padding:23px 0 32px;gap:10px;flex-wrap:wrap}
+.invalid{width:min(530px,92%);margin:12vh auto;padding:32px}
+.invalid h1{margin:18px 0;color:var(--coral);font-size:21px}
+.invalid p{margin:5px 0;color:var(--sub)}
+@media(max-width:1150px){
+  :root{--pad:17px;--gap:14px}
+  .shell{width:95%}
+  .bar{gap:22px}
+  .bar nav{gap:19px}
+  .local{font-size:12px}
+  .context-facts{gap:12px}
+  .metric .big{font-size:23px}
+  .metric small{font-size:11px}
+  .metric .note{font-size:12px}
+  .breakdown>div,.costs>div{padding-inline:14px}
+  .decision-cards .pair{flex-wrap:wrap}
+}
+@media(max-width:985px){
+  .bar{flex-wrap:wrap;gap:0 15px;padding-top:12px}
+  .bar nav{order:3;width:100%;min-height:49px;overflow:auto;scrollbar-width:none;gap:26px}
+  .bar button{padding:0}
+  .brand strong{font-size:16px}
+  .brand svg{width:30px;height:30px}
+  .context{padding:19px 0}
+  .primary-grid{grid-template-columns:minmax(0,1fr)}
+  .risk-lines{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+  .breakdown{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+  .unit{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+  .unit dd{margin:0}
+  .breakdown>div:nth-child(3n+2){border-left:0}
+  .costs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:15px}
+  .costs>div:nth-child(4){border:0}
+  .decision-cards{grid-template-columns:minmax(0,1fr)}
+  .decision-item>summary,.event-item>summary{font-size:12px}
+  .event-item>summary{grid-template-columns:12px 10% 24% 14% 14% 7% 1fr 18px}
+  .metrics>div{padding-inline:13px}
+  .metric .big{font-size:20px}
+  .metric small{display:block;margin-top:6px}
+  html{scroll-padding-top:110px}
+}
+@media(max-width:745px){
+  :root{--pad:14px;--gap:12px}
+  .shell{width:calc(100% - 28px)}
+  .bar nav{gap:20px}
+  .bar button{font-size:13px;gap:5px}
+  .bar button .ico{width:15px}
+  .bar{gap:0 8px}
+  .brand{gap:7px}
+  .brand span{font-size:11px;padding-inline:4px}
+  .local{gap:6px;font-size:11px}
+  .local i{width:6px;height:6px}
+  .context-facts{gap:5px 16px}
+  .context-facts>span,.context-facts code,.context-facts time{font-size:12px}
+  .context{gap:9px}
+  .product{gap:8px}
+  .meta.date{padding-left:8px}
+  .attention{font-size:12px;flex-wrap:wrap;gap:8px}
+  .attention>span{flex:1}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 0;padding:15px 0}
+  .metric:first-child{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:4px 0;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .metric:first-child dt{grid-column:1/-1}
+  .metric:first-child .note{justify-self:end;text-align:right}
+  .metric:first-child .big{font-size:25px;margin:0}
+  .metrics>div:nth-child(even){border-left:0}
+  .metric .big{font-size:21px;margin-block:6px}
+  .metric small{display:inline}
+  .section-head{padding-block:14px;min-height:48px}
+  .section-head h2{font-size:15px}
+  .muted,.chart-note{font-size:12px}
+  .chart-info{gap:6px 11px;font-size:12px}
+  .chart-info strong{font-size:14px}
+  .chart-info time{width:100%;margin-left:0}
+  .segments button{font-size:12px;padding:4px 9px}
+  .risk-lines{grid-template-columns:minmax(0,1fr)}
+  .decision-item>summary,.event-item>summary{grid-template-columns:1fr 1.55fr auto 16px;row-gap:8px;font-size:13px}
+  .decision-item>summary>:nth-child(2){grid-column:1/3;grid-row:2}
+  .decision-item>summary>:nth-child(3){grid-column:2;grid-row:1}
+  .decision-item>summary>:nth-child(4){grid-column:3/5;grid-row:2;justify-self:end}
+  .decision-item>summary>:nth-child(5){grid-column:3;grid-row:1}
+  .decision-item>summary>.ico{grid-column:4;grid-row:1}
+  .event-item>summary{grid-template-columns:9px 1fr auto auto 16px;gap:6px 9px}
+  .event-item>summary>time{grid-row:2;grid-column:2/4;font-size:12px}
+  .event-item>summary>.module{grid-row:3;grid-column:2/4;color:var(--muted)}
+  .event-item>summary>:nth-child(5){grid-row:1;grid-column:3}
+  .event-item>summary>.mono{grid-row:2;grid-column:4}
+  .event-item>summary>.badge{grid-row:1;grid-column:4}
+  .event-item>summary>.ico{grid-row:1;grid-column:5}
+  .event-hashes{grid-template-columns:55px 1fr}
+  .filterbar{gap:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filterbar>.ico{display:none}
+  .filterbar label{font-size:12px}
+  .filterbar .search{grid-column:1/-1}
+  select,input{min-width:0;flex:1;max-width:none;font-size:12px;padding:6px}
+  .filterbar .reset{justify-self:start}
+  .breakdown dd,.costs dd{font-size:15px}
+  .unit dd{font-size:12px}
+  .breakdown>div,.costs>div{padding-inline:11px}
+  .audit-facts .pair{align-items:flex-start;gap:9px}
+  .audit-facts dt{width:86px}
+  .audit-facts dd{font-size:13px}
+  .reason-line,.restricted,.raw pre{font-size:12px}
+}
+@media(max-width:600px){
+  .bar nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;overflow:visible}
+  .bar button{justify-content:center;gap:4px}
+  .tab-full{display:none}
+  .tab-short{display:inline}
+}
+@media(max-width:390px){
+  .brand span{font-size:10px;line-height:18px}
+  .brand svg{width:23px;height:23px}
+  .brand strong{font-size:15px}
+  .meta.date{border-left:0;padding:0}
+  .metric:first-child .big{font-size:21px}
+  .product .meta{font-size:12px}
+  .metric:first-child .note{font-size:11px}
+  .metric .big{font-size:19px}
+  .decision-item>summary,.event-item>summary{font-size:12px}
+  .chart-note{font-size:11px}
+}
+@media(max-width:350px){
+  .brand svg{display:none}
+  .bar button .ico{display:none}
+  .local{font-size:10px}
+}
+</style>
+</head><body>
+<header class="top"><div class="shell bar">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 34 34" width="34" height="34">
+<rect x="0.5" y="0.5" width="33" height="33" rx="9" fill="#193936" stroke="#2a5850"/>
+<path stroke="#75e0c0" stroke-width="1.5" d="M10 12v15M17 6v20M24 9v13"/>
+<path fill="#75e0c0" d="M8 15h4v8H8zM15 10h4v10h-4zM22 13h4v6h-4z"/></svg><strong>交易回放台</strong><span>v5.0.0</span></div>
+  <nav role="tablist" aria-label="查看本次运行"><button type="button" role="tab" id="tab-overview" aria-label="概览" aria-controls="overview" aria-selected="true" tabindex="0" data-go="overview"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span class="tab-full">概览</span><span class="tab-short" aria-hidden="true">概览</span></button><button type="button" role="tab" id="tab-decisions" aria-label="决策记录" aria-controls="decisions" aria-selected="false" tabindex="-1" data-go="decisions"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 14l4-5 4 3 6-8m-5 0h5v5"/></svg><span class="tab-full">决策记录</span><span class="tab-short" aria-hidden="true">决策</span></button><button type="button" role="tab" id="tab-ledger" aria-label="成交与账本" aria-controls="ledger" aria-selected="false" tabindex="-1" data-go="ledger"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2z M8 8h8m-8 4h8m-8 4h4"/></svg><span class="tab-full">成交与账本</span><span class="tab-short" aria-hidden="true">账本</span></button><button type="button" role="tab" id="tab-events" aria-label="事件追踪" aria-controls="events" aria-selected="false" tabindex="-1" data-go="events"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12 M3 5h.5M3 12h.5M3 19h.5"/></svg><span class="tab-full">事件追踪</span><span class="tab-short" aria-hidden="true">事件</span></button><button type="button" role="tab" id="tab-audit" aria-label="监控与来源" aria-controls="audit" aria-selected="false" tabindex="-1" data-go="audit"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 3l8 3v6q0 6-8 10-8-4-8-10V6z M8.8 12l2.3 2.3 4.3-4.3"/></svg><span class="tab-full">监控与来源</span><span class="tab-short" aria-hidden="true">监控</span></button></nav>
+  <div class="local"><i></i> 本地历史模拟 · 非实时</div>
+</div></header>
+<main class="shell"><section class="context">
+      <div class="product"><h1>BTC-USDT-SWAP</h1><span class="meta">USDT 线性永续</span>
+      <span class="meta date">影子观察 · sim-A</span></div>
+      <div class="context-facts"><span>运行 <code title="834b7f54d11044938f2162be4a1a7520">834b7f54d110…</code></span>
+      <span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2"/></svg> 最后成功 <time>2026-01-01 08:00:14 UTC</time></span></div></section>
+  <div role="tabpanel" tabindex="0" id="overview" aria-labelledby="tab-overview" class="view"><dl class="metrics panel"><div class="metric"><dt><button type="button" class="source-label" data-go="audit" title="M07 账本对账 · 历史记录 · 最后成功 2026-01-01 08:00:14 UTC">账户净值</button></dt><dd class="big">1,000.00 <small>USDT</small></dd><dd class="note">区间收益 <span class="neutral">0.000%</span></dd></div><div class="metric"><dt><button type="button" class="source-label" data-go="audit" title="M07 账本对账 · 历史记录 · 最后成功 2026-01-01 08:00:14 UTC">总名义敞口</button></dt><dd class="big">0.00 <small>USDT</small></dd><dd class="note">净敞口 0.00</dd></div><div class="metric"><dt><button type="button" class="source-label" data-go="audit" title="M07 账本对账 · 历史记录 · 最后成功 2026-01-01 08:00:14 UTC">期末持仓</button></dt><dd class="big">0 <small>张</small></dd><dd class="note">持平 <span class="separator">/</span> 活动委托 0 笔</dd></div><div class="metric"><dt><button type="button" class="source-label" data-go="audit" title="M07 账本对账 · 历史记录 · 最后成功 2026-01-01 08:00:14 UTC">手续费支出</button></dt><dd class="big">0.00 <small>USDT</small></dd><dd class="note">实际成交 0 笔</dd></div><div class="metric"><dt><button type="button" class="source-label" data-go="audit" title="M07 账本对账 · 历史记录 · 最后成功 2026-01-01 08:00:14 UTC">资金费收支</button></dt><dd class="big"><span class="neutral">0.00</span> <small>USDT</small></dd><dd class="note">永续结算</dd></div></dl><div class="primary-grid"><section class="panel chart-panel"><div class="section-head"><h2>资金与行情</h2><div class="segments" aria-label="切换指标"><button type="button" data-chart="0" aria-pressed="true">账户净值</button><button type="button" data-chart="1" aria-pressed="false">永续抵押品</button><button type="button" data-chart="2" aria-pressed="false">盘口</button></div></div><div class="chart-info" id="chart-info" aria-live="polite"></div><div id="chart-host"><svg id="chart" role="img" aria-label="历史记录变化图"></svg></div><div class="chart-note"><span id="chart-caption">按记录顺序 · UTC</span><span>单位 USDT</span></div></section><section class="panel risk-panel"><div class="section-head"><h2>风控与保护</h2><span class="badge quiet">历史已核验</span></div><dl class="risk-lines">
+        <div class="pair"><dt>独立对账</dt><dd><span class="badge good">账实相符</span></dd></div>
+        <div class="pair"><dt>风险状态</dt><dd><span class="badge good">正常</span></dd></div>
+        <div class="pair"><dt>冻结记录</dt><dd><span class="badge good">未见冻结</span></dd></div>
+        <div class="pair"><dt>有效保护</dt><dd><span class="badge quiet">无持仓</span></dd></div>
+        <div class="pair"><dt>保护触发价</dt><dd>—</dd></div>
+        <div class="pair"><dt>最大回撤</dt><dd>0.000%</dd></div>
+        <div class="pair"><dt>未实现盈亏</dt><dd>0.00 USDT</dd></div>
+        </dl>
+        <button class="risk-foot" data-go="audit"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg> 外部交易关闭 · 账户未授权 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></section></div><dl class="breakdown panel"><div class="unit"><dt>账户明细</dt><dd>USDT</dd></div><div><dt>现货现金</dt><dd>0.00</dd></div><div><dt>永续抵押品</dt><dd>1,000.00</dd></div><div><dt>可用余额</dt><dd>1,000.00</dd></div><div><dt>保证金占用</dt><dd>0.00</dd></div><div><dt>维持保证金</dt><dd>0.00</dd></div><div><dt>风险占用</dt><dd>—</dd></div></dl><section class="panel "><div class="section-head"><h2>决策轨迹</h2><button data-go="decisions" class="link">全部 2 轮 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div><div class="scroll"><table class="overview-table"><thead><tr><th scope="col">决策</th><th scope="col">时刻 · UTC</th><th scope="col">目标数量</th><th scope="col">独立风控</th><th scope="col">结果</th><th scope="col">依据</th></tr></thead><tbody><tr><td><button class="code-link" data-decision="D1" type="button">D1<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></td><td>01-01 07:00</td><td>+10 张</td><td><span class="badge bad">拒绝</span></td><td><span class="badge quiet">影子观察</span></td><td>受风险预算约束 · 影子模式不投递</td></tr><tr><td><button class="code-link" data-decision="D2" type="button">D2<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></td><td>01-01 08:00</td><td>+6 张</td><td><span class="badge bad">拒绝</span></td><td><span class="badge quiet">影子观察</span></td><td>影子模式不投递</td></tr></tbody></table></div></section></div><div role="tabpanel" tabindex="0" id="decisions" aria-labelledby="tab-decisions" class="view" hidden><section class="panel filterable"><div class="section-head"><h2>逐轮决策</h2><span class="muted">点击任意一轮查看证据 · UTC</span></div><div class="filterbar"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4"/></svg><label><span>决策</span><select data-filter="decisionId" aria-label="决策"><option value="">全部决策</option><option value="D1">D1</option><option value="D2">D2</option></select></label><label><span>结果</span><select data-filter="state" aria-label="结果"><option value="">全部结果</option><option value="SHADOW">影子观察</option></select></label><button class="reset" type="button">清空筛选</button><output></output></div><details class="decision-item filter-row" data-decision-id="D1" data-state="SHADOW">
+    <summary><span class="token">D1</span><time>2026-01-01 07:00:11</time><span>BTC-USDT-SWAP</span>
+    <span class="mono">目标 +10 张</span><span class="badge quiet">影子观察</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+    <div class="decision-cards"><div><h3>行情与预测</h3><dl><div class="pair"><dt>标记价</dt><dd>50,000</dd></div><div class="pair"><dt>观点</dt><dd>看多</dd></div><div class="pair"><dt>预测均值 / 误差</dt><dd>0.200% / 0.100%</dd></div><div class="pair"><dt>信息截止</dt><dd>07:00:10</dd></div></dl></div>
+    <div><h3>仓位规划</h3><dl><div class="pair"><dt>已持有</dt><dd>0 张</dd></div><div class="pair"><dt>活动单</dt><dd>0 张</dd></div><div class="pair"><dt>目标</dt><dd>+10 张</dd></div><div class="pair"><dt>本次拟调</dt><dd>10 张</dd></div></dl></div><div><h3>审批与执行</h3><dl><div class="pair"><dt>账户净值</dt><dd>1,000.00</dd></div><div class="pair"><dt>独立风控</dt><dd><span class="badge bad">拒绝</span></dd></div><div class="pair"><dt>账户核对</dt><dd><span class="badge good">账实相符</span></dd></div><div class="pair"><dt>投递次数</dt><dd>—</dd></div></dl></div></div>
+    <div class="reason-line"><span>本轮依据　受风险预算约束 · 影子模式不投递</span><button class="link" data-events-for="D1">关联事件 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+    <div class="scroll"><table class=""><thead><tr><th scope="col">意图</th><th scope="col">客户号</th><th scope="col">产品</th><th scope="col">方向</th><th scope="col">数量</th><th scope="col">限价</th><th scope="col">仅减仓</th><th scope="col">到期 · UTC</th></tr></thead><tbody><tr><td><code title="I-bc00667a4e5d22c353cf3afa">I-bc00667a…</code></td><td><code title="C88dd2b69dc5a2ee77b9b225af26c53">C88dd2b69d…</code></td><td>BTC-USDT-SWAP</td><td>买入</td><td>10 张</td><td>50,000</td><td>否</td><td>07:00:31</td></tr></tbody></table></div><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>输入版本与时点</summary><pre>{
+  &quot;cutoff&quot;: &quot;2026-01-01T07:00:10.000000Z&quot;,
+  &quot;features&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+    &quot;feature_set&quot;: [
+      &quot;close&quot;
+    ],
+    &quot;feature_version&quot;: &quot;close-book-v1&quot;,
+    &quot;field_status&quot;: {
+      &quot;close&quot;: &quot;valid&quot;
+    },
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+    &quot;input_manifest_id&quot;: &quot;e22b6e1d3f08c33d2a4910406f34d351ae82dc042cca477f909baf785d74eea7&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;lookback_definition&quot;: {
+      &quot;bar_end&quot;: &quot;2026-01-01T07:00:00.000000Z&quot;,
+      &quot;max_book_age_seconds&quot;: 60,
+      &quot;timeframe&quot;: &quot;1h&quot;
+    },
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_data_version&quot;: &quot;e454d66a455047d7fd6f5d03dcbb8b9bc1cb4cc3bdd8ef2c82031390e0e0e45b&quot;,
+    &quot;source_versions&quot;: {
+      &quot;config&quot;: &quot;6c3ca2600d9e2046ddce223911427c58829ca3fd407b2ec0ff9d52e3795e1d16&quot;,
+      &quot;engine&quot;: &quot;m02-v5.0&quot;,
+      &quot;inputs&quot;: &quot;e454d66a455047d7fd6f5d03dcbb8b9bc1cb4cc3bdd8ef2c82031390e0e0e45b&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T07:01:04.000000Z&quot;,
+    &quot;values&quot;: {
+      &quot;close&quot;: &quot;50000&quot;
+    }
+  },
+  &quot;fee&quot;: {
+    &quot;account_tier&quot;: &quot;synthetic&quot;,
+    &quot;as_of&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;effective_from&quot;: &quot;1970-01-01T00:00:00.000000Z&quot;,
+    &quot;effective_to&quot;: null,
+    &quot;fee_asset&quot;: &quot;USDT&quot;,
+    &quot;generated_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;maker_rate&quot;: &quot;0.001&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schedule_version&quot;: &quot;synthetic-fees-v1&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;data&quot;: &quot;r3-script-v1&quot;,
+      &quot;revision&quot;: &quot;4c7d591651107de9d2d6f4e5ceca0082c414bf52cb817aee8d7cfc48439b42ab&quot;
+    },
+    &quot;taker_rate&quot;: &quot;0.001&quot;,
+    &quot;valid_until&quot;: null
+  },
+  &quot;forecast&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:07.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:08.000000Z&quot;,
+    &quot;expected_return&quot;: [
+      0.002
+    ],
+    &quot;expected_return_se&quot;: [
+      0.001
+    ],
+    &quot;forecast_version&quot;: &quot;synthetic-forecast-v1&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:08.000000Z&quot;,
+    &quot;horizon&quot;: &quot;1h&quot;,
+    &quot;instrument_ids&quot;: [
+      &quot;BTC-USDT-SWAP&quot;
+    ],
+    &quot;method&quot;: &quot;synthetic&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;return_definition&quot;: &quot;simple_gross_decimal_1h&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;model&quot;: &quot;synthetic-forecast-v1&quot;,
+      &quot;signal&quot;: &quot;4cd08bf113f9e1046dd788f9a93477adf57466f728fc205e54be33a306b31185&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T07:01:00.000000Z&quot;
+  },
+  &quot;id&quot;: &quot;44b8d6b28d16bbe74d3db98060e385712575a16b7a9fd5ff70275a7d3425d8c4&quot;,
+  &quot;manifest&quot;: {
+    &quot;as_of&quot;: {
+      &quot;features&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;fee&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+      &quot;forecast&quot;: &quot;2026-01-01T07:00:07.000000Z&quot;,
+      &quot;market&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;risk&quot;: &quot;2026-01-01T07:00:05.000000Z&quot;,
+      &quot;signal&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+      &quot;spec&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;
+    },
+    &quot;available_at&quot;: {
+      &quot;features&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+      &quot;fee&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+      &quot;forecast&quot;: &quot;2026-01-01T07:00:08.000000Z&quot;,
+      &quot;market&quot;: &quot;2026-01-01T07:00:05.000000Z&quot;,
+      &quot;risk&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+      &quot;signal&quot;: &quot;2026-01-01T07:00:07.000000Z&quot;,
+      &quot;spec&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;
+    },
+    &quot;basis&quot;: &quot;synthetic&quot;,
+    &quot;cutoff&quot;: &quot;2026-01-01T07:00:10.000000Z&quot;,
+    &quot;fingerprint&quot;: &quot;4f260eb6e25e4275aefc7319e61f70e9dace423815ad06913a3cbb14ceb5a240&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;raw_ids&quot;: [
+      &quot;33d0d609947599c90a549310fdcc8b8217a0b2dc72d6ca25b78377934c5db360&quot;,
+      &quot;389bccf75260d33f150fe0009c73e4268996aae1d4bbecc95c6183ea8101753e&quot;,
+      &quot;52f663f0dac555323d0e6e52c42ebc69857473213dc047e164ecfacda7c1bce0&quot;,
+      &quot;6d951deb8c844c8f36fb8828271ee119c45281bf139a86587497e84616509e15&quot;,
+      &quot;7681e6fd6c2d50227f4b5f87a2b58577662b1103b9f58b15f3c10cf29986ea4e&quot;,
+      &quot;7e2108612bae58e9a386d07868fb307ffc053a76724836a08610d4e3213c324e&quot;,
+      &quot;a6e295c8a922468fb8a1d878622ba6eea7427324f1c324f524d059f44aae343f&quot;,
+      &quot;bb17a4b5c871ef8361fbbeabaa7d28cb131d33bc21bf81ebdbe1254b20f7dc82&quot;
+    ],
+    &quot;revision_seq&quot;: 1,
+    &quot;snapshots&quot;: {
+      &quot;features&quot;: &quot;5dc342d1baca05974b629df6c55f003a736789ef57ff9cedec9aace081bdb32a&quot;,
+      &quot;market&quot;: &quot;3aa3e0762bf778e4f0aa962198f376243804f4923bf522bd7c8002ae195ca77e&quot;
+    },
+    &quot;versions&quot;: {
+      &quot;features&quot;: &quot;3e1e9d04cd793b37e78ed54f4684f3d54383f8a120020e6887196177463e2d8a&quot;,
+      &quot;fee&quot;: &quot;37d9b97147d7ded3d8062ff3f0122cedd42ded2be7658c6bf9085c0df81c1b93&quot;,
+      &quot;forecast&quot;: &quot;2c17b5c2268afcfba4202a65097e2c957ebf989faa7979bc2a32d96c36cfff8d&quot;,
+      &quot;market&quot;: &quot;4abc2a0e565e93dd1798cdfc087c862ffcc16d9f117efd4b3e45c8fe7cc17855&quot;,
+      &quot;risk&quot;: &quot;f60a03c9d1a4d7261f9b555145bdc3da532b9592a2cc6ed8c43110e4c846b2c4&quot;,
+      &quot;signal&quot;: &quot;4cd08bf113f9e1046dd788f9a93477adf57466f728fc205e54be33a306b31185&quot;,
+      &quot;spec&quot;: &quot;354c6d7f4e5305be2c3769d9a4551d998d51c59c8e06da132edca3e4d403d585&quot;
+    }
+  },
+  &quot;market&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+    &quot;ask_price&quot;: &quot;50000&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:05.000000Z&quot;,
+    &quot;bid_price&quot;: &quot;50000&quot;,
+    &quot;field_available_at&quot;: {
+      &quot;ask_price&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;bid_price&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;funding_rate_estimated&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;index_price&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;last_price&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;mark_price&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;next_funding_time&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;
+    },
+    &quot;funding_rate_estimated&quot;: &quot;0.00005&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:05.000000Z&quot;,
+    &quot;index_price&quot;: &quot;50000&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;last_price&quot;: &quot;50000&quot;,
+    &quot;mark_price&quot;: &quot;50000&quot;,
+    &quot;next_funding_time&quot;: &quot;2026-01-01T08:00:00.000000Z&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;config&quot;: &quot;02327fba078d68519a0e69d356c28d51dbf615d84839bf07c40c93484c3dedb6&quot;,
+      &quot;engine&quot;: &quot;m02-v5.0&quot;,
+      &quot;inputs&quot;: &quot;2c2ca2116c6de3ed8a5289f5fc6cb34e712c22449259bdd9b9389268da29aa4b&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T07:01:00.000000Z&quot;
+  },
+  &quot;reasons&quot;: [],
+  &quot;risk&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:05.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+    &quot;covariance&quot;: [
+      [
+        0.0001
+      ]
+    ],
+    &quot;effective_sample_size&quot;: 48,
+    &quot;es_alpha&quot;: 0.95,
+    &quot;estimation_window&quot;: 48,
+    &quot;estimator&quot;: &quot;synthetic-positive-loss-ratio&quot;,
+    &quot;expected_shortfall&quot;: 0.03,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+    &quot;horizon&quot;: &quot;1h&quot;,
+    &quot;instrument_ids&quot;: [
+      &quot;BTC-USDT-SWAP&quot;
+    ],
+    &quot;missing_ratio&quot;: 0.0,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;risk_version&quot;: &quot;synthetic-risk-v1&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;shrinkage_params&quot;: {},
+    &quot;source_versions&quot;: {
+      &quot;market&quot;: &quot;3aa3e0762bf778e4f0aa962198f376243804f4923bf522bd7c8002ae195ca77e&quot;,
+      &quot;model&quot;: &quot;synthetic-risk-v1&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T07:01:00.000000Z&quot;,
+    &quot;volatility&quot;: [
+      0.01
+    ]
+  },
+  &quot;signal&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:07.000000Z&quot;,
+    &quot;confidence&quot;: 1.0,
+    &quot;direction&quot;: 1,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:07.000000Z&quot;,
+    &quot;holding_horizon&quot;: &quot;1h&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;signal_strength&quot;: 1.0,
+    &quot;source_versions&quot;: {
+      &quot;features&quot;: &quot;3e1e9d04cd793b37e78ed54f4684f3d54383f8a120020e6887196177463e2d8a&quot;,
+      &quot;market&quot;: &quot;4abc2a0e565e93dd1798cdfc087c862ffcc16d9f117efd4b3e45c8fe7cc17855&quot;,
+      &quot;strategy&quot;: &quot;synthetic-view-v1&quot;
+    },
+    &quot;strategy_version&quot;: &quot;synthetic-view-v1&quot;,
+    &quot;trade_plan&quot;: {
+      &quot;BTC-USDT-SWAP&quot;: {
+        &quot;entry_price&quot;: &quot;50000&quot;,
+        &quot;exit_signal&quot;: false,
+        &quot;stop_price&quot;: &quot;49000&quot;
+      }
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T07:01:00.000000Z&quot;
+  },
+  &quot;spec&quot;: {
+    &quot;as_of&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;base_asset&quot;: &quot;BTC&quot;,
+    &quot;contract_multiplier&quot;: &quot;0.001&quot;,
+    &quot;effective_from&quot;: &quot;1970-01-01T00:00:00.000000Z&quot;,
+    &quot;effective_to&quot;: null,
+    &quot;funding_interval_hours&quot;: 8,
+    &quot;generated_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;lot_size&quot;: &quot;1&quot;,
+    &quot;margin_tiers&quot;: [
+      {
+        &quot;maintenance_margin_rate&quot;: &quot;0.005&quot;,
+        &quot;max_leverage&quot;: &quot;30&quot;,
+        &quot;notional_cap&quot;: &quot;100000&quot;
+      }
+    ],
+    &quot;market_type&quot;: &quot;perpetual&quot;,
+    &quot;max_qty&quot;: &quot;10000&quot;,
+    &quot;min_notional&quot;: &quot;1&quot;,
+    &quot;min_qty&quot;: &quot;1&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;quote_asset&quot;: &quot;USDT&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;settlement_asset&quot;: &quot;USDT&quot;,
+    &quot;source_versions&quot;: {
+      &quot;data&quot;: &quot;r3-script-v1&quot;,
+      &quot;revision&quot;: &quot;f8771772135cdc1c39712f480109c517f7c6c4ff6e472be5d12d3d5fbfa3f484&quot;
+    },
+    &quot;spec_version&quot;: &quot;synthetic-btc-v1&quot;,
+    &quot;status&quot;: &quot;trading&quot;,
+    &quot;tick_size&quot;: &quot;0.1&quot;,
+    &quot;valid_until&quot;: null
+  },
+  &quot;status&quot;: &quot;TARGET&quot;
+}</pre></details><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>决策快照、计算与目标</summary><pre>{
+  &quot;calculations&quot;: {
+    &quot;BTC-USDT-SWAP&quot;: {
+      &quot;amount&quot;: &quot;10&quot;,
+      &quot;bounds&quot;: {
+        &quot;cash_or_margin&quot;: &quot;98.507462686567164179104478&quot;,
+        &quot;concentration&quot;: &quot;20&quot;,
+        &quot;depth&quot;: &quot;1000&quot;,
+        &quot;lot_max&quot;: &quot;10000&quot;,
+        &quot;order_value&quot;: &quot;2000&quot;,
+        &quot;risk_budget&quot;: &quot;10&quot;,
+        &quot;target_gap&quot;: &quot;10&quot;,
+        &quot;tier&quot;: &quot;2000&quot;
+      },
+      &quot;budget&quot;: &quot;12.5&quot;,
+      &quot;constraints&quot;: [
+        &quot;risk_budget&quot;
+      ],
+      &quot;fraction&quot;: &quot;1&quot;,
+      &quot;held&quot;: &quot;0&quot;,
+      &quot;layers&quot;: {
+        &quot;asset&quot;: &quot;12.5&quot;,
+        &quot;day&quot;: &quot;25&quot;,
+        &quot;leg&quot;: &quot;12.5&quot;,
+        &quot;portfolio&quot;: &quot;12.5&quot;,
+        &quot;rolling&quot;: &quot;100&quot;,
+        &quot;single&quot;: &quot;20&quot;
+      },
+      &quot;needed&quot;: &quot;10&quot;,
+      &quot;occupied&quot;: &quot;0&quot;,
+      &quot;occupied_total&quot;: &quot;0&quot;,
+      &quot;pending&quot;: &quot;0&quot;,
+      &quot;proposed&quot;: &quot;10&quot;,
+      &quot;requested&quot;: &quot;10&quot;,
+      &quot;risk_upper&quot;: &quot;10&quot;,
+      &quot;scaled&quot;: {
+        &quot;asset&quot;: &quot;12.5&quot;,
+        &quot;day&quot;: &quot;25&quot;,
+        &quot;leg&quot;: &quot;12.5&quot;,
+        &quot;portfolio&quot;: &quot;12.5&quot;,
+        &quot;rolling&quot;: &quot;100&quot;,
+        &quot;single&quot;: &quot;20&quot;
+      },
+      &quot;unit_loss&quot;: &quot;1.25&quot;
+    },
+    &quot;gross&quot;: &quot;0.5&quot;,
+    &quot;net&quot;: &quot;0.5&quot;
+  },
+  &quot;intents&quot;: [
+    {
+      &quot;as_of&quot;: &quot;2026-01-01T07:00:10.000000Z&quot;,
+      &quot;available_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+      &quot;client_order_id&quot;: &quot;C88dd2b69dc5a2ee77b9b225af26c53&quot;,
+      &quot;created_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+      &quot;decision_id&quot;: &quot;D1&quot;,
+      &quot;generated_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+      &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+      &quot;max_slippage_bps&quot;: &quot;10&quot;,
+      &quot;order_intent_id&quot;: &quot;I-bc00667a4e5d22c353cf3afa&quot;,
+      &quot;price_limit&quot;: &quot;50000&quot;,
+      &quot;quality_status&quot;: &quot;valid&quot;,
+      &quot;quantity&quot;: &quot;10&quot;,
+      &quot;reduce_only&quot;: false,
+      &quot;schema_version&quot;: &quot;1.0&quot;,
+      &quot;side&quot;: &quot;buy&quot;,
+      &quot;source_versions&quot;: {
+        &quot;producer&quot;: &quot;pme-5.0&quot;
+      },
+      &quot;time_in_force&quot;: &quot;gtc&quot;,
+      &quot;valid_until&quot;: &quot;2026-01-01T07:00:31Z&quot;
+    }
+  ],
+  &quot;reasons&quot;: [
+    &quot;risk_budget&quot;
+  ],
+  &quot;snapshot&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:10.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+    &quot;config_hash&quot;: &quot;dbd714a50fd6231c3bf2b9f65968fc07d4349f38f368ccb77ae9ae78be9c82ec&quot;,
+    &quot;decision_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+    &quot;decision_id&quot;: &quot;D1&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+    &quot;inputs&quot;: [
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T07:00:05.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;4abc2a0e565e93dd1798cdfc087c862ffcc16d9f117efd4b3e45c8fe7cc17855&quot;,
+        &quot;kind&quot;: &quot;MarketSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;MarketSnapshot-4abc2a0e565e93dd1798cdfc&quot;,
+        &quot;version&quot;: &quot;4abc2a0e565e93dd1798cdfc087c862ffcc16d9f117efd4b3e45c8fe7cc17855&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;3e1e9d04cd793b37e78ed54f4684f3d54383f8a120020e6887196177463e2d8a&quot;,
+        &quot;kind&quot;: &quot;FeatureSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;FeatureSnapshot-3e1e9d04cd793b37e78ed54f&quot;,
+        &quot;version&quot;: &quot;close-book-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;354c6d7f4e5305be2c3769d9a4551d998d51c59c8e06da132edca3e4d403d585&quot;,
+        &quot;kind&quot;: &quot;InstrumentSpec&quot;,
+        &quot;snapshot_id&quot;: &quot;InstrumentSpec-354c6d7f4e5305be2c3769d9&quot;,
+        &quot;version&quot;: &quot;synthetic-btc-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;37d9b97147d7ded3d8062ff3f0122cedd42ded2be7658c6bf9085c0df81c1b93&quot;,
+        &quot;kind&quot;: &quot;FeeSchedule&quot;,
+        &quot;snapshot_id&quot;: &quot;FeeSchedule-37d9b97147d7ded3d8062ff3&quot;,
+        &quot;version&quot;: &quot;synthetic-fees-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T07:00:07.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;4cd08bf113f9e1046dd788f9a93477adf57466f728fc205e54be33a306b31185&quot;,
+        &quot;kind&quot;: &quot;StrategySignal&quot;,
+        &quot;snapshot_id&quot;: &quot;StrategySignal-4cd08bf113f9e1046dd788f9&quot;,
+        &quot;version&quot;: &quot;synthetic-view-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T07:00:08.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;2c17b5c2268afcfba4202a65097e2c957ebf989faa7979bc2a32d96c36cfff8d&quot;,
+        &quot;kind&quot;: &quot;ForecastBundle&quot;,
+        &quot;snapshot_id&quot;: &quot;ForecastBundle-2c17b5c2268afcfba4202a65&quot;,
+        &quot;version&quot;: &quot;synthetic-forecast-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;f60a03c9d1a4d7261f9b555145bdc3da532b9592a2cc6ed8c43110e4c846b2c4&quot;,
+        &quot;kind&quot;: &quot;RiskSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;RiskSnapshot-f60a03c9d1a4d7261f9b5551&quot;,
+        &quot;version&quot;: &quot;synthetic-risk-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T07:00:09Z&quot;,
+        &quot;content_hash&quot;: &quot;993147eb658acd6dd5a6ab264f9c445fcd299fe364997acb42d8591aa950faab&quot;,
+        &quot;kind&quot;: &quot;AccountSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;AccountSnapshot-993147eb658acd6dd5a6ab26&quot;,
+        &quot;version&quot;: &quot;993147eb658acd6dd5a6ab264f9c445fcd299fe364997acb42d8591aa950faab&quot;
+      }
+    ],
+    &quot;pme_version&quot;: &quot;v5.0&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;risk_version&quot;: &quot;synthetic-risk-v1&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;producer&quot;: &quot;pme-5.0&quot;
+    },
+    &quot;strategy_version&quot;: &quot;synthetic-view-v1&quot;,
+    &quot;target_portfolio_id&quot;: &quot;T-9b2ece73af37b24439e2134b&quot;,
+    &quot;valid_until&quot;: null
+  },
+  &quot;status&quot;: &quot;PLANNED&quot;,
+  &quot;target&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:10.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+    &quot;config_version&quot;: &quot;F05-synthetic-v5.0&quot;,
+    &quot;decision_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+    &quot;decision_id&quot;: &quot;D1&quot;,
+    &quot;expected_es&quot;: null,
+    &quot;expected_growth&quot;: 0.0009875,
+    &quot;forecast_volatility&quot;: 0.005,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+    &quot;input_snapshot_ids&quot;: [
+      &quot;MarketSnapshot-4abc2a0e565e93dd1798cdfc&quot;,
+      &quot;FeatureSnapshot-3e1e9d04cd793b37e78ed54f&quot;,
+      &quot;InstrumentSpec-354c6d7f4e5305be2c3769d9&quot;,
+      &quot;FeeSchedule-37d9b97147d7ded3d8062ff3&quot;,
+      &quot;StrategySignal-4cd08bf113f9e1046dd788f9&quot;,
+      &quot;ForecastBundle-2c17b5c2268afcfba4202a65&quot;,
+      &quot;RiskSnapshot-f60a03c9d1a4d7261f9b5551&quot;,
+      &quot;AccountSnapshot-993147eb658acd6dd5a6ab26&quot;
+    ],
+    &quot;pme_version&quot;: &quot;v5.0&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;risk_state&quot;: &quot;NORMAL&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;producer&quot;: &quot;pme-5.0&quot;
+    },
+    &quot;targets&quot;: [
+      {
+        &quot;approved&quot;: false,
+        &quot;binding_constraints&quot;: [
+          &quot;risk_budget&quot;
+        ],
+        &quot;current_notional&quot;: &quot;0&quot;,
+        &quot;final_weight&quot;: 0.5,
+        &quot;fractional_kelly_weight&quot;: 5.0,
+        &quot;full_kelly_weight&quot;: 20.0,
+        &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+        &quot;target_notional&quot;: &quot;500&quot;,
+        &quot;target_quantity&quot;: &quot;10&quot;
+      }
+    ],
+    &quot;valid_until&quot;: &quot;2026-01-01T07:00:31Z&quot;
+  }
+}</pre></details><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>决策时账户与对账编号</summary><pre>{
+  &quot;account&quot;: {
+    &quot;account_id&quot;: &quot;sim-A&quot;,
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:09Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:09Z&quot;,
+    &quot;available_balance&quot;: &quot;1000&quot;,
+    &quot;drawdown&quot;: &quot;0&quot;,
+    &quot;equity&quot;: &quot;1000&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:09Z&quot;,
+    &quot;maintenance_margin&quot;: &quot;0&quot;,
+    &quot;open_orders&quot;: [],
+    &quot;peak_equity&quot;: &quot;1000&quot;,
+    &quot;positions&quot;: [],
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;realized_pnl&quot;: &quot;0&quot;,
+    &quot;reconciled_at&quot;: &quot;2026-01-01T07:00:09Z&quot;,
+    &quot;reconciliation_status&quot;: &quot;matched&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;evidence&quot;: &quot;a7f3405d2567d6701704da373963360231f0b20608cf4ea8b0370c0a7b8dcbe5&quot;,
+      &quot;external&quot;: &quot;sim-0&quot;,
+      &quot;ledger&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;,
+      &quot;producer&quot;: &quot;ledger-5.0&quot;,
+      &quot;protection&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;
+    },
+    &quot;unrealized_pnl&quot;: &quot;0&quot;,
+    &quot;used_margin&quot;: &quot;0&quot;,
+    &quot;valid_until&quot;: &quot;2026-01-01T07:01:09Z&quot;
+  },
+  &quot;reconciliation_id&quot;: &quot;R-792f89c6e909df9559f4db3c&quot;
+}</pre></details><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>整批风控记录</summary><pre>{
+  &quot;action&quot;: &quot;reject&quot;,
+  &quot;as_of&quot;: &quot;2026-01-01T07:00:12Z&quot;,
+  &quot;available_at&quot;: &quot;2026-01-01T07:00:12Z&quot;,
+  &quot;decision_id&quot;: &quot;D1&quot;,
+  &quot;generated_at&quot;: &quot;2026-01-01T07:00:12Z&quot;,
+  &quot;limits_snapshot&quot;: {
+    &quot;computed&quot;: {},
+    &quot;config_version&quot;: &quot;F05-synthetic-v5.0&quot;,
+    &quot;gross_limit&quot;: &quot;1&quot;,
+    &quot;leverage_setting&quot;: 5,
+    &quot;margin_tiers&quot;: [
+      {
+        &quot;maintenance_margin_rate&quot;: &quot;0.005&quot;,
+        &quot;max_leverage&quot;: &quot;30&quot;,
+        &quot;notional_cap&quot;: &quot;100000&quot;
+      }
+    ],
+    &quot;net_limit&quot;: &quot;1&quot;
+  },
+  &quot;order_intent_ids&quot;: [
+    &quot;I-bc00667a4e5d22c353cf3afa&quot;
+  ],
+  &quot;quality_status&quot;: &quot;valid&quot;,
+  &quot;reasons&quot;: [
+    &quot;shadow.no_send&quot;
+  ],
+  &quot;risk_decision_id&quot;: &quot;A-9f9e99a0945c4e10906d984e&quot;,
+  &quot;risk_state&quot;: &quot;NORMAL&quot;,
+  &quot;risk_version&quot;: &quot;risk-5.0&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;source_versions&quot;: {
+    &quot;producer&quot;: &quot;risk-5.0&quot;
+  },
+  &quot;valid_until&quot;: &quot;2026-01-01T07:00:13Z&quot;
+}</pre></details></div></details><details class="decision-item filter-row" data-decision-id="D2" data-state="SHADOW">
+    <summary><span class="token">D2</span><time>2026-01-01 08:00:11</time><span>BTC-USDT-SWAP</span>
+    <span class="mono">目标 +6 张</span><span class="badge quiet">影子观察</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+    <div class="decision-cards"><div><h3>行情与预测</h3><dl><div class="pair"><dt>标记价</dt><dd>50,000</dd></div><div class="pair"><dt>观点</dt><dd>看多</dd></div><div class="pair"><dt>预测均值 / 误差</dt><dd>0.200% / 0.100%</dd></div><div class="pair"><dt>信息截止</dt><dd>08:00:10</dd></div></dl></div>
+    <div><h3>仓位规划</h3><dl><div class="pair"><dt>已持有</dt><dd>0 张</dd></div><div class="pair"><dt>活动单</dt><dd>0 张</dd></div><div class="pair"><dt>目标</dt><dd>+6 张</dd></div><div class="pair"><dt>本次拟调</dt><dd>6 张</dd></div></dl></div><div><h3>审批与执行</h3><dl><div class="pair"><dt>账户净值</dt><dd>1,000.00</dd></div><div class="pair"><dt>独立风控</dt><dd><span class="badge bad">拒绝</span></dd></div><div class="pair"><dt>账户核对</dt><dd><span class="badge good">账实相符</span></dd></div><div class="pair"><dt>投递次数</dt><dd>—</dd></div></dl></div></div>
+    <div class="reason-line"><span>本轮依据　影子模式不投递</span><button class="link" data-events-for="D2">关联事件 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+    <div class="scroll"><table class=""><thead><tr><th scope="col">意图</th><th scope="col">客户号</th><th scope="col">产品</th><th scope="col">方向</th><th scope="col">数量</th><th scope="col">限价</th><th scope="col">仅减仓</th><th scope="col">到期 · UTC</th></tr></thead><tbody><tr><td><code title="I-1f5fc5a7d9c51802a5dd1a29">I-1f5fc5a7…</code></td><td><code title="Cf842c58e03c4efe43f0af9b403da4f">Cf842c58e0…</code></td><td>BTC-USDT-SWAP</td><td>买入</td><td>6 张</td><td>50,000</td><td>否</td><td>08:00:31</td></tr></tbody></table></div><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>输入版本与时点</summary><pre>{
+  &quot;cutoff&quot;: &quot;2026-01-01T08:00:10.000000Z&quot;,
+  &quot;features&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+    &quot;feature_set&quot;: [
+      &quot;close&quot;
+    ],
+    &quot;feature_version&quot;: &quot;close-book-v1&quot;,
+    &quot;field_status&quot;: {
+      &quot;close&quot;: &quot;valid&quot;
+    },
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+    &quot;input_manifest_id&quot;: &quot;0d743bb34f75bc4745257662502159b256717075f5946d491d457b89f9c21200&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;lookback_definition&quot;: {
+      &quot;bar_end&quot;: &quot;2026-01-01T08:00:00.000000Z&quot;,
+      &quot;max_book_age_seconds&quot;: 60,
+      &quot;timeframe&quot;: &quot;1h&quot;
+    },
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_data_version&quot;: &quot;ea4c652068729fd9ebe224ec2ca77a0f1673792ed4eae311037fec9957db1322&quot;,
+    &quot;source_versions&quot;: {
+      &quot;config&quot;: &quot;6c3ca2600d9e2046ddce223911427c58829ca3fd407b2ec0ff9d52e3795e1d16&quot;,
+      &quot;engine&quot;: &quot;m02-v5.0&quot;,
+      &quot;inputs&quot;: &quot;ea4c652068729fd9ebe224ec2ca77a0f1673792ed4eae311037fec9957db1322&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:04.000000Z&quot;,
+    &quot;values&quot;: {
+      &quot;close&quot;: &quot;50000&quot;
+    }
+  },
+  &quot;fee&quot;: {
+    &quot;account_tier&quot;: &quot;synthetic&quot;,
+    &quot;as_of&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;effective_from&quot;: &quot;1970-01-01T00:00:00.000000Z&quot;,
+    &quot;effective_to&quot;: null,
+    &quot;fee_asset&quot;: &quot;USDT&quot;,
+    &quot;generated_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;maker_rate&quot;: &quot;0.001&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schedule_version&quot;: &quot;synthetic-fees-v1&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;data&quot;: &quot;r3-script-v1&quot;,
+      &quot;revision&quot;: &quot;4c7d591651107de9d2d6f4e5ceca0082c414bf52cb817aee8d7cfc48439b42ab&quot;
+    },
+    &quot;taker_rate&quot;: &quot;0.001&quot;,
+    &quot;valid_until&quot;: null
+  },
+  &quot;forecast&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:07.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:08.000000Z&quot;,
+    &quot;expected_return&quot;: [
+      0.002
+    ],
+    &quot;expected_return_se&quot;: [
+      0.001
+    ],
+    &quot;forecast_version&quot;: &quot;synthetic-forecast-v1&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:08.000000Z&quot;,
+    &quot;horizon&quot;: &quot;1h&quot;,
+    &quot;instrument_ids&quot;: [
+      &quot;BTC-USDT-SWAP&quot;
+    ],
+    &quot;method&quot;: &quot;synthetic&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;return_definition&quot;: &quot;simple_gross_decimal_1h&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;model&quot;: &quot;synthetic-forecast-v1&quot;,
+      &quot;signal&quot;: &quot;573748c6b0e9924a3913a9e78df5b330bfdef244170f37b249113bc2c6cd6760&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:00.000000Z&quot;
+  },
+  &quot;id&quot;: &quot;ca7a0a8783ac1107ba5a5da26c7082a501ed794e0d6b6657bfb51b67061d6141&quot;,
+  &quot;manifest&quot;: {
+    &quot;as_of&quot;: {
+      &quot;features&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;fee&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+      &quot;forecast&quot;: &quot;2026-01-01T08:00:07.000000Z&quot;,
+      &quot;market&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;risk&quot;: &quot;2026-01-01T08:00:05.000000Z&quot;,
+      &quot;signal&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+      &quot;spec&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;
+    },
+    &quot;available_at&quot;: {
+      &quot;features&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+      &quot;fee&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+      &quot;forecast&quot;: &quot;2026-01-01T08:00:08.000000Z&quot;,
+      &quot;market&quot;: &quot;2026-01-01T08:00:05.000000Z&quot;,
+      &quot;risk&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+      &quot;signal&quot;: &quot;2026-01-01T08:00:07.000000Z&quot;,
+      &quot;spec&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;
+    },
+    &quot;basis&quot;: &quot;synthetic&quot;,
+    &quot;cutoff&quot;: &quot;2026-01-01T08:00:10.000000Z&quot;,
+    &quot;fingerprint&quot;: &quot;940e03880aa606b10e1c4a89f022ae5e72a990bef220c724e2ef468de14679b5&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;raw_ids&quot;: [
+      &quot;3f43c86b4e6c25f977e242af1e6f309d358c20a49087c4e7033023e50f24d42e&quot;,
+      &quot;433163017ffc99492c399cde5b9611e89f0f316b512f72d38937afc9eec41470&quot;,
+      &quot;4c3aabf6181cb39ce010ccaaaec86aed81ecc0a3292c0073939e91fcdba88e44&quot;,
+      &quot;7681e6fd6c2d50227f4b5f87a2b58577662b1103b9f58b15f3c10cf29986ea4e&quot;,
+      &quot;a945dc068cf7b5d7cacbd8649357cda122ed0438227082aee2a97651d2f26aea&quot;,
+      &quot;b11f8893ec9a9fcc242db9709f4f217c1358f3a1f8e2f665b8a9999f3937b120&quot;,
+      &quot;b2b1982d16659bdba2aee679b795359f70bc6b12037abc4419f33b55fdf1ab96&quot;,
+      &quot;b723194ac5d12c75a3626ec1420f26c877f4bfa09e669d6b71a84e114c4a8246&quot;,
+      &quot;eb8cd06fe02eeeb28c9d5d54b8373879e2765652e87e9f7260a869fbbb288de4&quot;
+    ],
+    &quot;revision_seq&quot;: 1,
+    &quot;snapshots&quot;: {
+      &quot;features&quot;: &quot;bd383dc76db0e4bf74d53b7f23239366debb9c3e52b9ab2bd3e0942be64a7a82&quot;,
+      &quot;market&quot;: &quot;ef7024c3562b2dc2f40915492e78bca3d96c5f845eaf3f037e3c829f4626b90f&quot;
+    },
+    &quot;versions&quot;: {
+      &quot;features&quot;: &quot;138b5171cfae82fd293c79f823670af69bfe4cc444116c5d72dd27d93927f29b&quot;,
+      &quot;fee&quot;: &quot;37d9b97147d7ded3d8062ff3f0122cedd42ded2be7658c6bf9085c0df81c1b93&quot;,
+      &quot;forecast&quot;: &quot;88bc4b443fc6d9b92091fb05370aac8bf0fe34e6c121c5cba143ccc34c2e157c&quot;,
+      &quot;market&quot;: &quot;5c51dcb72d98ca81085d9ac9944610893ffe273ae6efc429805e8940a393752a&quot;,
+      &quot;risk&quot;: &quot;ac07939f127838d6ec3f7504e9860876b5be978a78d888fa13abfdbb93289bef&quot;,
+      &quot;signal&quot;: &quot;573748c6b0e9924a3913a9e78df5b330bfdef244170f37b249113bc2c6cd6760&quot;,
+      &quot;spec&quot;: &quot;354c6d7f4e5305be2c3769d9a4551d998d51c59c8e06da132edca3e4d403d585&quot;
+    }
+  },
+  &quot;market&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+    &quot;ask_price&quot;: &quot;50000&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:05.000000Z&quot;,
+    &quot;bid_price&quot;: &quot;50000&quot;,
+    &quot;field_available_at&quot;: {
+      &quot;ask_price&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;bid_price&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;funding_rate_estimated&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;index_price&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;last_price&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;mark_price&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;next_funding_time&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;
+    },
+    &quot;funding_rate_estimated&quot;: &quot;0.00005&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:05.000000Z&quot;,
+    &quot;index_price&quot;: &quot;50000&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;last_price&quot;: &quot;50000&quot;,
+    &quot;mark_price&quot;: &quot;50000&quot;,
+    &quot;next_funding_time&quot;: &quot;2026-01-01T16:00:00.000000Z&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;config&quot;: &quot;02327fba078d68519a0e69d356c28d51dbf615d84839bf07c40c93484c3dedb6&quot;,
+      &quot;engine&quot;: &quot;m02-v5.0&quot;,
+      &quot;inputs&quot;: &quot;79122ba7f85d4e630becbf87a29eb67f7aafa8dd41e97fc7750f1bf0e18bbf4c&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:00.000000Z&quot;
+  },
+  &quot;reasons&quot;: [],
+  &quot;risk&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:05.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+    &quot;covariance&quot;: [
+      [
+        0.0001
+      ]
+    ],
+    &quot;effective_sample_size&quot;: 48,
+    &quot;es_alpha&quot;: 0.95,
+    &quot;estimation_window&quot;: 48,
+    &quot;estimator&quot;: &quot;synthetic-positive-loss-ratio&quot;,
+    &quot;expected_shortfall&quot;: 0.03,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+    &quot;horizon&quot;: &quot;1h&quot;,
+    &quot;instrument_ids&quot;: [
+      &quot;BTC-USDT-SWAP&quot;
+    ],
+    &quot;missing_ratio&quot;: 0.0,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;risk_version&quot;: &quot;synthetic-risk-v1&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;shrinkage_params&quot;: {},
+    &quot;source_versions&quot;: {
+      &quot;market&quot;: &quot;ef7024c3562b2dc2f40915492e78bca3d96c5f845eaf3f037e3c829f4626b90f&quot;,
+      &quot;model&quot;: &quot;synthetic-risk-v1&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:00.000000Z&quot;,
+    &quot;volatility&quot;: [
+      0.01
+    ]
+  },
+  &quot;signal&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:07.000000Z&quot;,
+    &quot;confidence&quot;: 1.0,
+    &quot;direction&quot;: 1,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:07.000000Z&quot;,
+    &quot;holding_horizon&quot;: &quot;1h&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;signal_strength&quot;: 1.0,
+    &quot;source_versions&quot;: {
+      &quot;features&quot;: &quot;138b5171cfae82fd293c79f823670af69bfe4cc444116c5d72dd27d93927f29b&quot;,
+      &quot;market&quot;: &quot;5c51dcb72d98ca81085d9ac9944610893ffe273ae6efc429805e8940a393752a&quot;,
+      &quot;strategy&quot;: &quot;synthetic-view-v1&quot;
+    },
+    &quot;strategy_version&quot;: &quot;synthetic-view-v1&quot;,
+    &quot;trade_plan&quot;: {
+      &quot;BTC-USDT-SWAP&quot;: {
+        &quot;entry_price&quot;: &quot;50000&quot;,
+        &quot;exit_signal&quot;: false,
+        &quot;stop_price&quot;: &quot;49000&quot;
+      }
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:00.000000Z&quot;
+  },
+  &quot;spec&quot;: {
+    &quot;as_of&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;base_asset&quot;: &quot;BTC&quot;,
+    &quot;contract_multiplier&quot;: &quot;0.001&quot;,
+    &quot;effective_from&quot;: &quot;1970-01-01T00:00:00.000000Z&quot;,
+    &quot;effective_to&quot;: null,
+    &quot;funding_interval_hours&quot;: 8,
+    &quot;generated_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;lot_size&quot;: &quot;1&quot;,
+    &quot;margin_tiers&quot;: [
+      {
+        &quot;maintenance_margin_rate&quot;: &quot;0.005&quot;,
+        &quot;max_leverage&quot;: &quot;30&quot;,
+        &quot;notional_cap&quot;: &quot;100000&quot;
+      }
+    ],
+    &quot;market_type&quot;: &quot;perpetual&quot;,
+    &quot;max_qty&quot;: &quot;10000&quot;,
+    &quot;min_notional&quot;: &quot;1&quot;,
+    &quot;min_qty&quot;: &quot;1&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;quote_asset&quot;: &quot;USDT&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;settlement_asset&quot;: &quot;USDT&quot;,
+    &quot;source_versions&quot;: {
+      &quot;data&quot;: &quot;r3-script-v1&quot;,
+      &quot;revision&quot;: &quot;f8771772135cdc1c39712f480109c517f7c6c4ff6e472be5d12d3d5fbfa3f484&quot;
+    },
+    &quot;spec_version&quot;: &quot;synthetic-btc-v1&quot;,
+    &quot;status&quot;: &quot;trading&quot;,
+    &quot;tick_size&quot;: &quot;0.1&quot;,
+    &quot;valid_until&quot;: null
+  },
+  &quot;status&quot;: &quot;TARGET&quot;
+}</pre></details><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>决策快照、计算与目标</summary><pre>{
+  &quot;calculations&quot;: {
+    &quot;BTC-USDT-SWAP&quot;: {
+      &quot;amount&quot;: &quot;6&quot;,
+      &quot;bounds&quot;: {
+        &quot;cash_or_margin&quot;: &quot;98.507462686567164179104478&quot;,
+        &quot;concentration&quot;: &quot;20&quot;,
+        &quot;depth&quot;: &quot;1000&quot;,
+        &quot;lot_max&quot;: &quot;10000&quot;,
+        &quot;order_value&quot;: &quot;2000&quot;,
+        &quot;risk_budget&quot;: &quot;10&quot;,
+        &quot;target_gap&quot;: &quot;6&quot;,
+        &quot;tier&quot;: &quot;2000&quot;
+      },
+      &quot;budget&quot;: &quot;12.5&quot;,
+      &quot;constraints&quot;: [],
+      &quot;fraction&quot;: &quot;1&quot;,
+      &quot;held&quot;: &quot;0&quot;,
+      &quot;layers&quot;: {
+        &quot;asset&quot;: &quot;12.5&quot;,
+        &quot;day&quot;: &quot;25&quot;,
+        &quot;leg&quot;: &quot;12.5&quot;,
+        &quot;portfolio&quot;: &quot;12.5&quot;,
+        &quot;rolling&quot;: &quot;100&quot;,
+        &quot;single&quot;: &quot;20&quot;
+      },
+      &quot;needed&quot;: &quot;6&quot;,
+      &quot;occupied&quot;: &quot;0&quot;,
+      &quot;occupied_total&quot;: &quot;0&quot;,
+      &quot;pending&quot;: &quot;0&quot;,
+      &quot;proposed&quot;: &quot;6&quot;,
+      &quot;requested&quot;: &quot;6&quot;,
+      &quot;risk_upper&quot;: &quot;10&quot;,
+      &quot;scaled&quot;: {
+        &quot;asset&quot;: &quot;12.5&quot;,
+        &quot;day&quot;: &quot;25&quot;,
+        &quot;leg&quot;: &quot;12.5&quot;,
+        &quot;portfolio&quot;: &quot;12.5&quot;,
+        &quot;rolling&quot;: &quot;100&quot;,
+        &quot;single&quot;: &quot;20&quot;
+      },
+      &quot;unit_loss&quot;: &quot;1.25&quot;
+    },
+    &quot;gross&quot;: &quot;0.3&quot;,
+    &quot;net&quot;: &quot;0.3&quot;
+  },
+  &quot;intents&quot;: [
+    {
+      &quot;as_of&quot;: &quot;2026-01-01T08:00:10.000000Z&quot;,
+      &quot;available_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+      &quot;client_order_id&quot;: &quot;Cf842c58e03c4efe43f0af9b403da4f&quot;,
+      &quot;created_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+      &quot;decision_id&quot;: &quot;D2&quot;,
+      &quot;generated_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+      &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+      &quot;max_slippage_bps&quot;: &quot;10&quot;,
+      &quot;order_intent_id&quot;: &quot;I-1f5fc5a7d9c51802a5dd1a29&quot;,
+      &quot;price_limit&quot;: &quot;50000&quot;,
+      &quot;quality_status&quot;: &quot;valid&quot;,
+      &quot;quantity&quot;: &quot;6&quot;,
+      &quot;reduce_only&quot;: false,
+      &quot;schema_version&quot;: &quot;1.0&quot;,
+      &quot;side&quot;: &quot;buy&quot;,
+      &quot;source_versions&quot;: {
+        &quot;producer&quot;: &quot;pme-5.0&quot;
+      },
+      &quot;time_in_force&quot;: &quot;gtc&quot;,
+      &quot;valid_until&quot;: &quot;2026-01-01T08:00:31Z&quot;
+    }
+  ],
+  &quot;reasons&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:10.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+    &quot;config_hash&quot;: &quot;dbd714a50fd6231c3bf2b9f65968fc07d4349f38f368ccb77ae9ae78be9c82ec&quot;,
+    &quot;decision_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+    &quot;decision_id&quot;: &quot;D2&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+    &quot;inputs&quot;: [
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T08:00:05.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;5c51dcb72d98ca81085d9ac9944610893ffe273ae6efc429805e8940a393752a&quot;,
+        &quot;kind&quot;: &quot;MarketSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;MarketSnapshot-5c51dcb72d98ca81085d9ac9&quot;,
+        &quot;version&quot;: &quot;5c51dcb72d98ca81085d9ac9944610893ffe273ae6efc429805e8940a393752a&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;138b5171cfae82fd293c79f823670af69bfe4cc444116c5d72dd27d93927f29b&quot;,
+        &quot;kind&quot;: &quot;FeatureSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;FeatureSnapshot-138b5171cfae82fd293c79f8&quot;,
+        &quot;version&quot;: &quot;close-book-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;354c6d7f4e5305be2c3769d9a4551d998d51c59c8e06da132edca3e4d403d585&quot;,
+        &quot;kind&quot;: &quot;InstrumentSpec&quot;,
+        &quot;snapshot_id&quot;: &quot;InstrumentSpec-354c6d7f4e5305be2c3769d9&quot;,
+        &quot;version&quot;: &quot;synthetic-btc-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;37d9b97147d7ded3d8062ff3f0122cedd42ded2be7658c6bf9085c0df81c1b93&quot;,
+        &quot;kind&quot;: &quot;FeeSchedule&quot;,
+        &quot;snapshot_id&quot;: &quot;FeeSchedule-37d9b97147d7ded3d8062ff3&quot;,
+        &quot;version&quot;: &quot;synthetic-fees-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T08:00:07.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;573748c6b0e9924a3913a9e78df5b330bfdef244170f37b249113bc2c6cd6760&quot;,
+        &quot;kind&quot;: &quot;StrategySignal&quot;,
+        &quot;snapshot_id&quot;: &quot;StrategySignal-573748c6b0e9924a3913a9e7&quot;,
+        &quot;version&quot;: &quot;synthetic-view-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T08:00:08.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;88bc4b443fc6d9b92091fb05370aac8bf0fe34e6c121c5cba143ccc34c2e157c&quot;,
+        &quot;kind&quot;: &quot;ForecastBundle&quot;,
+        &quot;snapshot_id&quot;: &quot;ForecastBundle-88bc4b443fc6d9b92091fb05&quot;,
+        &quot;version&quot;: &quot;synthetic-forecast-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;ac07939f127838d6ec3f7504e9860876b5be978a78d888fa13abfdbb93289bef&quot;,
+        &quot;kind&quot;: &quot;RiskSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;RiskSnapshot-ac07939f127838d6ec3f7504&quot;,
+        &quot;version&quot;: &quot;synthetic-risk-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T08:00:09Z&quot;,
+        &quot;content_hash&quot;: &quot;58d25e525bbf1fc520021e75fb5d1c12f0465a7a125db881949bfe839f454db9&quot;,
+        &quot;kind&quot;: &quot;AccountSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;AccountSnapshot-58d25e525bbf1fc520021e75&quot;,
+        &quot;version&quot;: &quot;58d25e525bbf1fc520021e75fb5d1c12f0465a7a125db881949bfe839f454db9&quot;
+      }
+    ],
+    &quot;pme_version&quot;: &quot;v5.0&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;risk_version&quot;: &quot;synthetic-risk-v1&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;producer&quot;: &quot;pme-5.0&quot;
+    },
+    &quot;strategy_version&quot;: &quot;synthetic-view-v1&quot;,
+    &quot;target_portfolio_id&quot;: &quot;T-25d878e4e8d8215ee3def452&quot;,
+    &quot;valid_until&quot;: null
+  },
+  &quot;status&quot;: &quot;PLANNED&quot;,
+  &quot;target&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:10.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+    &quot;config_version&quot;: &quot;F05-synthetic-v5.0&quot;,
+    &quot;decision_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+    &quot;decision_id&quot;: &quot;D2&quot;,
+    &quot;expected_es&quot;: null,
+    &quot;expected_growth&quot;: 0.0005955,
+    &quot;forecast_volatility&quot;: 0.003,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+    &quot;input_snapshot_ids&quot;: [
+      &quot;MarketSnapshot-5c51dcb72d98ca81085d9ac9&quot;,
+      &quot;FeatureSnapshot-138b5171cfae82fd293c79f8&quot;,
+      &quot;InstrumentSpec-354c6d7f4e5305be2c3769d9&quot;,
+      &quot;FeeSchedule-37d9b97147d7ded3d8062ff3&quot;,
+      &quot;StrategySignal-573748c6b0e9924a3913a9e7&quot;,
+      &quot;ForecastBundle-88bc4b443fc6d9b92091fb05&quot;,
+      &quot;RiskSnapshot-ac07939f127838d6ec3f7504&quot;,
+      &quot;AccountSnapshot-58d25e525bbf1fc520021e75&quot;
+    ],
+    &quot;pme_version&quot;: &quot;v5.0&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;risk_state&quot;: &quot;NORMAL&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;producer&quot;: &quot;pme-5.0&quot;
+    },
+    &quot;targets&quot;: [
+      {
+        &quot;approved&quot;: false,
+        &quot;binding_constraints&quot;: [],
+        &quot;current_notional&quot;: &quot;0&quot;,
+        &quot;final_weight&quot;: 0.3,
+        &quot;fractional_kelly_weight&quot;: 5.0,
+        &quot;full_kelly_weight&quot;: 20.0,
+        &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+        &quot;target_notional&quot;: &quot;300&quot;,
+        &quot;target_quantity&quot;: &quot;6&quot;
+      }
+    ],
+    &quot;valid_until&quot;: &quot;2026-01-01T08:00:31Z&quot;
+  }
+}</pre></details><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>决策时账户与对账编号</summary><pre>{
+  &quot;account&quot;: {
+    &quot;account_id&quot;: &quot;sim-A&quot;,
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:09Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:09Z&quot;,
+    &quot;available_balance&quot;: &quot;1000&quot;,
+    &quot;drawdown&quot;: &quot;0&quot;,
+    &quot;equity&quot;: &quot;1000&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:09Z&quot;,
+    &quot;maintenance_margin&quot;: &quot;0&quot;,
+    &quot;open_orders&quot;: [],
+    &quot;peak_equity&quot;: &quot;1000&quot;,
+    &quot;positions&quot;: [],
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;realized_pnl&quot;: &quot;0&quot;,
+    &quot;reconciled_at&quot;: &quot;2026-01-01T08:00:09Z&quot;,
+    &quot;reconciliation_status&quot;: &quot;matched&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;evidence&quot;: &quot;b1a8b0df2ac040cfca7b362d68b842e3dac06da81d73ca34c6e1f1e4ec98eaf3&quot;,
+      &quot;external&quot;: &quot;sim-4&quot;,
+      &quot;ledger&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;,
+      &quot;producer&quot;: &quot;ledger-5.0&quot;,
+      &quot;protection&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;
+    },
+    &quot;unrealized_pnl&quot;: &quot;0&quot;,
+    &quot;used_margin&quot;: &quot;0&quot;,
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:09Z&quot;
+  },
+  &quot;reconciliation_id&quot;: &quot;R-434e43886e7bdd3312f6cadb&quot;
+}</pre></details><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>整批风控记录</summary><pre>{
+  &quot;action&quot;: &quot;reject&quot;,
+  &quot;as_of&quot;: &quot;2026-01-01T08:00:12Z&quot;,
+  &quot;available_at&quot;: &quot;2026-01-01T08:00:12Z&quot;,
+  &quot;decision_id&quot;: &quot;D2&quot;,
+  &quot;generated_at&quot;: &quot;2026-01-01T08:00:12Z&quot;,
+  &quot;limits_snapshot&quot;: {
+    &quot;computed&quot;: {},
+    &quot;config_version&quot;: &quot;F05-synthetic-v5.0&quot;,
+    &quot;gross_limit&quot;: &quot;1&quot;,
+    &quot;leverage_setting&quot;: 5,
+    &quot;margin_tiers&quot;: [
+      {
+        &quot;maintenance_margin_rate&quot;: &quot;0.005&quot;,
+        &quot;max_leverage&quot;: &quot;30&quot;,
+        &quot;notional_cap&quot;: &quot;100000&quot;
+      }
+    ],
+    &quot;net_limit&quot;: &quot;1&quot;
+  },
+  &quot;order_intent_ids&quot;: [
+    &quot;I-1f5fc5a7d9c51802a5dd1a29&quot;
+  ],
+  &quot;quality_status&quot;: &quot;valid&quot;,
+  &quot;reasons&quot;: [
+    &quot;shadow.no_send&quot;
+  ],
+  &quot;risk_decision_id&quot;: &quot;A-acff1f53a31a2653192411e4&quot;,
+  &quot;risk_state&quot;: &quot;NORMAL&quot;,
+  &quot;risk_version&quot;: &quot;risk-5.0&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;source_versions&quot;: {
+    &quot;producer&quot;: &quot;risk-5.0&quot;
+  },
+  &quot;valid_until&quot;: &quot;2026-01-01T08:00:13Z&quot;
+}</pre></details></div></details><div class="empty filtered-empty" hidden>没有符合条件的决策</div></section></div><div role="tabpanel" tabindex="0" id="ledger" aria-labelledby="tab-ledger" class="view" hidden><section class="panel "><div class="section-head"><h2>期末持仓</h2><span class="muted">金额以 USDT 计</span></div><div class="empty">已核实空仓</div></section><section class="panel "><div class="section-head"><h2>保护委托</h2></div><div class="empty">无有效保护记录</div></section><section class="panel "><div class="section-head"><h2>逐笔成交</h2><span class="muted">共 0 笔 · 数量为单笔成交量</span></div><div class="empty">本次未成交</div></section><section class="panel "><div class="section-head"><h2>委托进度</h2><span class="muted">累计数量不重复入账</span></div><div class="empty">本次没有已登记的订单回报</div></section><section class="panel "><div class="section-head"><h2>逐项分录</h2><span class="muted">按资产分别记账，正值表示增加</span></div><div class="empty">无分录，不把申请金额计入余额</div></section><section class="panel "><div class="section-head"><h2>成本分解与资金费</h2><span class="muted">金额以 USDT 计 · 价差归因不再扣费</span></div><dl class="costs"><div><dt>手续费</dt><dd>0</dd></div><div><dt>买卖点差</dt><dd>0</dd></div><div><dt>成交滑点</dt><dd>0</dd></div><div><dt>延迟成本</dt><dd>0</dd></div><div><dt>执行价差</dt><dd>0</dd></div><div><dt>资金费收支</dt><dd>0</dd></div></dl><div class="empty">本次没有结算账单</div><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看逐笔成本依据</summary><pre>{
+  &quot;asset&quot;: &quot;USDT&quot;,
+  &quot;by_bill&quot;: [],
+  &quot;by_fill&quot;: [],
+  &quot;liquidation&quot;: &quot;未验证，合成保证金不含交易所强平模型&quot;,
+  &quot;totals&quot;: {
+    &quot;delay&quot;: &quot;0&quot;,
+    &quot;execution_difference&quot;: &quot;0&quot;,
+    &quot;fee&quot;: &quot;0&quot;,
+    &quot;funding_cashflow&quot;: &quot;0&quot;,
+    &quot;slippage&quot;: &quot;0&quot;,
+    &quot;spread&quot;: &quot;0&quot;
+  }
+}</pre></details></section><section class="panel "><div class="section-head"><h2>账面与模拟端核对</h2><span class="badge good">账实相符</span></div><div class="scroll"><table class=""><thead><tr><th scope="col">核对项目</th><th scope="col">本地账本</th><th scope="col">模拟端独立读数</th><th scope="col">本地减模拟端</th></tr></thead><tbody><tr><td>现货现金</td><td>0</td><td>0</td><td><span class="neutral">0</span></td></tr><tr><td>永续抵押品</td><td>1,000</td><td>1,000</td><td><span class="neutral">0</span></td></tr><tr><td>现货 BTC</td><td>0</td><td>0</td><td><span class="neutral">0</span></td></tr><tr><td>永续张数</td><td>0</td><td>0</td><td><span class="neutral">0</span></td></tr><tr><td>永续建仓价</td><td>0</td><td>0</td><td><span class="neutral">0</span></td></tr><tr><td>现货建仓价</td><td>0</td><td>0</td><td><span class="neutral">0</span></td></tr></tbody></table></div><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>对账差异与交班待核项</summary><pre>{
+  &quot;conclusion&quot;: &quot;仅观察&quot;,
+  &quot;differences&quot;: [],
+  &quot;handover_confirmed&quot;: false,
+  &quot;last_account_at&quot;: &quot;2026-01-01T08:00:14Z&quot;,
+  &quot;last_market_at&quot;: &quot;2026-01-01T08:00:08Z&quot;,
+  &quot;next_check&quot;: &quot;检查未决订单、保护、费用、冻结、告警与对账证据&quot;,
+  &quot;received_at&quot;: null,
+  &quot;receiver&quot;: null,
+  &quot;reconciliation_id&quot;: &quot;R-8469e73770f455bdb75ce7dc&quot;
+}</pre></details></section></div><div role="tabpanel" tabindex="0" id="events" aria-labelledby="tab-events" class="view" hidden><section class="panel filterable"><div class="section-head"><h2>事件时间线</h2><span class="muted">按本次审计顺序排列 · UTC</span></div><div class="filterbar"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4"/></svg><label><span>决策</span><select data-filter="decisionId" aria-label="决策"><option value="">全部决策</option><option value="D1">D1</option><option value="D2">D2</option><option value="unassigned">无决策归属</option></select></label><label><span>模块</span><select data-filter="source" aria-label="模块"><option value="">全部模块</option><option value="M08">M08 执行模拟</option><option value="M01">M01 外部适配</option><option value="M02">M02 数据引擎</option><option value="M03">M03 策略预测</option><option value="M07">M07 账本对账</option><option value="M04">M04 仓位规划</option><option value="M05">M05 独立风控</option></select></label><label><span>状态</span><select data-filter="state" aria-label="状态"><option value="">全部状态</option><option value="已记录">已记录</option><option value="TARGET">目标已生成</option><option value="matched">账实相符</option><option value="PLANNED">已规划</option><option value="reject">拒绝</option><option value="skipped">已跳过</option></select></label><label><span>事件</span><select data-filter="kind" aria-label="事件"><option value="">全部事件</option><option value="start">开始回放</option><option value="source">原始来源</option><option value="market">市场快照</option><option value="signal">策略观点</option><option value="reconciliation">独立对账</option><option value="heartbeat">监督心跳</option><option value="plan">目标与意图</option><option value="review">整批审批</option><option value="market_event">模拟市场事件</option><option value="skipped_action">跳过模拟动作</option><option value="finish">结束回放</option></select></label><label class="search"><span>查找</span><input type="search" placeholder="事件号、成交号或客户号" aria-label="查找关联编号" maxlength="120"></label><button class="reset" type="button">清空筛选</button><output></output></div><div class="event-list"><details class="event-item filter-row" data-decision-id="unassigned"
+    data-source="M08" data-state="已记录" data-kind="start">
+    <summary><span class="dot"></span><code>R000001</code><time>2026-01-01 07:00:00</time>
+      <span class="module">M08 执行模拟</span><span>开始回放</span>
+      <span class="mono">—</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>c4a9f959c47eeed18a9dfa496c6354e4ac982565547d415d9260cdb83a208d66</code>
+       上一事件 <code>0000000000000000000000000000000000000000000000000000000000000000</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;config_hash&quot;: &quot;19dccaedbcdbbbbe0c4dbc79ada0e23507fc9d7797374ea4928b346f4d9c4242&quot;,
+  &quot;fault&quot;: &quot;none&quot;,
+  &quot;initial&quot;: {
+    &quot;cash&quot;: &quot;0&quot;,
+    &quot;collateral&quot;: &quot;1000&quot;,
+    &quot;fee_rate&quot;: &quot;0.001&quot;,
+    &quot;leverage&quot;: 5,
+    &quot;maintenance_rate&quot;: &quot;0.005&quot;,
+    &quot;marks&quot;: {
+      &quot;BTC-USDT-SWAP&quot;: &quot;50000&quot;
+    },
+    &quot;multiplier&quot;: &quot;0.001&quot;,
+    &quot;protection_enabled&quot;: true
+  },
+  &quot;mode&quot;: &quot;shadow&quot;,
+  &quot;venue_manifest_id&quot;: &quot;1875e5df0a200742e3fe94f5b177151d3b87d6f0d56205846305e5806580d593&quot;
+}</pre></details>—
+    </div></details><details class="event-item filter-row" data-decision-id="D1"
+    data-source="M01" data-state="已记录" data-kind="source">
+    <summary><span class="dot"></span><code>R000002</code><time>2026-01-01 07:00:08</time>
+      <span class="module">M01 外部适配</span><span>原始来源</span>
+      <span class="mono">D1</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>38597141892470501099495279ffe71b96188bdd5c698ed6ac10eb297b300cb3</code>
+       上一事件 <code>c4a9f959c47eeed18a9dfa496c6354e4ac982565547d415d9260cdb83a208d66</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;basis&quot;: &quot;synthetic&quot;,
+  &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+  &quot;raw_ids&quot;: [
+    &quot;33d0d609947599c90a549310fdcc8b8217a0b2dc72d6ca25b78377934c5db360&quot;,
+    &quot;389bccf75260d33f150fe0009c73e4268996aae1d4bbecc95c6183ea8101753e&quot;,
+    &quot;52f663f0dac555323d0e6e52c42ebc69857473213dc047e164ecfacda7c1bce0&quot;,
+    &quot;6d951deb8c844c8f36fb8828271ee119c45281bf139a86587497e84616509e15&quot;,
+    &quot;7681e6fd6c2d50227f4b5f87a2b58577662b1103b9f58b15f3c10cf29986ea4e&quot;,
+    &quot;7e2108612bae58e9a386d07868fb307ffc053a76724836a08610d4e3213c324e&quot;,
+    &quot;a6e295c8a922468fb8a1d878622ba6eea7427324f1c324f524d059f44aae343f&quot;,
+    &quot;bb17a4b5c871ef8361fbbeabaa7d28cb131d33bc21bf81ebdbe1254b20f7dc82&quot;
+  ]
+}</pre></details><button class="code-link" data-decision="D1" type="button">D1<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D1"
+    data-source="M02" data-state="已记录" data-kind="market">
+    <summary><span class="dot"></span><code>R000003</code><time>2026-01-01 07:00:08</time>
+      <span class="module">M02 数据引擎</span><span>市场快照</span>
+      <span class="mono">D1</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>507960d1747ed8b9108ae63d7e650bb6912a923cd6743a6805d3762efa3fa5d1</code>
+       上一事件 <code>38597141892470501099495279ffe71b96188bdd5c698ed6ac10eb297b300cb3</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;features&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+    &quot;feature_set&quot;: [
+      &quot;close&quot;
+    ],
+    &quot;feature_version&quot;: &quot;close-book-v1&quot;,
+    &quot;field_status&quot;: {
+      &quot;close&quot;: &quot;valid&quot;
+    },
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+    &quot;input_manifest_id&quot;: &quot;e22b6e1d3f08c33d2a4910406f34d351ae82dc042cca477f909baf785d74eea7&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;lookback_definition&quot;: {
+      &quot;bar_end&quot;: &quot;2026-01-01T07:00:00.000000Z&quot;,
+      &quot;max_book_age_seconds&quot;: 60,
+      &quot;timeframe&quot;: &quot;1h&quot;
+    },
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_data_version&quot;: &quot;e454d66a455047d7fd6f5d03dcbb8b9bc1cb4cc3bdd8ef2c82031390e0e0e45b&quot;,
+    &quot;source_versions&quot;: {
+      &quot;config&quot;: &quot;6c3ca2600d9e2046ddce223911427c58829ca3fd407b2ec0ff9d52e3795e1d16&quot;,
+      &quot;engine&quot;: &quot;m02-v5.0&quot;,
+      &quot;inputs&quot;: &quot;e454d66a455047d7fd6f5d03dcbb8b9bc1cb4cc3bdd8ef2c82031390e0e0e45b&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T07:01:04.000000Z&quot;,
+    &quot;values&quot;: {
+      &quot;close&quot;: &quot;50000&quot;
+    }
+  },
+  &quot;fee&quot;: {
+    &quot;account_tier&quot;: &quot;synthetic&quot;,
+    &quot;as_of&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;effective_from&quot;: &quot;1970-01-01T00:00:00.000000Z&quot;,
+    &quot;effective_to&quot;: null,
+    &quot;fee_asset&quot;: &quot;USDT&quot;,
+    &quot;generated_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;maker_rate&quot;: &quot;0.001&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schedule_version&quot;: &quot;synthetic-fees-v1&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;data&quot;: &quot;r3-script-v1&quot;,
+      &quot;revision&quot;: &quot;4c7d591651107de9d2d6f4e5ceca0082c414bf52cb817aee8d7cfc48439b42ab&quot;
+    },
+    &quot;taker_rate&quot;: &quot;0.001&quot;,
+    &quot;valid_until&quot;: null
+  },
+  &quot;manifest&quot;: {
+    &quot;as_of&quot;: {
+      &quot;features&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;fee&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+      &quot;forecast&quot;: &quot;2026-01-01T07:00:07.000000Z&quot;,
+      &quot;market&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;risk&quot;: &quot;2026-01-01T07:00:05.000000Z&quot;,
+      &quot;signal&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+      &quot;spec&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;
+    },
+    &quot;available_at&quot;: {
+      &quot;features&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+      &quot;fee&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+      &quot;forecast&quot;: &quot;2026-01-01T07:00:08.000000Z&quot;,
+      &quot;market&quot;: &quot;2026-01-01T07:00:05.000000Z&quot;,
+      &quot;risk&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+      &quot;signal&quot;: &quot;2026-01-01T07:00:07.000000Z&quot;,
+      &quot;spec&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;
+    },
+    &quot;basis&quot;: &quot;synthetic&quot;,
+    &quot;cutoff&quot;: &quot;2026-01-01T07:00:10.000000Z&quot;,
+    &quot;fingerprint&quot;: &quot;4f260eb6e25e4275aefc7319e61f70e9dace423815ad06913a3cbb14ceb5a240&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;raw_ids&quot;: [
+      &quot;33d0d609947599c90a549310fdcc8b8217a0b2dc72d6ca25b78377934c5db360&quot;,
+      &quot;389bccf75260d33f150fe0009c73e4268996aae1d4bbecc95c6183ea8101753e&quot;,
+      &quot;52f663f0dac555323d0e6e52c42ebc69857473213dc047e164ecfacda7c1bce0&quot;,
+      &quot;6d951deb8c844c8f36fb8828271ee119c45281bf139a86587497e84616509e15&quot;,
+      &quot;7681e6fd6c2d50227f4b5f87a2b58577662b1103b9f58b15f3c10cf29986ea4e&quot;,
+      &quot;7e2108612bae58e9a386d07868fb307ffc053a76724836a08610d4e3213c324e&quot;,
+      &quot;a6e295c8a922468fb8a1d878622ba6eea7427324f1c324f524d059f44aae343f&quot;,
+      &quot;bb17a4b5c871ef8361fbbeabaa7d28cb131d33bc21bf81ebdbe1254b20f7dc82&quot;
+    ],
+    &quot;revision_seq&quot;: 1,
+    &quot;snapshots&quot;: {
+      &quot;features&quot;: &quot;5dc342d1baca05974b629df6c55f003a736789ef57ff9cedec9aace081bdb32a&quot;,
+      &quot;market&quot;: &quot;3aa3e0762bf778e4f0aa962198f376243804f4923bf522bd7c8002ae195ca77e&quot;
+    },
+    &quot;versions&quot;: {
+      &quot;features&quot;: &quot;3e1e9d04cd793b37e78ed54f4684f3d54383f8a120020e6887196177463e2d8a&quot;,
+      &quot;fee&quot;: &quot;37d9b97147d7ded3d8062ff3f0122cedd42ded2be7658c6bf9085c0df81c1b93&quot;,
+      &quot;forecast&quot;: &quot;2c17b5c2268afcfba4202a65097e2c957ebf989faa7979bc2a32d96c36cfff8d&quot;,
+      &quot;market&quot;: &quot;4abc2a0e565e93dd1798cdfc087c862ffcc16d9f117efd4b3e45c8fe7cc17855&quot;,
+      &quot;risk&quot;: &quot;f60a03c9d1a4d7261f9b555145bdc3da532b9592a2cc6ed8c43110e4c846b2c4&quot;,
+      &quot;signal&quot;: &quot;4cd08bf113f9e1046dd788f9a93477adf57466f728fc205e54be33a306b31185&quot;,
+      &quot;spec&quot;: &quot;354c6d7f4e5305be2c3769d9a4551d998d51c59c8e06da132edca3e4d403d585&quot;
+    }
+  },
+  &quot;market&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+    &quot;ask_price&quot;: &quot;50000&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:05.000000Z&quot;,
+    &quot;bid_price&quot;: &quot;50000&quot;,
+    &quot;field_available_at&quot;: {
+      &quot;ask_price&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;bid_price&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;funding_rate_estimated&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;index_price&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;last_price&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;mark_price&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;,
+      &quot;next_funding_time&quot;: &quot;2026-01-01T07:00:04.000000Z&quot;
+    },
+    &quot;funding_rate_estimated&quot;: &quot;0.00005&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:05.000000Z&quot;,
+    &quot;index_price&quot;: &quot;50000&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;last_price&quot;: &quot;50000&quot;,
+    &quot;mark_price&quot;: &quot;50000&quot;,
+    &quot;next_funding_time&quot;: &quot;2026-01-01T08:00:00.000000Z&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;config&quot;: &quot;02327fba078d68519a0e69d356c28d51dbf615d84839bf07c40c93484c3dedb6&quot;,
+      &quot;engine&quot;: &quot;m02-v5.0&quot;,
+      &quot;inputs&quot;: &quot;2c2ca2116c6de3ed8a5289f5fc6cb34e712c22449259bdd9b9389268da29aa4b&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T07:01:00.000000Z&quot;
+  },
+  &quot;risk&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:05.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+    &quot;covariance&quot;: [
+      [
+        0.0001
+      ]
+    ],
+    &quot;effective_sample_size&quot;: 48,
+    &quot;es_alpha&quot;: 0.95,
+    &quot;estimation_window&quot;: 48,
+    &quot;estimator&quot;: &quot;synthetic-positive-loss-ratio&quot;,
+    &quot;expected_shortfall&quot;: 0.03,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+    &quot;horizon&quot;: &quot;1h&quot;,
+    &quot;instrument_ids&quot;: [
+      &quot;BTC-USDT-SWAP&quot;
+    ],
+    &quot;missing_ratio&quot;: 0.0,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;risk_version&quot;: &quot;synthetic-risk-v1&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;shrinkage_params&quot;: {},
+    &quot;source_versions&quot;: {
+      &quot;market&quot;: &quot;3aa3e0762bf778e4f0aa962198f376243804f4923bf522bd7c8002ae195ca77e&quot;,
+      &quot;model&quot;: &quot;synthetic-risk-v1&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T07:01:00.000000Z&quot;,
+    &quot;volatility&quot;: [
+      0.01
+    ]
+  },
+  &quot;spec&quot;: {
+    &quot;as_of&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;base_asset&quot;: &quot;BTC&quot;,
+    &quot;contract_multiplier&quot;: &quot;0.001&quot;,
+    &quot;effective_from&quot;: &quot;1970-01-01T00:00:00.000000Z&quot;,
+    &quot;effective_to&quot;: null,
+    &quot;funding_interval_hours&quot;: 8,
+    &quot;generated_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;lot_size&quot;: &quot;1&quot;,
+    &quot;margin_tiers&quot;: [
+      {
+        &quot;maintenance_margin_rate&quot;: &quot;0.005&quot;,
+        &quot;max_leverage&quot;: &quot;30&quot;,
+        &quot;notional_cap&quot;: &quot;100000&quot;
+      }
+    ],
+    &quot;market_type&quot;: &quot;perpetual&quot;,
+    &quot;max_qty&quot;: &quot;10000&quot;,
+    &quot;min_notional&quot;: &quot;1&quot;,
+    &quot;min_qty&quot;: &quot;1&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;quote_asset&quot;: &quot;USDT&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;settlement_asset&quot;: &quot;USDT&quot;,
+    &quot;source_versions&quot;: {
+      &quot;data&quot;: &quot;r3-script-v1&quot;,
+      &quot;revision&quot;: &quot;f8771772135cdc1c39712f480109c517f7c6c4ff6e472be5d12d3d5fbfa3f484&quot;
+    },
+    &quot;spec_version&quot;: &quot;synthetic-btc-v1&quot;,
+    &quot;status&quot;: &quot;trading&quot;,
+    &quot;tick_size&quot;: &quot;0.1&quot;,
+    &quot;valid_until&quot;: null
+  }
+}</pre></details><button class="code-link" data-decision="D1" type="button">D1<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D1"
+    data-source="M03" data-state="TARGET" data-kind="signal">
+    <summary><span class="dot"></span><code>R000004</code><time>2026-01-01 07:00:08</time>
+      <span class="module">M03 策略预测</span><span>策略观点</span>
+      <span class="mono">D1</span><span class="badge quiet">目标已生成</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>3dacef4d7762029d58a4e27a2142eedde9501032aea295261fae85af42be82db</code>
+       上一事件 <code>507960d1747ed8b9108ae63d7e650bb6912a923cd6743a6805d3762efa3fa5d1</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;forecast&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:07.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:08.000000Z&quot;,
+    &quot;expected_return&quot;: [
+      0.002
+    ],
+    &quot;expected_return_se&quot;: [
+      0.001
+    ],
+    &quot;forecast_version&quot;: &quot;synthetic-forecast-v1&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:08.000000Z&quot;,
+    &quot;horizon&quot;: &quot;1h&quot;,
+    &quot;instrument_ids&quot;: [
+      &quot;BTC-USDT-SWAP&quot;
+    ],
+    &quot;method&quot;: &quot;synthetic&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;return_definition&quot;: &quot;simple_gross_decimal_1h&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;model&quot;: &quot;synthetic-forecast-v1&quot;,
+      &quot;signal&quot;: &quot;4cd08bf113f9e1046dd788f9a93477adf57466f728fc205e54be33a306b31185&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T07:01:00.000000Z&quot;
+  },
+  &quot;reasons&quot;: [],
+  &quot;signal&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:07.000000Z&quot;,
+    &quot;confidence&quot;: 1.0,
+    &quot;direction&quot;: 1,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:07.000000Z&quot;,
+    &quot;holding_horizon&quot;: &quot;1h&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;signal_strength&quot;: 1.0,
+    &quot;source_versions&quot;: {
+      &quot;features&quot;: &quot;3e1e9d04cd793b37e78ed54f4684f3d54383f8a120020e6887196177463e2d8a&quot;,
+      &quot;market&quot;: &quot;4abc2a0e565e93dd1798cdfc087c862ffcc16d9f117efd4b3e45c8fe7cc17855&quot;,
+      &quot;strategy&quot;: &quot;synthetic-view-v1&quot;
+    },
+    &quot;strategy_version&quot;: &quot;synthetic-view-v1&quot;,
+    &quot;trade_plan&quot;: {
+      &quot;BTC-USDT-SWAP&quot;: {
+        &quot;entry_price&quot;: &quot;50000&quot;,
+        &quot;exit_signal&quot;: false,
+        &quot;stop_price&quot;: &quot;49000&quot;
+      }
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T07:01:00.000000Z&quot;
+  },
+  &quot;status&quot;: &quot;TARGET&quot;
+}</pre></details><button class="code-link" data-decision="D1" type="button">D1<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D1"
+    data-source="M07" data-state="matched" data-kind="reconciliation">
+    <summary><span class="dot"></span><code>R000005</code><time>2026-01-01 07:00:09</time>
+      <span class="module">M07 账本对账</span><span>独立对账</span>
+      <span class="mono">D1</span><span class="badge good">账实相符</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>cf3ba066258ea5d1ffc57ec83391b467d1ae0fd8c83555904b3c64f05d03d076</code>
+       上一事件 <code>3dacef4d7762029d58a4e27a2142eedde9501032aea295261fae85af42be82db</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;account&quot;: {
+    &quot;account_id&quot;: &quot;sim-A&quot;,
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:09Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:09Z&quot;,
+    &quot;available_balance&quot;: &quot;1000&quot;,
+    &quot;drawdown&quot;: &quot;0&quot;,
+    &quot;equity&quot;: &quot;1000&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:09Z&quot;,
+    &quot;maintenance_margin&quot;: &quot;0&quot;,
+    &quot;open_orders&quot;: [],
+    &quot;peak_equity&quot;: &quot;1000&quot;,
+    &quot;positions&quot;: [],
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;realized_pnl&quot;: &quot;0&quot;,
+    &quot;reconciled_at&quot;: &quot;2026-01-01T07:00:09Z&quot;,
+    &quot;reconciliation_status&quot;: &quot;matched&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;evidence&quot;: &quot;a7f3405d2567d6701704da373963360231f0b20608cf4ea8b0370c0a7b8dcbe5&quot;,
+      &quot;external&quot;: &quot;sim-0&quot;,
+      &quot;ledger&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;,
+      &quot;producer&quot;: &quot;ledger-5.0&quot;,
+      &quot;protection&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;
+    },
+    &quot;unrealized_pnl&quot;: &quot;0&quot;,
+    &quot;used_margin&quot;: &quot;0&quot;,
+    &quot;valid_until&quot;: &quot;2026-01-01T07:01:09Z&quot;
+  },
+  &quot;differences&quot;: [],
+  &quot;reconciliation_id&quot;: &quot;R-792f89c6e909df9559f4db3c&quot;,
+  &quot;status&quot;: &quot;matched&quot;
+}</pre></details><button class="code-link" data-decision="D1" type="button">D1<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D1"
+    data-source="M08" data-state="已记录" data-kind="heartbeat">
+    <summary><span class="dot"></span><code>R000006</code><time>2026-01-01 07:00:09</time>
+      <span class="module">M08 执行模拟</span><span>监督心跳</span>
+      <span class="mono">D1</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>826396f40237ec7095adf0bd8c51733f60d475a0b62b27a4c0291aa0dd87678f</code>
+       上一事件 <code>cf3ba066258ea5d1ffc57ec83391b467d1ae0fd8c83555904b3c64f05d03d076</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;account_changed&quot;: false,
+  &quot;audit_ok&quot;: true,
+  &quot;clock_skew_ms&quot;: 0,
+  &quot;frozen&quot;: false,
+  &quot;heartbeat_at&quot;: &quot;2026-01-01T07:00:09Z&quot;,
+  &quot;heartbeat_ok&quot;: true,
+  &quot;phase&quot;: &quot;reconciliation&quot;,
+  &quot;protection_ok&quot;: true,
+  &quot;writer_ok&quot;: true
+}</pre></details><button class="code-link" data-decision="D1" type="button">D1<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D1"
+    data-source="M04" data-state="PLANNED" data-kind="plan">
+    <summary><span class="dot"></span><code>R000007</code><time>2026-01-01 07:00:11</time>
+      <span class="module">M04 仓位规划</span><span>目标与意图</span>
+      <span class="mono">D1</span><span class="badge quiet">已规划</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>c1438591f2b6c1a4801491f51f78a8101357a9fc98ee230a58bf8a48c2044858</code>
+       上一事件 <code>826396f40237ec7095adf0bd8c51733f60d475a0b62b27a4c0291aa0dd87678f</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;calculations&quot;: {
+    &quot;BTC-USDT-SWAP&quot;: {
+      &quot;amount&quot;: &quot;10&quot;,
+      &quot;bounds&quot;: {
+        &quot;cash_or_margin&quot;: &quot;98.507462686567164179104478&quot;,
+        &quot;concentration&quot;: &quot;20&quot;,
+        &quot;depth&quot;: &quot;1000&quot;,
+        &quot;lot_max&quot;: &quot;10000&quot;,
+        &quot;order_value&quot;: &quot;2000&quot;,
+        &quot;risk_budget&quot;: &quot;10&quot;,
+        &quot;target_gap&quot;: &quot;10&quot;,
+        &quot;tier&quot;: &quot;2000&quot;
+      },
+      &quot;budget&quot;: &quot;12.5&quot;,
+      &quot;constraints&quot;: [
+        &quot;risk_budget&quot;
+      ],
+      &quot;fraction&quot;: &quot;1&quot;,
+      &quot;held&quot;: &quot;0&quot;,
+      &quot;layers&quot;: {
+        &quot;asset&quot;: &quot;12.5&quot;,
+        &quot;day&quot;: &quot;25&quot;,
+        &quot;leg&quot;: &quot;12.5&quot;,
+        &quot;portfolio&quot;: &quot;12.5&quot;,
+        &quot;rolling&quot;: &quot;100&quot;,
+        &quot;single&quot;: &quot;20&quot;
+      },
+      &quot;needed&quot;: &quot;10&quot;,
+      &quot;occupied&quot;: &quot;0&quot;,
+      &quot;occupied_total&quot;: &quot;0&quot;,
+      &quot;pending&quot;: &quot;0&quot;,
+      &quot;proposed&quot;: &quot;10&quot;,
+      &quot;requested&quot;: &quot;10&quot;,
+      &quot;risk_upper&quot;: &quot;10&quot;,
+      &quot;scaled&quot;: {
+        &quot;asset&quot;: &quot;12.5&quot;,
+        &quot;day&quot;: &quot;25&quot;,
+        &quot;leg&quot;: &quot;12.5&quot;,
+        &quot;portfolio&quot;: &quot;12.5&quot;,
+        &quot;rolling&quot;: &quot;100&quot;,
+        &quot;single&quot;: &quot;20&quot;
+      },
+      &quot;unit_loss&quot;: &quot;1.25&quot;
+    },
+    &quot;gross&quot;: &quot;0.5&quot;,
+    &quot;net&quot;: &quot;0.5&quot;
+  },
+  &quot;intents&quot;: [
+    {
+      &quot;as_of&quot;: &quot;2026-01-01T07:00:10.000000Z&quot;,
+      &quot;available_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+      &quot;client_order_id&quot;: &quot;C88dd2b69dc5a2ee77b9b225af26c53&quot;,
+      &quot;created_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+      &quot;decision_id&quot;: &quot;D1&quot;,
+      &quot;generated_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+      &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+      &quot;max_slippage_bps&quot;: &quot;10&quot;,
+      &quot;order_intent_id&quot;: &quot;I-bc00667a4e5d22c353cf3afa&quot;,
+      &quot;price_limit&quot;: &quot;50000&quot;,
+      &quot;quality_status&quot;: &quot;valid&quot;,
+      &quot;quantity&quot;: &quot;10&quot;,
+      &quot;reduce_only&quot;: false,
+      &quot;schema_version&quot;: &quot;1.0&quot;,
+      &quot;side&quot;: &quot;buy&quot;,
+      &quot;source_versions&quot;: {
+        &quot;producer&quot;: &quot;pme-5.0&quot;
+      },
+      &quot;time_in_force&quot;: &quot;gtc&quot;,
+      &quot;valid_until&quot;: &quot;2026-01-01T07:00:31Z&quot;
+    }
+  ],
+  &quot;reasons&quot;: [
+    &quot;risk_budget&quot;
+  ],
+  &quot;snapshot&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:10.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+    &quot;config_hash&quot;: &quot;dbd714a50fd6231c3bf2b9f65968fc07d4349f38f368ccb77ae9ae78be9c82ec&quot;,
+    &quot;decision_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+    &quot;decision_id&quot;: &quot;D1&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+    &quot;inputs&quot;: [
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T07:00:05.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;4abc2a0e565e93dd1798cdfc087c862ffcc16d9f117efd4b3e45c8fe7cc17855&quot;,
+        &quot;kind&quot;: &quot;MarketSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;MarketSnapshot-4abc2a0e565e93dd1798cdfc&quot;,
+        &quot;version&quot;: &quot;4abc2a0e565e93dd1798cdfc087c862ffcc16d9f117efd4b3e45c8fe7cc17855&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;3e1e9d04cd793b37e78ed54f4684f3d54383f8a120020e6887196177463e2d8a&quot;,
+        &quot;kind&quot;: &quot;FeatureSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;FeatureSnapshot-3e1e9d04cd793b37e78ed54f&quot;,
+        &quot;version&quot;: &quot;close-book-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;354c6d7f4e5305be2c3769d9a4551d998d51c59c8e06da132edca3e4d403d585&quot;,
+        &quot;kind&quot;: &quot;InstrumentSpec&quot;,
+        &quot;snapshot_id&quot;: &quot;InstrumentSpec-354c6d7f4e5305be2c3769d9&quot;,
+        &quot;version&quot;: &quot;synthetic-btc-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;37d9b97147d7ded3d8062ff3f0122cedd42ded2be7658c6bf9085c0df81c1b93&quot;,
+        &quot;kind&quot;: &quot;FeeSchedule&quot;,
+        &quot;snapshot_id&quot;: &quot;FeeSchedule-37d9b97147d7ded3d8062ff3&quot;,
+        &quot;version&quot;: &quot;synthetic-fees-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T07:00:07.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;4cd08bf113f9e1046dd788f9a93477adf57466f728fc205e54be33a306b31185&quot;,
+        &quot;kind&quot;: &quot;StrategySignal&quot;,
+        &quot;snapshot_id&quot;: &quot;StrategySignal-4cd08bf113f9e1046dd788f9&quot;,
+        &quot;version&quot;: &quot;synthetic-view-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T07:00:08.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;2c17b5c2268afcfba4202a65097e2c957ebf989faa7979bc2a32d96c36cfff8d&quot;,
+        &quot;kind&quot;: &quot;ForecastBundle&quot;,
+        &quot;snapshot_id&quot;: &quot;ForecastBundle-2c17b5c2268afcfba4202a65&quot;,
+        &quot;version&quot;: &quot;synthetic-forecast-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T07:00:06.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;f60a03c9d1a4d7261f9b555145bdc3da532b9592a2cc6ed8c43110e4c846b2c4&quot;,
+        &quot;kind&quot;: &quot;RiskSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;RiskSnapshot-f60a03c9d1a4d7261f9b5551&quot;,
+        &quot;version&quot;: &quot;synthetic-risk-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T07:00:09Z&quot;,
+        &quot;content_hash&quot;: &quot;993147eb658acd6dd5a6ab264f9c445fcd299fe364997acb42d8591aa950faab&quot;,
+        &quot;kind&quot;: &quot;AccountSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;AccountSnapshot-993147eb658acd6dd5a6ab26&quot;,
+        &quot;version&quot;: &quot;993147eb658acd6dd5a6ab264f9c445fcd299fe364997acb42d8591aa950faab&quot;
+      }
+    ],
+    &quot;pme_version&quot;: &quot;v5.0&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;risk_version&quot;: &quot;synthetic-risk-v1&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;producer&quot;: &quot;pme-5.0&quot;
+    },
+    &quot;strategy_version&quot;: &quot;synthetic-view-v1&quot;,
+    &quot;target_portfolio_id&quot;: &quot;T-9b2ece73af37b24439e2134b&quot;,
+    &quot;valid_until&quot;: null
+  },
+  &quot;status&quot;: &quot;PLANNED&quot;,
+  &quot;target&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T07:00:10.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+    &quot;config_version&quot;: &quot;F05-synthetic-v5.0&quot;,
+    &quot;decision_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+    &quot;decision_id&quot;: &quot;D1&quot;,
+    &quot;expected_es&quot;: null,
+    &quot;expected_growth&quot;: 0.0009875,
+    &quot;forecast_volatility&quot;: 0.005,
+    &quot;generated_at&quot;: &quot;2026-01-01T07:00:11Z&quot;,
+    &quot;input_snapshot_ids&quot;: [
+      &quot;MarketSnapshot-4abc2a0e565e93dd1798cdfc&quot;,
+      &quot;FeatureSnapshot-3e1e9d04cd793b37e78ed54f&quot;,
+      &quot;InstrumentSpec-354c6d7f4e5305be2c3769d9&quot;,
+      &quot;FeeSchedule-37d9b97147d7ded3d8062ff3&quot;,
+      &quot;StrategySignal-4cd08bf113f9e1046dd788f9&quot;,
+      &quot;ForecastBundle-2c17b5c2268afcfba4202a65&quot;,
+      &quot;RiskSnapshot-f60a03c9d1a4d7261f9b5551&quot;,
+      &quot;AccountSnapshot-993147eb658acd6dd5a6ab26&quot;
+    ],
+    &quot;pme_version&quot;: &quot;v5.0&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;risk_state&quot;: &quot;NORMAL&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;producer&quot;: &quot;pme-5.0&quot;
+    },
+    &quot;targets&quot;: [
+      {
+        &quot;approved&quot;: false,
+        &quot;binding_constraints&quot;: [
+          &quot;risk_budget&quot;
+        ],
+        &quot;current_notional&quot;: &quot;0&quot;,
+        &quot;final_weight&quot;: 0.5,
+        &quot;fractional_kelly_weight&quot;: 5.0,
+        &quot;full_kelly_weight&quot;: 20.0,
+        &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+        &quot;target_notional&quot;: &quot;500&quot;,
+        &quot;target_quantity&quot;: &quot;10&quot;
+      }
+    ],
+    &quot;valid_until&quot;: &quot;2026-01-01T07:00:31Z&quot;
+  }
+}</pre></details><button class="code-link" data-decision="D1" type="button">D1<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D1"
+    data-source="M08" data-state="已记录" data-kind="heartbeat">
+    <summary><span class="dot"></span><code>R000008</code><time>2026-01-01 07:00:12</time>
+      <span class="module">M08 执行模拟</span><span>监督心跳</span>
+      <span class="mono">D1</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>89c5231e8a48e08b3bf57f4922a8b0ef7787c3122fdbb4d2f56580f1696b86a7</code>
+       上一事件 <code>c1438591f2b6c1a4801491f51f78a8101357a9fc98ee230a58bf8a48c2044858</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;account_changed&quot;: false,
+  &quot;audit_ok&quot;: true,
+  &quot;clock_skew_ms&quot;: 0,
+  &quot;frozen&quot;: false,
+  &quot;heartbeat_at&quot;: &quot;2026-01-01T07:00:12Z&quot;,
+  &quot;heartbeat_ok&quot;: true,
+  &quot;phase&quot;: &quot;review&quot;,
+  &quot;protection_ok&quot;: true,
+  &quot;writer_ok&quot;: true
+}</pre></details><button class="code-link" data-decision="D1" type="button">D1<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D1"
+    data-source="M05" data-state="reject" data-kind="review">
+    <summary><span class="dot"></span><code>R000009</code><time>2026-01-01 07:00:12</time>
+      <span class="module">M05 独立风控</span><span>整批审批</span>
+      <span class="mono">D1</span><span class="badge bad">拒绝</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>57fb74e1944d20ef21e81340f330710de41e1c82a865ea9d8349de2cfde5cffd</code>
+       上一事件 <code>89c5231e8a48e08b3bf57f4922a8b0ef7787c3122fdbb4d2f56580f1696b86a7</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;action&quot;: &quot;reject&quot;,
+  &quot;as_of&quot;: &quot;2026-01-01T07:00:12Z&quot;,
+  &quot;available_at&quot;: &quot;2026-01-01T07:00:12Z&quot;,
+  &quot;decision_id&quot;: &quot;D1&quot;,
+  &quot;generated_at&quot;: &quot;2026-01-01T07:00:12Z&quot;,
+  &quot;limits_snapshot&quot;: {
+    &quot;computed&quot;: {},
+    &quot;config_version&quot;: &quot;F05-synthetic-v5.0&quot;,
+    &quot;gross_limit&quot;: &quot;1&quot;,
+    &quot;leverage_setting&quot;: 5,
+    &quot;margin_tiers&quot;: [
+      {
+        &quot;maintenance_margin_rate&quot;: &quot;0.005&quot;,
+        &quot;max_leverage&quot;: &quot;30&quot;,
+        &quot;notional_cap&quot;: &quot;100000&quot;
+      }
+    ],
+    &quot;net_limit&quot;: &quot;1&quot;
+  },
+  &quot;order_intent_ids&quot;: [
+    &quot;I-bc00667a4e5d22c353cf3afa&quot;
+  ],
+  &quot;quality_status&quot;: &quot;valid&quot;,
+  &quot;reasons&quot;: [
+    &quot;shadow.no_send&quot;
+  ],
+  &quot;risk_decision_id&quot;: &quot;A-9f9e99a0945c4e10906d984e&quot;,
+  &quot;risk_state&quot;: &quot;NORMAL&quot;,
+  &quot;risk_version&quot;: &quot;risk-5.0&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;source_versions&quot;: {
+    &quot;producer&quot;: &quot;risk-5.0&quot;
+  },
+  &quot;valid_until&quot;: &quot;2026-01-01T07:00:13Z&quot;
+}</pre></details><button class="code-link" data-decision="D1" type="button">D1<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="unassigned"
+    data-source="M08" data-state="已记录" data-kind="market_event">
+    <summary><span class="dot"></span><code>R000010</code><time>2026-01-01 07:00:15</time>
+      <span class="module">M08 执行模拟</span><span>模拟市场事件</span>
+      <span class="mono">—</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>4bb15875a9086d30faa11398ab3b400761985907df5c0db03b90cc446563d471</code>
+       上一事件 <code>57fb74e1944d20ef21e81340f330710de41e1c82a865ea9d8349de2cfde5cffd</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;at&quot;: &quot;2026-01-01T07:00:15Z&quot;,
+  &quot;event_id&quot;: &quot;E1&quot;,
+  &quot;kind&quot;: &quot;skipped&quot;,
+  &quot;reason&quot;: &quot;未送达模拟端，无可执行委托&quot;
+}</pre></details>—
+    </div></details><details class="event-item filter-row" data-decision-id="unassigned"
+    data-source="M08" data-state="skipped" data-kind="skipped_action">
+    <summary><span class="dot"></span><code>R000011</code><time>2026-01-01 07:00:16</time>
+      <span class="module">M08 执行模拟</span><span>跳过模拟动作</span>
+      <span class="mono">—</span><span class="badge quiet">已跳过</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>93f31cb2393b75c9b03199d7daac298ecc74fcf6d33887f596ee77861d81e312</code>
+       上一事件 <code>4bb15875a9086d30faa11398ab3b400761985907df5c0db03b90cc446563d471</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;action&quot;: {
+    &quot;at&quot;: &quot;2026-01-01T07:00:16Z&quot;,
+    &quot;kind&quot;: &quot;cancel&quot;,
+    &quot;order&quot;: 1
+  },
+  &quot;reason&quot;: &quot;no_submitted_order&quot;
+}</pre></details>—
+    </div></details><details class="event-item filter-row" data-decision-id="unassigned"
+    data-source="M08" data-state="已记录" data-kind="market_event">
+    <summary><span class="dot"></span><code>R000012</code><time>2026-01-01 07:00:17</time>
+      <span class="module">M08 执行模拟</span><span>模拟市场事件</span>
+      <span class="mono">—</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>40cc414eef827d3c4eb52fa17f6d053bd82050f0c7affdacd32fab7380e265ac</code>
+       上一事件 <code>93f31cb2393b75c9b03199d7daac298ecc74fcf6d33887f596ee77861d81e312</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;at&quot;: &quot;2026-01-01T07:00:17Z&quot;,
+  &quot;event_id&quot;: &quot;E2&quot;,
+  &quot;kind&quot;: &quot;skipped&quot;,
+  &quot;reason&quot;: &quot;未送达模拟端，无可执行委托&quot;
+}</pre></details>—
+    </div></details><details class="event-item filter-row" data-decision-id="unassigned"
+    data-source="M08" data-state="已记录" data-kind="market_event">
+    <summary><span class="dot"></span><code>R000013</code><time>2026-01-01 07:00:18</time>
+      <span class="module">M08 执行模拟</span><span>模拟市场事件</span>
+      <span class="mono">—</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>90af2fd4727fc7c557bb3d722327147e1e7f46d076ffbf340ce5cfbb1d58291c</code>
+       上一事件 <code>40cc414eef827d3c4eb52fa17f6d053bd82050f0c7affdacd32fab7380e265ac</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;at&quot;: &quot;2026-01-01T07:00:18Z&quot;,
+  &quot;event_id&quot;: &quot;E3&quot;,
+  &quot;kind&quot;: &quot;skipped&quot;,
+  &quot;reason&quot;: &quot;未送达模拟端，无可执行委托&quot;
+}</pre></details>—
+    </div></details><details class="event-item filter-row" data-decision-id="unassigned"
+    data-source="M08" data-state="已记录" data-kind="market_event">
+    <summary><span class="dot"></span><code>R000014</code><time>2026-01-01 08:00:00</time>
+      <span class="module">M08 执行模拟</span><span>模拟市场事件</span>
+      <span class="mono">—</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>31a808533f6d758719f7f9efa52a3d089008b9d9553c06e0b1d57573b99bd1cc</code>
+       上一事件 <code>90af2fd4727fc7c557bb3d722327147e1e7f46d076ffbf340ce5cfbb1d58291c</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;at&quot;: &quot;2026-01-01T08:00:00Z&quot;,
+  &quot;bill&quot;: null,
+  &quot;event_id&quot;: &quot;E4&quot;,
+  &quot;funding_event&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:00Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:00Z&quot;,
+    &quot;funding_interval_hours&quot;: 8,
+    &quot;funding_rate&quot;: &quot;0.0001&quot;,
+    &quot;funding_time&quot;: &quot;2026-01-01T08:00:00Z&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:00Z&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;mark_price_at_settlement&quot;: &quot;50000&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;execution&quot;: &quot;offline-venue-5.0&quot;
+    },
+    &quot;valid_until&quot;: null,
+    &quot;version&quot;: &quot;synthetic-settlement-1&quot;
+  },
+  &quot;kind&quot;: &quot;funding&quot;
+}</pre></details>—
+    </div></details><details class="event-item filter-row" data-decision-id="D2"
+    data-source="M01" data-state="已记录" data-kind="source">
+    <summary><span class="dot"></span><code>R000015</code><time>2026-01-01 08:00:08</time>
+      <span class="module">M01 外部适配</span><span>原始来源</span>
+      <span class="mono">D2</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>fb6ddcbe25e84e677b1fe5aa81696b78e6b426ef75cdc49882c5bf82cba2eee5</code>
+       上一事件 <code>31a808533f6d758719f7f9efa52a3d089008b9d9553c06e0b1d57573b99bd1cc</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;basis&quot;: &quot;synthetic&quot;,
+  &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+  &quot;raw_ids&quot;: [
+    &quot;3f43c86b4e6c25f977e242af1e6f309d358c20a49087c4e7033023e50f24d42e&quot;,
+    &quot;433163017ffc99492c399cde5b9611e89f0f316b512f72d38937afc9eec41470&quot;,
+    &quot;4c3aabf6181cb39ce010ccaaaec86aed81ecc0a3292c0073939e91fcdba88e44&quot;,
+    &quot;7681e6fd6c2d50227f4b5f87a2b58577662b1103b9f58b15f3c10cf29986ea4e&quot;,
+    &quot;a945dc068cf7b5d7cacbd8649357cda122ed0438227082aee2a97651d2f26aea&quot;,
+    &quot;b11f8893ec9a9fcc242db9709f4f217c1358f3a1f8e2f665b8a9999f3937b120&quot;,
+    &quot;b2b1982d16659bdba2aee679b795359f70bc6b12037abc4419f33b55fdf1ab96&quot;,
+    &quot;b723194ac5d12c75a3626ec1420f26c877f4bfa09e669d6b71a84e114c4a8246&quot;,
+    &quot;eb8cd06fe02eeeb28c9d5d54b8373879e2765652e87e9f7260a869fbbb288de4&quot;
+  ]
+}</pre></details><button class="code-link" data-decision="D2" type="button">D2<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D2"
+    data-source="M02" data-state="已记录" data-kind="market">
+    <summary><span class="dot"></span><code>R000016</code><time>2026-01-01 08:00:08</time>
+      <span class="module">M02 数据引擎</span><span>市场快照</span>
+      <span class="mono">D2</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>65e79aff5f4b5c414ff3d470847825c4b93bc072ab506acd575f618a8f4e4363</code>
+       上一事件 <code>fb6ddcbe25e84e677b1fe5aa81696b78e6b426ef75cdc49882c5bf82cba2eee5</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;features&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+    &quot;feature_set&quot;: [
+      &quot;close&quot;
+    ],
+    &quot;feature_version&quot;: &quot;close-book-v1&quot;,
+    &quot;field_status&quot;: {
+      &quot;close&quot;: &quot;valid&quot;
+    },
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+    &quot;input_manifest_id&quot;: &quot;0d743bb34f75bc4745257662502159b256717075f5946d491d457b89f9c21200&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;lookback_definition&quot;: {
+      &quot;bar_end&quot;: &quot;2026-01-01T08:00:00.000000Z&quot;,
+      &quot;max_book_age_seconds&quot;: 60,
+      &quot;timeframe&quot;: &quot;1h&quot;
+    },
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_data_version&quot;: &quot;ea4c652068729fd9ebe224ec2ca77a0f1673792ed4eae311037fec9957db1322&quot;,
+    &quot;source_versions&quot;: {
+      &quot;config&quot;: &quot;6c3ca2600d9e2046ddce223911427c58829ca3fd407b2ec0ff9d52e3795e1d16&quot;,
+      &quot;engine&quot;: &quot;m02-v5.0&quot;,
+      &quot;inputs&quot;: &quot;ea4c652068729fd9ebe224ec2ca77a0f1673792ed4eae311037fec9957db1322&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:04.000000Z&quot;,
+    &quot;values&quot;: {
+      &quot;close&quot;: &quot;50000&quot;
+    }
+  },
+  &quot;fee&quot;: {
+    &quot;account_tier&quot;: &quot;synthetic&quot;,
+    &quot;as_of&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;effective_from&quot;: &quot;1970-01-01T00:00:00.000000Z&quot;,
+    &quot;effective_to&quot;: null,
+    &quot;fee_asset&quot;: &quot;USDT&quot;,
+    &quot;generated_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;maker_rate&quot;: &quot;0.001&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schedule_version&quot;: &quot;synthetic-fees-v1&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;data&quot;: &quot;r3-script-v1&quot;,
+      &quot;revision&quot;: &quot;4c7d591651107de9d2d6f4e5ceca0082c414bf52cb817aee8d7cfc48439b42ab&quot;
+    },
+    &quot;taker_rate&quot;: &quot;0.001&quot;,
+    &quot;valid_until&quot;: null
+  },
+  &quot;manifest&quot;: {
+    &quot;as_of&quot;: {
+      &quot;features&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;fee&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+      &quot;forecast&quot;: &quot;2026-01-01T08:00:07.000000Z&quot;,
+      &quot;market&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;risk&quot;: &quot;2026-01-01T08:00:05.000000Z&quot;,
+      &quot;signal&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+      &quot;spec&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;
+    },
+    &quot;available_at&quot;: {
+      &quot;features&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+      &quot;fee&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+      &quot;forecast&quot;: &quot;2026-01-01T08:00:08.000000Z&quot;,
+      &quot;market&quot;: &quot;2026-01-01T08:00:05.000000Z&quot;,
+      &quot;risk&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+      &quot;signal&quot;: &quot;2026-01-01T08:00:07.000000Z&quot;,
+      &quot;spec&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;
+    },
+    &quot;basis&quot;: &quot;synthetic&quot;,
+    &quot;cutoff&quot;: &quot;2026-01-01T08:00:10.000000Z&quot;,
+    &quot;fingerprint&quot;: &quot;940e03880aa606b10e1c4a89f022ae5e72a990bef220c724e2ef468de14679b5&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;raw_ids&quot;: [
+      &quot;3f43c86b4e6c25f977e242af1e6f309d358c20a49087c4e7033023e50f24d42e&quot;,
+      &quot;433163017ffc99492c399cde5b9611e89f0f316b512f72d38937afc9eec41470&quot;,
+      &quot;4c3aabf6181cb39ce010ccaaaec86aed81ecc0a3292c0073939e91fcdba88e44&quot;,
+      &quot;7681e6fd6c2d50227f4b5f87a2b58577662b1103b9f58b15f3c10cf29986ea4e&quot;,
+      &quot;a945dc068cf7b5d7cacbd8649357cda122ed0438227082aee2a97651d2f26aea&quot;,
+      &quot;b11f8893ec9a9fcc242db9709f4f217c1358f3a1f8e2f665b8a9999f3937b120&quot;,
+      &quot;b2b1982d16659bdba2aee679b795359f70bc6b12037abc4419f33b55fdf1ab96&quot;,
+      &quot;b723194ac5d12c75a3626ec1420f26c877f4bfa09e669d6b71a84e114c4a8246&quot;,
+      &quot;eb8cd06fe02eeeb28c9d5d54b8373879e2765652e87e9f7260a869fbbb288de4&quot;
+    ],
+    &quot;revision_seq&quot;: 1,
+    &quot;snapshots&quot;: {
+      &quot;features&quot;: &quot;bd383dc76db0e4bf74d53b7f23239366debb9c3e52b9ab2bd3e0942be64a7a82&quot;,
+      &quot;market&quot;: &quot;ef7024c3562b2dc2f40915492e78bca3d96c5f845eaf3f037e3c829f4626b90f&quot;
+    },
+    &quot;versions&quot;: {
+      &quot;features&quot;: &quot;138b5171cfae82fd293c79f823670af69bfe4cc444116c5d72dd27d93927f29b&quot;,
+      &quot;fee&quot;: &quot;37d9b97147d7ded3d8062ff3f0122cedd42ded2be7658c6bf9085c0df81c1b93&quot;,
+      &quot;forecast&quot;: &quot;88bc4b443fc6d9b92091fb05370aac8bf0fe34e6c121c5cba143ccc34c2e157c&quot;,
+      &quot;market&quot;: &quot;5c51dcb72d98ca81085d9ac9944610893ffe273ae6efc429805e8940a393752a&quot;,
+      &quot;risk&quot;: &quot;ac07939f127838d6ec3f7504e9860876b5be978a78d888fa13abfdbb93289bef&quot;,
+      &quot;signal&quot;: &quot;573748c6b0e9924a3913a9e78df5b330bfdef244170f37b249113bc2c6cd6760&quot;,
+      &quot;spec&quot;: &quot;354c6d7f4e5305be2c3769d9a4551d998d51c59c8e06da132edca3e4d403d585&quot;
+    }
+  },
+  &quot;market&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+    &quot;ask_price&quot;: &quot;50000&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:05.000000Z&quot;,
+    &quot;bid_price&quot;: &quot;50000&quot;,
+    &quot;field_available_at&quot;: {
+      &quot;ask_price&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;bid_price&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;funding_rate_estimated&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;index_price&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;last_price&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;mark_price&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;,
+      &quot;next_funding_time&quot;: &quot;2026-01-01T08:00:04.000000Z&quot;
+    },
+    &quot;funding_rate_estimated&quot;: &quot;0.00005&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:05.000000Z&quot;,
+    &quot;index_price&quot;: &quot;50000&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;last_price&quot;: &quot;50000&quot;,
+    &quot;mark_price&quot;: &quot;50000&quot;,
+    &quot;next_funding_time&quot;: &quot;2026-01-01T16:00:00.000000Z&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;config&quot;: &quot;02327fba078d68519a0e69d356c28d51dbf615d84839bf07c40c93484c3dedb6&quot;,
+      &quot;engine&quot;: &quot;m02-v5.0&quot;,
+      &quot;inputs&quot;: &quot;79122ba7f85d4e630becbf87a29eb67f7aafa8dd41e97fc7750f1bf0e18bbf4c&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:00.000000Z&quot;
+  },
+  &quot;risk&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:05.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+    &quot;covariance&quot;: [
+      [
+        0.0001
+      ]
+    ],
+    &quot;effective_sample_size&quot;: 48,
+    &quot;es_alpha&quot;: 0.95,
+    &quot;estimation_window&quot;: 48,
+    &quot;estimator&quot;: &quot;synthetic-positive-loss-ratio&quot;,
+    &quot;expected_shortfall&quot;: 0.03,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+    &quot;horizon&quot;: &quot;1h&quot;,
+    &quot;instrument_ids&quot;: [
+      &quot;BTC-USDT-SWAP&quot;
+    ],
+    &quot;missing_ratio&quot;: 0.0,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;risk_version&quot;: &quot;synthetic-risk-v1&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;shrinkage_params&quot;: {},
+    &quot;source_versions&quot;: {
+      &quot;market&quot;: &quot;ef7024c3562b2dc2f40915492e78bca3d96c5f845eaf3f037e3c829f4626b90f&quot;,
+      &quot;model&quot;: &quot;synthetic-risk-v1&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:00.000000Z&quot;,
+    &quot;volatility&quot;: [
+      0.01
+    ]
+  },
+  &quot;spec&quot;: {
+    &quot;as_of&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;base_asset&quot;: &quot;BTC&quot;,
+    &quot;contract_multiplier&quot;: &quot;0.001&quot;,
+    &quot;effective_from&quot;: &quot;1970-01-01T00:00:00.000000Z&quot;,
+    &quot;effective_to&quot;: null,
+    &quot;funding_interval_hours&quot;: 8,
+    &quot;generated_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;lot_size&quot;: &quot;1&quot;,
+    &quot;margin_tiers&quot;: [
+      {
+        &quot;maintenance_margin_rate&quot;: &quot;0.005&quot;,
+        &quot;max_leverage&quot;: &quot;30&quot;,
+        &quot;notional_cap&quot;: &quot;100000&quot;
+      }
+    ],
+    &quot;market_type&quot;: &quot;perpetual&quot;,
+    &quot;max_qty&quot;: &quot;10000&quot;,
+    &quot;min_notional&quot;: &quot;1&quot;,
+    &quot;min_qty&quot;: &quot;1&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;quote_asset&quot;: &quot;USDT&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;settlement_asset&quot;: &quot;USDT&quot;,
+    &quot;source_versions&quot;: {
+      &quot;data&quot;: &quot;r3-script-v1&quot;,
+      &quot;revision&quot;: &quot;f8771772135cdc1c39712f480109c517f7c6c4ff6e472be5d12d3d5fbfa3f484&quot;
+    },
+    &quot;spec_version&quot;: &quot;synthetic-btc-v1&quot;,
+    &quot;status&quot;: &quot;trading&quot;,
+    &quot;tick_size&quot;: &quot;0.1&quot;,
+    &quot;valid_until&quot;: null
+  }
+}</pre></details><button class="code-link" data-decision="D2" type="button">D2<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D2"
+    data-source="M03" data-state="TARGET" data-kind="signal">
+    <summary><span class="dot"></span><code>R000017</code><time>2026-01-01 08:00:08</time>
+      <span class="module">M03 策略预测</span><span>策略观点</span>
+      <span class="mono">D2</span><span class="badge quiet">目标已生成</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>5c4380522c457bc2f39ffcfe6847939468189a3df1f136b72f9f68806e580db8</code>
+       上一事件 <code>65e79aff5f4b5c414ff3d470847825c4b93bc072ab506acd575f618a8f4e4363</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;forecast&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:07.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:08.000000Z&quot;,
+    &quot;expected_return&quot;: [
+      0.002
+    ],
+    &quot;expected_return_se&quot;: [
+      0.001
+    ],
+    &quot;forecast_version&quot;: &quot;synthetic-forecast-v1&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:08.000000Z&quot;,
+    &quot;horizon&quot;: &quot;1h&quot;,
+    &quot;instrument_ids&quot;: [
+      &quot;BTC-USDT-SWAP&quot;
+    ],
+    &quot;method&quot;: &quot;synthetic&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;return_definition&quot;: &quot;simple_gross_decimal_1h&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;model&quot;: &quot;synthetic-forecast-v1&quot;,
+      &quot;signal&quot;: &quot;573748c6b0e9924a3913a9e78df5b330bfdef244170f37b249113bc2c6cd6760&quot;
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:00.000000Z&quot;
+  },
+  &quot;reasons&quot;: [],
+  &quot;signal&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:07.000000Z&quot;,
+    &quot;confidence&quot;: 1.0,
+    &quot;direction&quot;: 1,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:07.000000Z&quot;,
+    &quot;holding_horizon&quot;: &quot;1h&quot;,
+    &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;signal_strength&quot;: 1.0,
+    &quot;source_versions&quot;: {
+      &quot;features&quot;: &quot;138b5171cfae82fd293c79f823670af69bfe4cc444116c5d72dd27d93927f29b&quot;,
+      &quot;market&quot;: &quot;5c51dcb72d98ca81085d9ac9944610893ffe273ae6efc429805e8940a393752a&quot;,
+      &quot;strategy&quot;: &quot;synthetic-view-v1&quot;
+    },
+    &quot;strategy_version&quot;: &quot;synthetic-view-v1&quot;,
+    &quot;trade_plan&quot;: {
+      &quot;BTC-USDT-SWAP&quot;: {
+        &quot;entry_price&quot;: &quot;50000&quot;,
+        &quot;exit_signal&quot;: false,
+        &quot;stop_price&quot;: &quot;49000&quot;
+      }
+    },
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:00.000000Z&quot;
+  },
+  &quot;status&quot;: &quot;TARGET&quot;
+}</pre></details><button class="code-link" data-decision="D2" type="button">D2<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D2"
+    data-source="M07" data-state="matched" data-kind="reconciliation">
+    <summary><span class="dot"></span><code>R000018</code><time>2026-01-01 08:00:09</time>
+      <span class="module">M07 账本对账</span><span>独立对账</span>
+      <span class="mono">D2</span><span class="badge good">账实相符</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>3ef3369a8b3a69153d1046daf81bb4363f1637547ecab6b7b7a870d86c935f36</code>
+       上一事件 <code>5c4380522c457bc2f39ffcfe6847939468189a3df1f136b72f9f68806e580db8</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;account&quot;: {
+    &quot;account_id&quot;: &quot;sim-A&quot;,
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:09Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:09Z&quot;,
+    &quot;available_balance&quot;: &quot;1000&quot;,
+    &quot;drawdown&quot;: &quot;0&quot;,
+    &quot;equity&quot;: &quot;1000&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:09Z&quot;,
+    &quot;maintenance_margin&quot;: &quot;0&quot;,
+    &quot;open_orders&quot;: [],
+    &quot;peak_equity&quot;: &quot;1000&quot;,
+    &quot;positions&quot;: [],
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;realized_pnl&quot;: &quot;0&quot;,
+    &quot;reconciled_at&quot;: &quot;2026-01-01T08:00:09Z&quot;,
+    &quot;reconciliation_status&quot;: &quot;matched&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;evidence&quot;: &quot;b1a8b0df2ac040cfca7b362d68b842e3dac06da81d73ca34c6e1f1e4ec98eaf3&quot;,
+      &quot;external&quot;: &quot;sim-4&quot;,
+      &quot;ledger&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;,
+      &quot;producer&quot;: &quot;ledger-5.0&quot;,
+      &quot;protection&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;
+    },
+    &quot;unrealized_pnl&quot;: &quot;0&quot;,
+    &quot;used_margin&quot;: &quot;0&quot;,
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:09Z&quot;
+  },
+  &quot;differences&quot;: [],
+  &quot;reconciliation_id&quot;: &quot;R-434e43886e7bdd3312f6cadb&quot;,
+  &quot;status&quot;: &quot;matched&quot;
+}</pre></details><button class="code-link" data-decision="D2" type="button">D2<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D2"
+    data-source="M08" data-state="已记录" data-kind="heartbeat">
+    <summary><span class="dot"></span><code>R000019</code><time>2026-01-01 08:00:09</time>
+      <span class="module">M08 执行模拟</span><span>监督心跳</span>
+      <span class="mono">D2</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>ec6af298db75c7c96f20f51912ca1cb4e8b513904f6f9c141109b46ef6cae828</code>
+       上一事件 <code>3ef3369a8b3a69153d1046daf81bb4363f1637547ecab6b7b7a870d86c935f36</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;account_changed&quot;: false,
+  &quot;audit_ok&quot;: true,
+  &quot;clock_skew_ms&quot;: 0,
+  &quot;frozen&quot;: false,
+  &quot;heartbeat_at&quot;: &quot;2026-01-01T08:00:09Z&quot;,
+  &quot;heartbeat_ok&quot;: true,
+  &quot;phase&quot;: &quot;reconciliation&quot;,
+  &quot;protection_ok&quot;: true,
+  &quot;writer_ok&quot;: true
+}</pre></details><button class="code-link" data-decision="D2" type="button">D2<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D2"
+    data-source="M04" data-state="PLANNED" data-kind="plan">
+    <summary><span class="dot"></span><code>R000020</code><time>2026-01-01 08:00:11</time>
+      <span class="module">M04 仓位规划</span><span>目标与意图</span>
+      <span class="mono">D2</span><span class="badge quiet">已规划</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>fae404a85329f475f4ea56c3b3f412d477123330af13e921b7e50fb10ea7c11c</code>
+       上一事件 <code>ec6af298db75c7c96f20f51912ca1cb4e8b513904f6f9c141109b46ef6cae828</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;calculations&quot;: {
+    &quot;BTC-USDT-SWAP&quot;: {
+      &quot;amount&quot;: &quot;6&quot;,
+      &quot;bounds&quot;: {
+        &quot;cash_or_margin&quot;: &quot;98.507462686567164179104478&quot;,
+        &quot;concentration&quot;: &quot;20&quot;,
+        &quot;depth&quot;: &quot;1000&quot;,
+        &quot;lot_max&quot;: &quot;10000&quot;,
+        &quot;order_value&quot;: &quot;2000&quot;,
+        &quot;risk_budget&quot;: &quot;10&quot;,
+        &quot;target_gap&quot;: &quot;6&quot;,
+        &quot;tier&quot;: &quot;2000&quot;
+      },
+      &quot;budget&quot;: &quot;12.5&quot;,
+      &quot;constraints&quot;: [],
+      &quot;fraction&quot;: &quot;1&quot;,
+      &quot;held&quot;: &quot;0&quot;,
+      &quot;layers&quot;: {
+        &quot;asset&quot;: &quot;12.5&quot;,
+        &quot;day&quot;: &quot;25&quot;,
+        &quot;leg&quot;: &quot;12.5&quot;,
+        &quot;portfolio&quot;: &quot;12.5&quot;,
+        &quot;rolling&quot;: &quot;100&quot;,
+        &quot;single&quot;: &quot;20&quot;
+      },
+      &quot;needed&quot;: &quot;6&quot;,
+      &quot;occupied&quot;: &quot;0&quot;,
+      &quot;occupied_total&quot;: &quot;0&quot;,
+      &quot;pending&quot;: &quot;0&quot;,
+      &quot;proposed&quot;: &quot;6&quot;,
+      &quot;requested&quot;: &quot;6&quot;,
+      &quot;risk_upper&quot;: &quot;10&quot;,
+      &quot;scaled&quot;: {
+        &quot;asset&quot;: &quot;12.5&quot;,
+        &quot;day&quot;: &quot;25&quot;,
+        &quot;leg&quot;: &quot;12.5&quot;,
+        &quot;portfolio&quot;: &quot;12.5&quot;,
+        &quot;rolling&quot;: &quot;100&quot;,
+        &quot;single&quot;: &quot;20&quot;
+      },
+      &quot;unit_loss&quot;: &quot;1.25&quot;
+    },
+    &quot;gross&quot;: &quot;0.3&quot;,
+    &quot;net&quot;: &quot;0.3&quot;
+  },
+  &quot;intents&quot;: [
+    {
+      &quot;as_of&quot;: &quot;2026-01-01T08:00:10.000000Z&quot;,
+      &quot;available_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+      &quot;client_order_id&quot;: &quot;Cf842c58e03c4efe43f0af9b403da4f&quot;,
+      &quot;created_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+      &quot;decision_id&quot;: &quot;D2&quot;,
+      &quot;generated_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+      &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+      &quot;max_slippage_bps&quot;: &quot;10&quot;,
+      &quot;order_intent_id&quot;: &quot;I-1f5fc5a7d9c51802a5dd1a29&quot;,
+      &quot;price_limit&quot;: &quot;50000&quot;,
+      &quot;quality_status&quot;: &quot;valid&quot;,
+      &quot;quantity&quot;: &quot;6&quot;,
+      &quot;reduce_only&quot;: false,
+      &quot;schema_version&quot;: &quot;1.0&quot;,
+      &quot;side&quot;: &quot;buy&quot;,
+      &quot;source_versions&quot;: {
+        &quot;producer&quot;: &quot;pme-5.0&quot;
+      },
+      &quot;time_in_force&quot;: &quot;gtc&quot;,
+      &quot;valid_until&quot;: &quot;2026-01-01T08:00:31Z&quot;
+    }
+  ],
+  &quot;reasons&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:10.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+    &quot;config_hash&quot;: &quot;dbd714a50fd6231c3bf2b9f65968fc07d4349f38f368ccb77ae9ae78be9c82ec&quot;,
+    &quot;decision_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+    &quot;decision_id&quot;: &quot;D2&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+    &quot;inputs&quot;: [
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T08:00:05.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;5c51dcb72d98ca81085d9ac9944610893ffe273ae6efc429805e8940a393752a&quot;,
+        &quot;kind&quot;: &quot;MarketSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;MarketSnapshot-5c51dcb72d98ca81085d9ac9&quot;,
+        &quot;version&quot;: &quot;5c51dcb72d98ca81085d9ac9944610893ffe273ae6efc429805e8940a393752a&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;138b5171cfae82fd293c79f823670af69bfe4cc444116c5d72dd27d93927f29b&quot;,
+        &quot;kind&quot;: &quot;FeatureSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;FeatureSnapshot-138b5171cfae82fd293c79f8&quot;,
+        &quot;version&quot;: &quot;close-book-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;354c6d7f4e5305be2c3769d9a4551d998d51c59c8e06da132edca3e4d403d585&quot;,
+        &quot;kind&quot;: &quot;InstrumentSpec&quot;,
+        &quot;snapshot_id&quot;: &quot;InstrumentSpec-354c6d7f4e5305be2c3769d9&quot;,
+        &quot;version&quot;: &quot;synthetic-btc-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;1970-01-01T00:00:04.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;37d9b97147d7ded3d8062ff3f0122cedd42ded2be7658c6bf9085c0df81c1b93&quot;,
+        &quot;kind&quot;: &quot;FeeSchedule&quot;,
+        &quot;snapshot_id&quot;: &quot;FeeSchedule-37d9b97147d7ded3d8062ff3&quot;,
+        &quot;version&quot;: &quot;synthetic-fees-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T08:00:07.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;573748c6b0e9924a3913a9e78df5b330bfdef244170f37b249113bc2c6cd6760&quot;,
+        &quot;kind&quot;: &quot;StrategySignal&quot;,
+        &quot;snapshot_id&quot;: &quot;StrategySignal-573748c6b0e9924a3913a9e7&quot;,
+        &quot;version&quot;: &quot;synthetic-view-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T08:00:08.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;88bc4b443fc6d9b92091fb05370aac8bf0fe34e6c121c5cba143ccc34c2e157c&quot;,
+        &quot;kind&quot;: &quot;ForecastBundle&quot;,
+        &quot;snapshot_id&quot;: &quot;ForecastBundle-88bc4b443fc6d9b92091fb05&quot;,
+        &quot;version&quot;: &quot;synthetic-forecast-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T08:00:06.000000Z&quot;,
+        &quot;content_hash&quot;: &quot;ac07939f127838d6ec3f7504e9860876b5be978a78d888fa13abfdbb93289bef&quot;,
+        &quot;kind&quot;: &quot;RiskSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;RiskSnapshot-ac07939f127838d6ec3f7504&quot;,
+        &quot;version&quot;: &quot;synthetic-risk-v1&quot;
+      },
+      {
+        &quot;available_at&quot;: &quot;2026-01-01T08:00:09Z&quot;,
+        &quot;content_hash&quot;: &quot;58d25e525bbf1fc520021e75fb5d1c12f0465a7a125db881949bfe839f454db9&quot;,
+        &quot;kind&quot;: &quot;AccountSnapshot&quot;,
+        &quot;snapshot_id&quot;: &quot;AccountSnapshot-58d25e525bbf1fc520021e75&quot;,
+        &quot;version&quot;: &quot;58d25e525bbf1fc520021e75fb5d1c12f0465a7a125db881949bfe839f454db9&quot;
+      }
+    ],
+    &quot;pme_version&quot;: &quot;v5.0&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;risk_version&quot;: &quot;synthetic-risk-v1&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;producer&quot;: &quot;pme-5.0&quot;
+    },
+    &quot;strategy_version&quot;: &quot;synthetic-view-v1&quot;,
+    &quot;target_portfolio_id&quot;: &quot;T-25d878e4e8d8215ee3def452&quot;,
+    &quot;valid_until&quot;: null
+  },
+  &quot;status&quot;: &quot;PLANNED&quot;,
+  &quot;target&quot;: {
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:10.000000Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+    &quot;config_version&quot;: &quot;F05-synthetic-v5.0&quot;,
+    &quot;decision_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+    &quot;decision_id&quot;: &quot;D2&quot;,
+    &quot;expected_es&quot;: null,
+    &quot;expected_growth&quot;: 0.0005955,
+    &quot;forecast_volatility&quot;: 0.003,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:11Z&quot;,
+    &quot;input_snapshot_ids&quot;: [
+      &quot;MarketSnapshot-5c51dcb72d98ca81085d9ac9&quot;,
+      &quot;FeatureSnapshot-138b5171cfae82fd293c79f8&quot;,
+      &quot;InstrumentSpec-354c6d7f4e5305be2c3769d9&quot;,
+      &quot;FeeSchedule-37d9b97147d7ded3d8062ff3&quot;,
+      &quot;StrategySignal-573748c6b0e9924a3913a9e7&quot;,
+      &quot;ForecastBundle-88bc4b443fc6d9b92091fb05&quot;,
+      &quot;RiskSnapshot-ac07939f127838d6ec3f7504&quot;,
+      &quot;AccountSnapshot-58d25e525bbf1fc520021e75&quot;
+    ],
+    &quot;pme_version&quot;: &quot;v5.0&quot;,
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;risk_state&quot;: &quot;NORMAL&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;producer&quot;: &quot;pme-5.0&quot;
+    },
+    &quot;targets&quot;: [
+      {
+        &quot;approved&quot;: false,
+        &quot;binding_constraints&quot;: [],
+        &quot;current_notional&quot;: &quot;0&quot;,
+        &quot;final_weight&quot;: 0.3,
+        &quot;fractional_kelly_weight&quot;: 5.0,
+        &quot;full_kelly_weight&quot;: 20.0,
+        &quot;instrument_id&quot;: &quot;BTC-USDT-SWAP&quot;,
+        &quot;target_notional&quot;: &quot;300&quot;,
+        &quot;target_quantity&quot;: &quot;6&quot;
+      }
+    ],
+    &quot;valid_until&quot;: &quot;2026-01-01T08:00:31Z&quot;
+  }
+}</pre></details><button class="code-link" data-decision="D2" type="button">D2<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D2"
+    data-source="M08" data-state="已记录" data-kind="heartbeat">
+    <summary><span class="dot"></span><code>R000021</code><time>2026-01-01 08:00:12</time>
+      <span class="module">M08 执行模拟</span><span>监督心跳</span>
+      <span class="mono">D2</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>662da7a0209717830ffe60cb286a6410a1240d5455c4e912d599e79a5c1a5d27</code>
+       上一事件 <code>fae404a85329f475f4ea56c3b3f412d477123330af13e921b7e50fb10ea7c11c</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;account_changed&quot;: false,
+  &quot;audit_ok&quot;: true,
+  &quot;clock_skew_ms&quot;: 0,
+  &quot;frozen&quot;: false,
+  &quot;heartbeat_at&quot;: &quot;2026-01-01T08:00:12Z&quot;,
+  &quot;heartbeat_ok&quot;: true,
+  &quot;phase&quot;: &quot;review&quot;,
+  &quot;protection_ok&quot;: true,
+  &quot;writer_ok&quot;: true
+}</pre></details><button class="code-link" data-decision="D2" type="button">D2<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="D2"
+    data-source="M05" data-state="reject" data-kind="review">
+    <summary><span class="dot"></span><code>R000022</code><time>2026-01-01 08:00:12</time>
+      <span class="module">M05 独立风控</span><span>整批审批</span>
+      <span class="mono">D2</span><span class="badge bad">拒绝</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>d73691c97d01294462e5bb63354500d620024ca4a6606fa479496749f9e552d2</code>
+       上一事件 <code>662da7a0209717830ffe60cb286a6410a1240d5455c4e912d599e79a5c1a5d27</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;action&quot;: &quot;reject&quot;,
+  &quot;as_of&quot;: &quot;2026-01-01T08:00:12Z&quot;,
+  &quot;available_at&quot;: &quot;2026-01-01T08:00:12Z&quot;,
+  &quot;decision_id&quot;: &quot;D2&quot;,
+  &quot;generated_at&quot;: &quot;2026-01-01T08:00:12Z&quot;,
+  &quot;limits_snapshot&quot;: {
+    &quot;computed&quot;: {},
+    &quot;config_version&quot;: &quot;F05-synthetic-v5.0&quot;,
+    &quot;gross_limit&quot;: &quot;1&quot;,
+    &quot;leverage_setting&quot;: 5,
+    &quot;margin_tiers&quot;: [
+      {
+        &quot;maintenance_margin_rate&quot;: &quot;0.005&quot;,
+        &quot;max_leverage&quot;: &quot;30&quot;,
+        &quot;notional_cap&quot;: &quot;100000&quot;
+      }
+    ],
+    &quot;net_limit&quot;: &quot;1&quot;
+  },
+  &quot;order_intent_ids&quot;: [
+    &quot;I-1f5fc5a7d9c51802a5dd1a29&quot;
+  ],
+  &quot;quality_status&quot;: &quot;valid&quot;,
+  &quot;reasons&quot;: [
+    &quot;shadow.no_send&quot;
+  ],
+  &quot;risk_decision_id&quot;: &quot;A-acff1f53a31a2653192411e4&quot;,
+  &quot;risk_state&quot;: &quot;NORMAL&quot;,
+  &quot;risk_version&quot;: &quot;risk-5.0&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;source_versions&quot;: {
+    &quot;producer&quot;: &quot;risk-5.0&quot;
+  },
+  &quot;valid_until&quot;: &quot;2026-01-01T08:00:13Z&quot;
+}</pre></details><button class="code-link" data-decision="D2" type="button">D2<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></details><details class="event-item filter-row" data-decision-id="unassigned"
+    data-source="M07" data-state="matched" data-kind="reconciliation">
+    <summary><span class="dot"></span><code>R000023</code><time>2026-01-01 08:00:14</time>
+      <span class="module">M07 账本对账</span><span>独立对账</span>
+      <span class="mono">—</span><span class="badge good">账实相符</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>cfc2d0b0f92b2c991a7cacf781a90053d35a455c03ac2bc382343d3b0671e27b</code>
+       上一事件 <code>d73691c97d01294462e5bb63354500d620024ca4a6606fa479496749f9e552d2</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;account&quot;: {
+    &quot;account_id&quot;: &quot;sim-A&quot;,
+    &quot;as_of&quot;: &quot;2026-01-01T08:00:14Z&quot;,
+    &quot;available_at&quot;: &quot;2026-01-01T08:00:14Z&quot;,
+    &quot;available_balance&quot;: &quot;1000&quot;,
+    &quot;drawdown&quot;: &quot;0&quot;,
+    &quot;equity&quot;: &quot;1000&quot;,
+    &quot;generated_at&quot;: &quot;2026-01-01T08:00:14Z&quot;,
+    &quot;maintenance_margin&quot;: &quot;0&quot;,
+    &quot;open_orders&quot;: [],
+    &quot;peak_equity&quot;: &quot;1000&quot;,
+    &quot;positions&quot;: [],
+    &quot;quality_status&quot;: &quot;valid&quot;,
+    &quot;realized_pnl&quot;: &quot;0&quot;,
+    &quot;reconciled_at&quot;: &quot;2026-01-01T08:00:14Z&quot;,
+    &quot;reconciliation_status&quot;: &quot;matched&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;source_versions&quot;: {
+      &quot;evidence&quot;: &quot;2f0b701f06f0f0519a0f94056be5eeb7a266c22bd5ff88fb9b43d19a5d179a33&quot;,
+      &quot;external&quot;: &quot;sim-4&quot;,
+      &quot;ledger&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;,
+      &quot;producer&quot;: &quot;ledger-5.0&quot;,
+      &quot;protection&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;
+    },
+    &quot;unrealized_pnl&quot;: &quot;0&quot;,
+    &quot;used_margin&quot;: &quot;0&quot;,
+    &quot;valid_until&quot;: &quot;2026-01-01T08:01:14Z&quot;
+  },
+  &quot;differences&quot;: [],
+  &quot;reconciliation_id&quot;: &quot;R-8469e73770f455bdb75ce7dc&quot;,
+  &quot;status&quot;: &quot;matched&quot;
+}</pre></details>—
+    </div></details><details class="event-item filter-row" data-decision-id="unassigned"
+    data-source="M08" data-state="已记录" data-kind="heartbeat">
+    <summary><span class="dot"></span><code>R000024</code><time>2026-01-01 08:00:14</time>
+      <span class="module">M08 执行模拟</span><span>监督心跳</span>
+      <span class="mono">—</span><span class="badge quiet">已记录</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>bf0f192212f5fd00babbcff1a015b4d7aa81913dc073a039c4c4bbf7fdc1c3b4</code>
+       上一事件 <code>cfc2d0b0f92b2c991a7cacf781a90053d35a455c03ac2bc382343d3b0671e27b</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;account_changed&quot;: false,
+  &quot;audit_ok&quot;: true,
+  &quot;clock_skew_ms&quot;: 0,
+  &quot;frozen&quot;: false,
+  &quot;heartbeat_at&quot;: &quot;2026-01-01T08:00:14Z&quot;,
+  &quot;heartbeat_ok&quot;: true,
+  &quot;phase&quot;: &quot;reconciliation&quot;,
+  &quot;protection_ok&quot;: true,
+  &quot;writer_ok&quot;: true
+}</pre></details>—
+    </div></details><details class="event-item filter-row" data-decision-id="unassigned"
+    data-source="M08" data-state="matched" data-kind="finish">
+    <summary><span class="dot"></span><code>R000025</code><time>2026-01-01 08:00:14</time>
+      <span class="module">M08 执行模拟</span><span>结束回放</span>
+      <span class="mono">—</span><span class="badge good">账实相符</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="detail-content">
+       <div class="event-hashes">指纹 <code>f458dc2412bf6cc8e70fbbd8b9c66fe3a52898f28f444af041c2ae82c7f0a6db</code>
+       上一事件 <code>bf0f192212f5fd00babbcff1a015b4d7aa81913dc073a039c4c4bbf7fdc1c3b4</code></div>
+       <details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看脱敏事件正文</summary><pre>{
+  &quot;calls&quot;: {
+    &quot;cancel&quot;: 0,
+    &quot;query&quot;: 0,
+    &quot;send&quot;: 0
+  },
+  &quot;cursor&quot;: 0,
+  &quot;locks&quot;: [],
+  &quot;reconciliation_status&quot;: &quot;matched&quot;
+}</pre></details>—
+    </div></details></div><div class="empty filtered-empty" hidden>没有匹配事件</div></section></div><div role="tabpanel" tabindex="0" id="audit" aria-labelledby="tab-audit" class="view" hidden><section class="panel "><div class="section-head"><h2>告警与恢复核验</h2><span class="badge quiet">历史记录</span></div><dl class="audit-facts"><div class="pair"><dt>最后成功</dt><dd>2026-01-01 08:00:14</dd></div><div class="pair"><dt>最后心跳</dt><dd>2026-01-01 08:00:14</dd></div><div class="pair"><dt>本次核验时点</dt><dd>2026-01-01 08:00:14</dd></div><div class="pair"><dt>页面生成</dt><dd>2026-12-20 14:13:45</dd></div><div class="pair"><dt>阻断依据</dt><dd>未记录额外异常</dd></div><div class="pair"><dt>处置建议</dt><dd>仅观察</dd></div><div class="pair"><dt>备用通知</dt><dd>未提议</dd></div></dl><div class="empty">本轮没有告警记录</div><p class="restricted">仅供离线观察。告警已读、恢复行情或对账相符不会解除冻结，未知单须按原客户号核查。通知仅在模拟收件箱中记录。</p><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>模拟收件箱与通知记录</summary><pre>{
+  &quot;events&quot;: [],
+  &quot;external_notifications&quot;: 0,
+  &quot;kind&quot;: &quot;simulated&quot;
+}</pre></details><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>事故与恢复待核项</summary><pre>{
+  &quot;account_id&quot;: &quot;sim-A&quot;,
+  &quot;at&quot;: &quot;2026-01-01T08:00:14Z&quot;,
+  &quot;environment&quot;: &quot;offline&quot;,
+  &quot;evidence&quot;: {
+    &quot;audit_fingerprint&quot;: &quot;fbce6085c9e37c5c2204fe86897be0c1a9e429b6ab8b4a40ecd82065b6c090c9&quot;,
+    &quot;economic_fingerprint&quot;: &quot;d74b95e765386db89b7a5151150bf391c8c7c198271feabb5df8e85789bfe34e&quot;,
+    &quot;integrity_fingerprint&quot;: &quot;3c4a1abe536f85d4e7564973420affd0fb1511d339335ffcb4ec7d6e694d0369&quot;
+  },
+  &quot;execution_authorized&quot;: false,
+  &quot;input_fingerprint&quot;: &quot;7f9d47ee9317093c9d5bab63096959f48dcb02796c229adfd53882cbf1247670&quot;,
+  &quot;mode&quot;: &quot;shadow&quot;,
+  &quot;rows&quot;: [],
+  &quot;run_id&quot;: &quot;834b7f54d11044938f2162be4a1a7520&quot;,
+  &quot;unresolved&quot;: 0,
+  &quot;version&quot;: &quot;5.0.0&quot;
+}</pre></details><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>退役核查与未完成事项</summary><pre>{
+  &quot;allow_new&quot;: false,
+  &quot;execution_authorized&quot;: false,
+  &quot;monitoring_required&quot;: true,
+  &quot;reasons&quot;: [
+    &quot;retirement.archive_verified&quot;,
+    &quot;retirement.disabled&quot;,
+    &quot;retirement.handover_confirmed&quot;,
+    &quot;retirement.owner&quot;,
+    &quot;retirement.permissions_revoked&quot;,
+    &quot;retirement.receiver&quot;,
+    &quot;retirement.settled&quot;,
+    &quot;retirement.unsettled_fees&quot;,
+    &quot;retirement.unsettled_funding&quot;
+  ],
+  &quot;reissue_old_intents&quot;: false,
+  &quot;status&quot;: &quot;blocked&quot;,
+  &quot;unlock&quot;: false
+}</pre></details></section><section class="panel "><div class="section-head"><h2>运行指标与阈值</h2><span class="muted">无适用限额时不判断正常</span></div><div class="scroll"><table class=""><thead><tr><th scope="col">项目</th><th scope="col">观测值</th><th scope="col">单位</th><th scope="col">来源</th><th scope="col">窗口</th><th scope="col">判断</th><th scope="col">阈值</th><th scope="col">处置人</th></tr></thead><tbody><tr><td>行情最大可见延迟</td><td>1000</td><td>毫秒</td><td>M02</td><td>本次回放</td><td><span class="badge warn">无法评估</span></td><td>—</td><td>待指定值守人</td></tr><tr><td>订单最大往返耗时</td><td>未接入</td><td>毫秒</td><td>M06</td><td>本次回放</td><td><span class="badge warn">无法评估</span></td><td>—</td><td>待指定值守人</td></tr><tr><td>投递与查询请求</td><td>0</td><td>次</td><td>M06 / M08</td><td>本次回放</td><td><span class="badge warn">无法评估</span></td><td>—</td><td>待指定值守人</td></tr><tr><td>订单回报</td><td>0</td><td>条</td><td>M06</td><td>本次回放</td><td><span class="badge warn">无法评估</span></td><td>—</td><td>待指定值守人</td></tr><tr><td>拒绝或停止</td><td>2</td><td>次</td><td>M05 / M06</td><td>本次回放</td><td><span class="badge warn">无法评估</span></td><td>—</td><td>待指定值守人</td></tr><tr><td>未处理事件积压</td><td>未接入</td><td>条</td><td>M08</td><td>本次回放</td><td><span class="badge warn">无法评估</span></td><td>—</td><td>待指定值守人</td></tr><tr><td>磁盘可用空间</td><td>未接入</td><td>字节</td><td>M09</td><td>本次回放</td><td><span class="badge warn">无法评估</span></td><td>—</td><td>待指定值守人</td></tr><tr><td>保护缺口</td><td>0</td><td>项</td><td>M07</td><td>运行终点</td><td><span class="badge quiet">历史记录</span></td><td>0</td><td>待指定值守人</td></tr><tr><td>未知订单</td><td>0</td><td>项</td><td>M06</td><td>运行终点</td><td><span class="badge quiet">历史记录</span></td><td>0</td><td>待指定值守人</td></tr><tr><td>对账差异</td><td>0</td><td>项</td><td>M07</td><td>运行终点</td><td><span class="badge quiet">历史记录</span></td><td>0</td><td>待指定值守人</td></tr><tr><td>冻结</td><td>0</td><td>项</td><td>M05 / M07</td><td>运行终点</td><td><span class="badge quiet">历史记录</span></td><td>0</td><td>待指定值守人</td></tr><tr><td>可用保证金</td><td>1000</td><td>USDT</td><td>M07</td><td>运行终点</td><td><span class="badge quiet">历史记录</span></td><td>10</td><td>待指定值守人</td></tr><tr><td>上次成功心跳距观察时刻</td><td>0.0</td><td>秒</td><td>M08</td><td>观察时刻</td><td><span class="badge quiet">历史记录</span></td><td>10</td><td>待指定值守人</td></tr><tr><td>时钟偏差</td><td>0</td><td>毫秒</td><td>M08</td><td>最后一次采样</td><td><span class="badge quiet">历史记录</span></td><td>500</td><td>待指定值守人</td></tr></tbody></table></div><details class="raw"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>查看触发与复位条件</summary><pre>{
+  &quot;上次成功心跳距观察时刻&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M08&quot;,
+    &quot;status&quot;: &quot;historical&quot;,
+    &quot;threshold&quot;: 10,
+    &quot;trigger&quot;: &quot;达到或超过上限发起备用通道提议&quot;,
+    &quot;unit&quot;: &quot;秒&quot;,
+    &quot;value&quot;: 0.0,
+    &quot;window&quot;: &quot;观察时刻&quot;
+  },
+  &quot;保护缺口&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M07&quot;,
+    &quot;status&quot;: &quot;historical&quot;,
+    &quot;threshold&quot;: 0,
+    &quot;trigger&quot;: &quot;存在未解决事项，禁止新增&quot;,
+    &quot;unit&quot;: &quot;项&quot;,
+    &quot;value&quot;: 0,
+    &quot;window&quot;: &quot;运行终点&quot;
+  },
+  &quot;冻结&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M05 / M07&quot;,
+    &quot;status&quot;: &quot;historical&quot;,
+    &quot;threshold&quot;: 0,
+    &quot;trigger&quot;: &quot;存在未解决事项，禁止新增&quot;,
+    &quot;unit&quot;: &quot;项&quot;,
+    &quot;value&quot;: 0,
+    &quot;window&quot;: &quot;运行终点&quot;
+  },
+  &quot;可用保证金&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M07&quot;,
+    &quot;status&quot;: &quot;historical&quot;,
+    &quot;threshold&quot;: &quot;10&quot;,
+    &quot;trigger&quot;: &quot;低于工程缓冲时核实仓位及抵押品&quot;,
+    &quot;unit&quot;: &quot;USDT&quot;,
+    &quot;value&quot;: &quot;1000&quot;,
+    &quot;window&quot;: &quot;运行终点&quot;
+  },
+  &quot;对账差异&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M07&quot;,
+    &quot;status&quot;: &quot;historical&quot;,
+    &quot;threshold&quot;: 0,
+    &quot;trigger&quot;: &quot;存在未解决事项，禁止新增&quot;,
+    &quot;unit&quot;: &quot;项&quot;,
+    &quot;value&quot;: 0,
+    &quot;window&quot;: &quot;运行终点&quot;
+  },
+  &quot;投递与查询请求&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M06 / M08&quot;,
+    &quot;status&quot;: &quot;not_assessed&quot;,
+    &quot;threshold&quot;: null,
+    &quot;trigger&quot;: &quot;缺少 F05 阈值，待核验&quot;,
+    &quot;unit&quot;: &quot;次&quot;,
+    &quot;value&quot;: 0,
+    &quot;window&quot;: &quot;本次回放&quot;
+  },
+  &quot;拒绝或停止&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M05 / M06&quot;,
+    &quot;status&quot;: &quot;not_assessed&quot;,
+    &quot;threshold&quot;: null,
+    &quot;trigger&quot;: &quot;缺少 F05 阈值，待核验&quot;,
+    &quot;unit&quot;: &quot;次&quot;,
+    &quot;value&quot;: 2,
+    &quot;window&quot;: &quot;本次回放&quot;
+  },
+  &quot;时钟偏差&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M08&quot;,
+    &quot;status&quot;: &quot;historical&quot;,
+    &quot;threshold&quot;: 500,
+    &quot;trigger&quot;: &quot;偏差绝对值超过上限，限制新增&quot;,
+    &quot;unit&quot;: &quot;毫秒&quot;,
+    &quot;value&quot;: 0,
+    &quot;window&quot;: &quot;最后一次采样&quot;
+  },
+  &quot;未处理事件积压&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M08&quot;,
+    &quot;status&quot;: &quot;not_assessed&quot;,
+    &quot;threshold&quot;: null,
+    &quot;trigger&quot;: &quot;缺少 F05 阈值，待核验&quot;,
+    &quot;unit&quot;: &quot;条&quot;,
+    &quot;value&quot;: null,
+    &quot;window&quot;: &quot;本次回放&quot;
+  },
+  &quot;未知订单&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M06&quot;,
+    &quot;status&quot;: &quot;historical&quot;,
+    &quot;threshold&quot;: 0,
+    &quot;trigger&quot;: &quot;存在未解决事项，禁止新增&quot;,
+    &quot;unit&quot;: &quot;项&quot;,
+    &quot;value&quot;: 0,
+    &quot;window&quot;: &quot;运行终点&quot;
+  },
+  &quot;磁盘可用空间&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M09&quot;,
+    &quot;status&quot;: &quot;not_assessed&quot;,
+    &quot;threshold&quot;: null,
+    &quot;trigger&quot;: &quot;缺少 F05 阈值，待核验&quot;,
+    &quot;unit&quot;: &quot;字节&quot;,
+    &quot;value&quot;: null,
+    &quot;window&quot;: &quot;本次回放&quot;
+  },
+  &quot;行情最大可见延迟&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M02&quot;,
+    &quot;status&quot;: &quot;not_assessed&quot;,
+    &quot;threshold&quot;: null,
+    &quot;trigger&quot;: &quot;缺少 F05 阈值，待核验&quot;,
+    &quot;unit&quot;: &quot;毫秒&quot;,
+    &quot;value&quot;: 1000,
+    &quot;window&quot;: &quot;本次回放&quot;
+  },
+  &quot;订单回报&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M06&quot;,
+    &quot;status&quot;: &quot;not_assessed&quot;,
+    &quot;threshold&quot;: null,
+    &quot;trigger&quot;: &quot;缺少 F05 阈值，待核验&quot;,
+    &quot;unit&quot;: &quot;条&quot;,
+    &quot;value&quot;: 0,
+    &quot;window&quot;: &quot;本次回放&quot;
+  },
+  &quot;订单最大往返耗时&quot;: {
+    &quot;owner&quot;: &quot;待指定值守人&quot;,
+    &quot;reset&quot;: &quot;恢复且重验通过后重新评估，保留原事故&quot;,
+    &quot;source&quot;: &quot;M06&quot;,
+    &quot;status&quot;: &quot;not_assessed&quot;,
+    &quot;threshold&quot;: null,
+    &quot;trigger&quot;: &quot;缺少 F05 阈值，待核验&quot;,
+    &quot;unit&quot;: &quot;毫秒&quot;,
+    &quot;value&quot;: null,
+    &quot;window&quot;: &quot;本次回放&quot;
+  }
+}</pre></details></section><section class="panel "><div class="section-head"><h2>模块来源</h2><button class="link" data-go="events">查看事件 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div><div class="scroll"><table class=""><thead><tr><th scope="col">编号</th><th scope="col">职责</th><th scope="col">连接</th><th scope="col">最后成功 · UTC</th><th scope="col">记录数</th><th scope="col">末项指纹</th></tr></thead><tbody><tr><td>M01</td><td>外部适配</td><td><span class="badge quiet">历史记录</span></td><td>2026-01-01 08:00:08</td><td>2</td><td><code title="fb6ddcbe25e84e677b1fe5aa81696b78e6b426ef75cdc49882c5bf82cba2eee5">fb6ddcbe25e84e677b…</code></td></tr><tr><td>M02</td><td>数据引擎</td><td><span class="badge quiet">历史记录</span></td><td>2026-01-01 08:00:08</td><td>2</td><td><code title="65e79aff5f4b5c414ff3d470847825c4b93bc072ab506acd575f618a8f4e4363">65e79aff5f4b5c414f…</code></td></tr><tr><td>M03</td><td>策略预测</td><td><span class="badge quiet">历史记录</span></td><td>2026-01-01 08:00:08</td><td>2</td><td><code title="5c4380522c457bc2f39ffcfe6847939468189a3df1f136b72f9f68806e580db8">5c4380522c457bc2f3…</code></td></tr><tr><td>M04</td><td>仓位规划</td><td><span class="badge quiet">历史记录</span></td><td>2026-01-01 08:00:11</td><td>2</td><td><code title="fae404a85329f475f4ea56c3b3f412d477123330af13e921b7e50fb10ea7c11c">fae404a85329f475f4…</code></td></tr><tr><td>M05</td><td>独立风控</td><td><span class="badge quiet">历史记录</span></td><td>2026-01-01 08:00:12</td><td>2</td><td><code title="d73691c97d01294462e5bb63354500d620024ca4a6606fa479496749f9e552d2">d73691c97d01294462…</code></td></tr><tr><td>M06</td><td>订单执行</td><td><span class="badge quiet">未接入</span></td><td>—</td><td>0</td><td>—</td></tr><tr><td>M07</td><td>账本对账</td><td><span class="badge quiet">历史记录</span></td><td>2026-01-01 08:00:14</td><td>3</td><td><code title="cfc2d0b0f92b2c991a7cacf781a90053d35a455c03ac2bc382343d3b0671e27b">cfc2d0b0f92b2c991a…</code></td></tr><tr><td>M08</td><td>执行模拟</td><td><span class="badge quiet">历史记录</span></td><td>2026-01-01 08:00:14</td><td>12</td><td><code title="f458dc2412bf6cc8e70fbbd8b9c66fe3a52898f28f444af041c2ae82c7f0a6db">f458dc2412bf6cc8e7…</code></td></tr></tbody></table></div></section><section class="panel "><div class="section-head"><h2>阶段准入</h2></div><div class="scroll"><table class=""><thead><tr><th scope="col">阶段</th><th scope="col">结论</th><th scope="col">依据</th></tr></thead><tbody><tr><td>G0</td><td><span class="badge quiet">仅开发</span></td><td>研究范围、假设与试验预算另见 F01</td></tr><tr><td>G1</td><td><span class="badge quiet">待批</span></td><td>数据放行需 F02 和 T01–T05 的独立核验</td></tr><tr><td>G2</td><td><span class="badge quiet">仅开发</span></td><td>仅供开发，策略和对照需核验 F03 与 F07</td></tr><tr><td>G3</td><td><span class="badge quiet">未测</span></td><td>未选定冻结候选和未见样本，未启动 T10</td></tr><tr><td>G4</td><td><span class="badge quiet">仅离线</span></td><td>仅离线软件演练，未签署候选验收</td></tr><tr><td>G5</td><td><span class="badge quiet">未授权</span></td><td>未授权 Demo 读取或写入，F05、F07 未签署</td></tr><tr><td>G6</td><td><span class="badge quiet">关闭</span></td><td>实盘关闭，需另行独立决定</td></tr></tbody></table></div></section><section class="panel "><div class="section-head"><h2>版本与证据</h2></div><dl class="audit-facts"><div class="pair"><dt>运行编号</dt><dd><code>834b7f54d11044938f2162be4a1a7520</code></dd></div><div class="pair"><dt>账户代号</dt><dd><code>sim-A</code></dd></div><div class="pair"><dt>运行环境</dt><dd><code>offline</code></dd></div><div class="pair"><dt>系统版本</dt><dd><code>5.0.0</code></dd></div><div class="pair"><dt>输入指纹</dt><dd><code>7f9d47ee9317093c9d5bab63096959f48dcb02796c229adfd53882cbf1247670</code></dd></div><div class="pair"><dt>配置指纹</dt><dd><code>19dccaedbcdbbbbe0c4dbc79ada0e23507fc9d7797374ea4928b346f4d9c4242</code></dd></div><div class="pair"><dt>代码版本</dt><dd><code>e324e45acb6b06b3d87d36694b5b88496adaef2dd910cc03663c8fc5415da15e</code></dd></div><div class="pair"><dt>交易模拟端</dt><dd><code>1875e5df0a200742e3fe94f5b177151d3b87d6f0d56205846305e5806580d593</code></dd></div><div class="pair"><dt>末项事件</dt><dd><code>f458dc2412bf6cc8e70fbbd8b9c66fe3a52898f28f444af041c2ae82c7f0a6db</code></dd></div><div class="pair"><dt>文件清单指纹</dt><dd><code>3c4a1abe536f85d4e7564973420affd0fb1511d339335ffcb4ec7d6e694d0369</code></dd></div><div class="pair"><dt>经济结果指纹</dt><dd><code>d74b95e765386db89b7a5151150bf391c8c7c198271feabb5df8e85789bfe34e</code></dd></div><div class="pair"><dt>末项审计指纹</dt><dd><code>fbce6085c9e37c5c2204fe86897be0c1a9e429b6ab8b4a40ecd82065b6c090c9</code></dd></div></dl><div class="references"><code>summary.json</code><code>manifest.json</code><code>events.jsonl</code><code>integrity.json</code><code>rounds.json</code><code>fills.json</code><code>ledger.json</code><code>equity.json</code><code>costs.json</code><code>state.json</code><code>backtest.json</code><code>audit.json</code><code>economic.json</code><a href="monitor/forms.json">核验表单 monitor/forms.json <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></section></div>
+</main>
+<footer class="shell"><span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg> 只读快照 · 无外部交易或通知权限</span>
+<span>生成于 2026-12-20 14:13:45 UTC</span></footer>
+<script type="application/json" id="plot-data" nonce="uKEr3Qbi2eKoENMS4h8iAXT7acZ6zLpd">[{"name":"账户净值","labels":["净值"],"points":[{"at":"2026-01-01T07:00:09Z","values":["1000"],"name":"账实相符"},{"at":"2026-01-01T08:00:09Z","values":["1000"],"name":"账实相符"},{"at":"2026-01-01T08:00:14Z","values":["1000"],"name":"账实相符"}],"source":"M07"},{"name":"永续抵押品","labels":["永续抵押品"],"points":[{"at":"2026-01-01T07:00:00Z","values":["1000"],"name":"期初"}],"source":"M07","pending":false},{"name":"盘口","labels":["买一","卖一","标记价"],"points":[{"at":"2026-01-01T07:00:05.000000Z","values":["50000","50000","50000"],"name":"D1"},{"at":"2026-01-01T08:00:05.000000Z","values":["50000","50000","50000"],"name":"D2"}],"source":"M02"}]</script>
+<script nonce="uKEr3Qbi2eKoENMS4h8iAXT7acZ6zLpd">/* 离线回放界面。只操作已核验 HTML 与数值序列，不读取其他文件。 */
+(() => {
+  "use strict";
+  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const one = (selector, root = document) => root.querySelector(selector);
+  const tabs = all('[role="tab"]');
+  const panels = all('[role="tabpanel"]');
+
+  function activateTab(name, focusTab = false) {
+    const active = tabs.find(tab => tab.dataset.go === name);
+    if (!active) return;
+    tabs.forEach(tab => {
+      tab.setAttribute("aria-selected", String(tab === active));
+      tab.tabIndex = tab === active ? 0 : -1;
+    });
+    panels.forEach(panel => { panel.hidden = panel.id !== name; });
+    if (focusTab) active.focus({preventScroll:true});
+    active.scrollIntoView({inline:"nearest", block:"nearest"});
+    window.scrollTo(0, 0);
+    if (name === "overview") drawChart();
+  }
+
+  tabs.forEach((tab, index) => tab.addEventListener("keydown", event => {
+    const count = tabs.length;
+    const choice = {
+      ArrowLeft:(index - 1 + count) % count,
+      ArrowRight:(index + 1) % count,
+      Home:0,
+      End:count - 1
+    }[event.key];
+    if (typeof choice !== "number") return;
+    event.preventDefault();
+    activateTab(tabs[choice].dataset.go, true);
+  }));
+
+  all("[data-go]").forEach(button => button.addEventListener("click", () => {
+    activateTab(button.dataset.go, button.getAttribute("role") !== "tab");
+  }));
+
+  const filters = new Map();
+  all(".filterable").forEach(section => {
+    const selectors = all("[data-filter]", section);
+    const search = one('input[type="search"]', section);
+    const output = one("output", section);
+    const rows = all(".filter-row", section);
+    const empty = one(".filtered-empty", section);
+    // 仅索引现有脱敏文本。用户输入从不参与选择器、HTML 解析或正则表达式。
+    let index = null;
+    function update() {
+      const query = search ? search.value.trim().toLowerCase() : "";
+      if (query && !index) index = rows.map(row => row.textContent.toLowerCase());
+      let count = 0;
+      rows.forEach((row, i) => {
+        const match = selectors.every(select =>
+          !select.value || row.dataset[select.dataset.filter] === select.value);
+        row.hidden = !match || (!!query && !index[i].includes(query));
+        if (!row.hidden) count++;
+      });
+      empty.hidden = count !== 0;
+      output.textContent = count + " / " + rows.length + " 条";
+    }
+    function reset(decision = "") {
+      selectors.forEach(select => {
+        select.value = select.dataset.filter === "decisionId" ? decision : "";
+      });
+      if (search) search.value = "";
+      update();
+    }
+    selectors.forEach(select => select.addEventListener("change", update));
+    if (search) search.addEventListener("input", update);
+    one(".reset", section).addEventListener("click", () => reset());
+    filters.set(section.closest('[role="tabpanel"]').id, reset);
+    update();
+  });
+
+  function followDecision(name, id) {
+    if (!filters.has(name)) return;
+    filters.get(name)(id);
+    activateTab(name, true);
+    if (name === "decisions") {
+      const row = all(".decision-item").find(item => item.dataset.decisionId === id);
+      if (row && !row.hidden) {
+        row.open = true;
+        one("summary", row).focus({preventScroll:true});
+      }
+    }
+  }
+  all("[data-decision]").forEach(button => button.addEventListener("click", () => {
+    followDecision("decisions", button.dataset.decision);
+  }));
+  all("[data-events-for]").forEach(button => button.addEventListener("click", () => {
+    followDecision("events", button.dataset.eventsFor);
+  }));
+
+  const plots = JSON.parse(one("#plot-data").textContent);
+  const svg = one("#chart");
+  const host = one("#chart-host");
+  const info = one("#chart-info");
+  const caption = one("#chart-caption");
+  const buttons = all("[data-chart]");
+  const standard = ["#70e3c4", "#ff948f", "#88b7ff"];
+  let palette = standard;
+  const namespace = "http://www.w3.org/2000/svg";
+  let current = 0;
+  let selected = null;
+  let plot = null;
+  function shape(parent, tag, attrs, text) {
+    const node = document.createElementNS(namespace, tag);
+    Object.entries(attrs).forEach(([key,value]) => node.setAttribute(key, String(value)));
+    if (text !== undefined) node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  }
+  function add(parent, tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text !== undefined) node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  }
+  function amount(value) {
+    if (value === null || value === undefined || value === "") return null;
+    const number = Number(value);
+    return Number.isFinite(number) ? number : null;
+  }
+  function clock(value, showDay = false, showMs = false) {
+    const date = new Date(value);
+    if (!Number.isFinite(date.getTime())) return "—";
+    const iso = date.toISOString();
+    const end = showMs && date.getUTCMilliseconds() ? 23 : 19;
+    return iso.slice(showDay ? 5 : 11, end).replace("T", " ");
+  }
+  function format(value, digits = 2, trim = false) {
+    if (value === null) return "—";
+    if (Math.abs(value) >= 1e10 || (value !== 0 && Math.abs(value) < 1e-8)) {
+      return value.toExponential(3);
+    }
+    return value.toLocaleString("en-US", {
+      minimumFractionDigits:trim ? 2 : digits,
+      maximumFractionDigits:digits
+    });
+  }
+  function highlight(index) {
+    if (!plot) return;
+    const {data, x, y, top, bottom, cursor} = plot;
+    const point = data.points[index];
+    if (!point) return;
+    selected = index;
+    cursor.replaceChildren();
+    info.replaceChildren();
+    const px = x(index);
+    shape(cursor, "line", {x1:px, y1:top, x2:px, y2:bottom, class:"pointer"});
+    data.labels.forEach((label, series) => {
+      const value = amount(point.values[series]);
+      const chip = add(info, "span", data.pending ? "tentative" : "");
+      add(chip, "i", "key k" + series);
+      chip.appendChild(document.createTextNode(label));
+      add(chip, "strong", "", format(value, 8, true));
+      if (value === null) return;
+      shape(cursor, "circle", {cx:px, cy:y(value), r:6.5, fill:palette[series], opacity:.18});
+      shape(cursor, "circle", {cx:px, cy:y(value), r:4, fill:palette[series], stroke:"#121b27", "stroke-width":1.5});
+    });
+    const name = point.name ? point.name + " · " : "";
+    const stamp = name + clock(point.at, true, true) + " UTC";
+    add(info, "time", "", stamp);
+    svg.setAttribute("aria-label", data.name + "，" + info.textContent + "。按左右键查看相邻记录");
+    caption.textContent = data.source + " · 第 " + (index + 1) + " / " + data.points.length + " 条 · 按记录顺序";
+  }
+
+  function drawSeries(data, series, x, y, bottom) {
+    const color = palette[series];
+    let run = [];
+    function finish() {
+      if (!run.length) return;
+      const line = run.map((p,i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" ");
+      if (data.labels.length === 1 && run.length > 1) {
+        const start = run[0][0];
+        const end = run[run.length - 1][0];
+        shape(svg, "path", {d:line + " L" + end + " " + bottom + " L" + start + " " + bottom + " Z", fill:"url(#area-fill)"});
+      }
+      shape(svg, "path", {d:line, fill:"none", stroke:color, "stroke-width":2.2, "stroke-linejoin":"round", "stroke-linecap":"round"});
+      if (run.length < 36) run.forEach(([cx, cy]) =>
+        shape(svg, "circle", {cx, cy, r:3.3, stroke:color, "stroke-width":1.7, fill:"#121b27"}));
+      run = [];
+    }
+    data.points.forEach((point,i) => {
+      const value = amount(point.values[series]);
+      // 缺失的盘口绝不补零，也不让折线跨过缺口。
+      if (value === null) finish();
+      else run.push([x(i), y(value)]);
+    });
+    finish();
+  }
+
+  function drawChart() {
+    const width = host.clientWidth;
+    const height = host.clientHeight;
+    if (!width || !height) return;
+    svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+    svg.setAttribute("tabindex", "0");
+    svg.replaceChildren();
+    info.replaceChildren();
+    plot = null;
+    const data = plots[current];
+    palette = data.pending ? ["#f5c175"] : standard;
+    const count = data.points.length;
+    let low = Infinity, high = -Infinity;
+    data.points.forEach(point => point.values.forEach(raw => {
+      const value = amount(raw);
+      if (value === null) return;
+      low = Math.min(low, value);
+      high = Math.max(high, value);
+    }));
+    if (low > high) {
+      shape(svg, "text", {x:width/2, y:height/2, class:"chart-empty", "text-anchor":"middle"}, "暂无可核验数据");
+      svg.setAttribute("aria-label", data.name + "暂无可核验数据");
+      caption.textContent = "缺失值未填补";
+      return;
+    }
+    const spread = high - low;
+    const pad = spread ? spread * .15 : Math.max(Math.abs(high) * .0001, .02);
+    low -= pad;
+    high += pad;
+    const ticks = 4;
+    const step = (high - low) / ticks;
+    const digits = Math.min(8, Math.max(2, Math.ceil(-Math.log10(step))));
+    const labels = Array.from({length:ticks+1}, (_,i) => format(high - step*i, digits));
+    const left = Math.min(width * .37, 19 + Math.max(...labels.map(value => value.length)) * 7.4);
+    const right = width - 12;
+    const top = 15;
+    const bottom = height - 33;
+    const x = i => count === 1 ? (left + right) / 2 : left + (right-left)*i/(count-1);
+    const y = v => bottom - (bottom-top)*(v-low)/(high-low);
+    const defs = shape(svg,"defs",{});
+    const fill = shape(defs,"linearGradient",{id:"area-fill", x1:0, x2:0, y1:0, y2:1});
+    shape(fill,"stop",{offset:"0%", "stop-color":palette[0], "stop-opacity":.25});
+    shape(fill,"stop",{offset:"100%", "stop-color":palette[0], "stop-opacity":.012});
+    labels.forEach((label,i) => {
+      const py = top + i*(bottom-top)/ticks;
+      shape(svg,"line",{x1:left, y1:py, x2:right, y2:py, class:"axis"});
+      shape(svg,"text",{x:left-12, y:py+4, "text-anchor":"end"},label);
+    });
+    const acrossDays = clock(data.points[0].at,true).slice(0,5) !== clock(data.points[count-1].at,true).slice(0,5);
+    const steps = Math.min(count, 6, Math.max(2, Math.floor((right-left) / (acrossDays ? 125 : 86))));
+    for (let i = 0; i < steps; i++) {
+      const index = steps === 1 ? 0 : Math.round(i*(count-1)/(steps-1));
+      const anchor = steps === 1 ? "middle" : i === 0 ? "start" : i === steps-1 ? "end" : "middle";
+      shape(svg,"text",{x:x(index), y:height-7, "text-anchor":anchor},clock(data.points[index].at, acrossDays));
+    }
+    data.labels.forEach((_, series) => drawSeries(data,series,x,y,bottom));
+    plot = {data, x, y, top, bottom, left, right, cursor:shape(svg,"g",{"pointer-events":"none"})};
+    highlight(selected === null ? count-1 : Math.min(selected,count-1));
+  }
+
+  svg.addEventListener("pointermove", event => {
+    if (!plot) return;
+    const {left, right, data} = plot;
+    const offset = event.clientX - svg.getBoundingClientRect().left;
+    const ratio = Math.min(1, Math.max(0, (offset-left)/(right-left)));
+    const index = Math.round(ratio*(data.points.length-1));
+    if (index !== selected) highlight(index);
+  });
+  svg.addEventListener("keydown", event => {
+    if (!plot) return;
+    const last = plot.data.points.length-1;
+    const next = {ArrowLeft:selected-1, ArrowRight:selected+1, Home:0, End:last}[event.key];
+    if (typeof next !== "number") return;
+    event.preventDefault();
+    highlight(Math.max(0,Math.min(last,next)));
+  });
+  buttons.forEach((button,i) => button.addEventListener("click", () => {
+    current = i;
+    selected = null;
+    buttons.forEach(tab => tab.setAttribute("aria-pressed", String(tab === button)));
+    drawChart();
+  }));
+  if ("ResizeObserver" in window) new ResizeObserver(drawChart).observe(host);
+  else window.addEventListener("resize",drawChart);
+  drawChart();
+})();
+</script></body></html>

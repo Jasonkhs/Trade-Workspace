@@ -1,0 +1,3 @@
+{"factor_name": "VWAP_Stability_Enhance", "factor_expression": "Div(Sub($close, Mean($vwap, 2)), Std($amount, 5))", "description": "收盘相对近两日成交均价的偏离，用成交额波动缩放。"}
+{"factor_name": "Volume_Adjusted_Mean_Corr", "factor_expression": "Corr(Rank($close, 5), Rank($amount, 5), 5)", "description": "近期收盘价和成交额的时间序列排名是否同向变化。"}
+{"factor_name": "VWAP_Flow_Variance_Optimization", "factor_expression": "Div(Abs(Sub($close, $vwap)), Add(Sum(Var($amount, 2), 4), 1))", "description": "以成交额方差的累积量缩放收盘相对成交均价的绝对偏离。"}

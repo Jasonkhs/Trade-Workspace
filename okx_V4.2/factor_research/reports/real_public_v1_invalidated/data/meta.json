@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-11-27T09:14:54.321133+00:00",
+  "run_seconds": 2002.3,
+  "config_path": "configs\\real_binance.yaml",
+  "seed": 20261126,
+  "data_source": "binance",
+  "n_days": 1095,
+  "n_symbols": 30,
+  "date_range": "2023-01-02 ~ 2025-12-31",
+  "deps": {
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "lightgbm": "4.7.0",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.4",
+    "scikit-learn": "1.9.1",
+    "pyarrow": "not-installed"
+  },
+  "sensitivity_method": "equal",
+  "labels_rows": 35759,
+  "config_frozen": {
+    "path": "data_store\\real\\frozen\\config_frozen.json",
+    "sha256": "245c27487ce051078bb7a41b9198a289f6e852b5e00a90cabd717de849c21b3d",
+    "frozen_at": "2026-11-27T08:41:32+00:00",
+    "version": "v1"
+  },
+  "cohort_id": "liq_adv_2022-09_2022-12_top30",
+  "cohort_size": 30,
+  "disabled_factors": [
+    "size_log_mcap",
+    "oi_mcap_change_7d",
+    "unlock_30d_ratio"
+  ],
+  "universe_rank_by": "adv_usd",
+  "pool_label": "liq_adv_top30_frozen_usdt",
+  "execution_delay_days": 2,
+  "data_quality": {
+    "n_symbols": 30,
+    "n_price_rows": 35819,
+    "date_min": "2022-09-02 00:00:00+00:00",
+    "date_max": "2026-01-01 00:00:00+00:00",
+    "n_funding_rows": 105192,
+    "n_delisted": 2,
+    "n_gap_symbols": 1,
+    "n_bad_ohlc": 0,
+    "empty_market": true,
+    "empty_unlocks": true,
+    "execution_after_available": true,
+    "execution_delay_days_hint": 2,
+    "strictly_later_than_signal": true,
+    "terminal_truncated_symbols": [
+      "EOSUSDT",
+      "MATICUSDT"
+    ],
+    "terminal_note": "序列早于样本末端结束的 symbol 按最后 close 结算（保守）；可能是改名/迁移（如 MATIC->POL、EOS->A），未纳入后继合约"
+  },
+  "run_status": "invalidated_pending_funding_fix",
+  "run_mode": "first_run_2023_2025（已作废；修复后重跑属于纠错验证，不是全新未见 OOS）"
+}

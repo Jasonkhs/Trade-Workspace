@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "scope": "开发期独立算术复核，不授予策略、账户或终审资格。输入身份另由中央登记簿校验。",
+  "run_id": "development-c94b0b84a0bd413dae72cf97cb52e111",
+  "freeze": "81981c2106afd99e5fb129e45a45038232c3a0393c3066a8ca0afe6576ed3a68",
+  "input": "2e05bea94a1b3e452af897715c5d7f2e0701dbeecadd7480e24e86aff4499cdb",
+  "original_csv_rechecked": true,
+  "wallet_error_usdt": "1.4799086E-8",
+  "comparison_sha256": "1bbc594121b37094c4a60895f7fbf864fd96a6d159bdb18100c180515538ca62",
+  "bars": 28799,
+  "fills": 1080,
+  "trades": 540,
+  "net_return": "0.024688379872420998220414557",
+  "benchmark_return": "1.239056370018583522609952509",
+  "max_drawdown": "0.5081813405272311061732727487",
+  "fee_x2": "-0.4643011740658488723601719860",
+  "max_decimal_error": "3.9433815751183E-14",
+  "wallet_usdt": "10247.798891655198914"
+}

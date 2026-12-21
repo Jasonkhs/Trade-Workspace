@@ -1,0 +1,1149 @@
+{
+  "version": "pme.v1",
+  "input_fingerprint": "436942a34a9031632fe43a9621452b96909e8885376b0cd9a19b7efd9ed395a1",
+  "code_fingerprint": "c1a4b9aeffe389eef7dd73fce2939dbf035ed1d9077741c3b3be9060ebd3f3f5",
+  "config_fingerprint": "ee0ab718a2c2b035c36efd260a115e77d7cf0e88c7d75f6c6e23a0c745ec363d",
+  "plans": [
+    {
+      "target": {
+        "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+        "decision_at": "2026-01-01T10:00:04Z",
+        "input_fingerprint": "697ac7538213a313007d4af6302ca9e61691c68878be09c36556fc47112af552",
+        "config_version": "synthetic-config-1",
+        "target_positions": [
+          {
+            "product": "BTC-USDT",
+            "quantity": "0.1",
+            "average_entry": "10000"
+          },
+          {
+            "product": "BTCUSDT-PERP",
+            "quantity": "10",
+            "average_entry": "10000"
+          }
+        ],
+        "current_gross_exposure": "0",
+        "current_net_exposure": "0",
+        "target_gross_exposure": "0.2",
+        "target_net_exposure": "0.2",
+        "reasons": [],
+        "mode": "NORMAL"
+      },
+      "intents": [
+        {
+          "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+          "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0",
+          "product": "BTC-USDT",
+          "side": "buy",
+          "quantity": "0.1",
+          "limit_price": "10000",
+          "reduce_only": false,
+          "created_at": "2026-01-01T10:00:04Z",
+          "expires_at": "2026-01-01T10:00:34Z"
+        },
+        {
+          "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+          "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1",
+          "product": "BTCUSDT-PERP",
+          "side": "buy",
+          "quantity": "10",
+          "limit_price": "10000",
+          "reduce_only": false,
+          "created_at": "2026-01-01T10:00:04Z",
+          "expires_at": "2026-01-01T10:00:34Z"
+        }
+      ]
+    },
+    {
+      "target": {
+        "decision_id": "decision-20260101T110004000000Z-cb8b416b0ed0",
+        "decision_at": "2026-01-01T11:00:04Z",
+        "input_fingerprint": "cb8b416b0ed0129a132d6c40d099338353e29acdebd67d7ea265f606092b5c6b",
+        "config_version": "synthetic-config-1",
+        "target_positions": [
+          {
+            "product": "BTC-USDT",
+            "quantity": "0",
+            "average_entry": "0"
+          },
+          {
+            "product": "BTCUSDT-PERP",
+            "quantity": "0",
+            "average_entry": "0"
+          }
+        ],
+        "current_gross_exposure": "0.2000200020002000200020002",
+        "current_net_exposure": "0.2000200020002000200020002",
+        "target_gross_exposure": "0",
+        "target_net_exposure": "0",
+        "reasons": [],
+        "mode": "NORMAL"
+      },
+      "intents": [
+        {
+          "decision_id": "decision-20260101T110004000000Z-cb8b416b0ed0",
+          "order_intent_id": "decision-20260101T110004000000Z-cb8b416b0ed0:BTC-USDT:sell:0",
+          "product": "BTC-USDT",
+          "side": "sell",
+          "quantity": "0.1",
+          "limit_price": "10000",
+          "reduce_only": true,
+          "created_at": "2026-01-01T11:00:04Z",
+          "expires_at": "2026-01-01T11:00:34Z"
+        },
+        {
+          "decision_id": "decision-20260101T110004000000Z-cb8b416b0ed0",
+          "order_intent_id": "decision-20260101T110004000000Z-cb8b416b0ed0:BTCUSDT-PERP:sell:1",
+          "product": "BTCUSDT-PERP",
+          "side": "sell",
+          "quantity": "10",
+          "limit_price": "10000",
+          "reduce_only": true,
+          "created_at": "2026-01-01T11:00:04Z",
+          "expires_at": "2026-01-01T11:00:34Z"
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "verdict": "allow",
+      "reasons": [
+        "复算通过：最坏总敞口 0.2 ≤ 1，净敞口 0.2 ≤ 0.8，方向性持仓 0.2 BTC ≤ 0.9，保证金占用 301 ≤ 抵押品 2000，止损风险 100 ≤ 预算 100"
+      ],
+      "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+      "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0",
+      "order_digest": "4e6c6b7daa934177f8fa28a55e811daf2cbf76306096eb0b948a68e757f08e90",
+      "snapshot_fingerprint": "697ac7538213a313007d4af6302ca9e61691c68878be09c36556fc47112af552",
+      "config_version": "synthetic-config-1",
+      "rule_versions": [
+        "pme-risk-1",
+        "synthetic-config-1",
+        "synthetic-spot-1",
+        "synthetic-risk-1"
+      ],
+      "approved_at": "2026-01-01T10:00:04Z",
+      "expires_at": "2026-01-01T10:00:34Z"
+    },
+    {
+      "verdict": "allow",
+      "reasons": [
+        "复算通过：最坏总敞口 0.2 ≤ 1，净敞口 0.2 ≤ 0.8，方向性持仓 0.2 BTC ≤ 0.9，保证金占用 301 ≤ 抵押品 2000，止损风险 100 ≤ 预算 100"
+      ],
+      "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+      "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1",
+      "order_digest": "967013f7669ee66fd7efc4be0d03e040b77112f603cf64a971851136e1861627",
+      "snapshot_fingerprint": "697ac7538213a313007d4af6302ca9e61691c68878be09c36556fc47112af552",
+      "config_version": "synthetic-config-1",
+      "rule_versions": [
+        "pme-risk-1",
+        "synthetic-config-1",
+        "synthetic-perp-1",
+        "synthetic-risk-1"
+      ],
+      "approved_at": "2026-01-01T10:00:04Z",
+      "expires_at": "2026-01-01T10:00:34Z"
+    },
+    {
+      "verdict": "allow",
+      "reasons": [
+        "复算通过：最坏总敞口 0.20002 ≤ 1，净敞口 0.20002 ≤ 0.8，方向性持仓 0.2 BTC ≤ 0.9，保证金占用 301 ≤ 抵押品 1799，止损风险 0 ≤ 预算 99.99"
+      ],
+      "decision_id": "decision-20260101T110004000000Z-cb8b416b0ed0",
+      "order_intent_id": "decision-20260101T110004000000Z-cb8b416b0ed0:BTC-USDT:sell:0",
+      "order_digest": "570e58abf62234bd5f8c3aa3b6bbfb5cb0582c3f5eb307f5c6555051189c8e68",
+      "snapshot_fingerprint": "cb8b416b0ed0129a132d6c40d099338353e29acdebd67d7ea265f606092b5c6b",
+      "config_version": "synthetic-config-1",
+      "rule_versions": [
+        "pme-risk-1",
+        "synthetic-config-1",
+        "synthetic-spot-1",
+        "synthetic-risk-1"
+      ],
+      "approved_at": "2026-01-01T11:00:04Z",
+      "expires_at": "2026-01-01T11:00:34Z"
+    },
+    {
+      "verdict": "allow",
+      "reasons": [
+        "复算通过：最坏总敞口 0.20002 ≤ 1，净敞口 0.20002 ≤ 0.8，方向性持仓 0.2 BTC ≤ 0.9，保证金占用 301 ≤ 抵押品 1799，止损风险 0 ≤ 预算 99.99"
+      ],
+      "decision_id": "decision-20260101T110004000000Z-cb8b416b0ed0",
+      "order_intent_id": "decision-20260101T110004000000Z-cb8b416b0ed0:BTCUSDT-PERP:sell:1",
+      "order_digest": "f209a26b2b1a16387c10bc44f116eca197a1829540571194d73ce5db36d4a5cd",
+      "snapshot_fingerprint": "cb8b416b0ed0129a132d6c40d099338353e29acdebd67d7ea265f606092b5c6b",
+      "config_version": "synthetic-config-1",
+      "rule_versions": [
+        "pme-risk-1",
+        "synthetic-config-1",
+        "synthetic-perp-1",
+        "synthetic-risk-1"
+      ],
+      "approved_at": "2026-01-01T11:00:04Z",
+      "expires_at": "2026-01-01T11:00:34Z"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "update:decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0:1",
+      "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0",
+      "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+      "product": "BTC-USDT",
+      "status": "accepted",
+      "remaining_quantity": "0.1",
+      "event_at": "2026-01-01T10:00:04Z",
+      "booked_at": "2026-01-01T10:00:04Z",
+      "reasons": []
+    },
+    {
+      "event_id": "update:decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1:1",
+      "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1",
+      "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+      "product": "BTCUSDT-PERP",
+      "status": "accepted",
+      "remaining_quantity": "10",
+      "event_at": "2026-01-01T10:00:04Z",
+      "booked_at": "2026-01-01T10:00:04Z",
+      "reasons": []
+    },
+    {
+      "event_id": "fill:decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0:1",
+      "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0",
+      "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+      "product": "BTC-USDT",
+      "side": "buy",
+      "quantity": "0.04",
+      "price": "10000",
+      "fee": "0",
+      "event_at": "2026-01-01T10:00:06Z",
+      "booked_at": "2026-01-01T10:00:06Z",
+      "fee_currency": "USDT"
+    },
+    {
+      "event_id": "update:decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0:2",
+      "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0",
+      "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+      "product": "BTC-USDT",
+      "status": "partial",
+      "remaining_quantity": "0.06",
+      "event_at": "2026-01-01T10:00:06Z",
+      "booked_at": "2026-01-01T10:00:06Z",
+      "reasons": [
+        "fill:spot-part-1"
+      ]
+    },
+    {
+      "event_id": "fill:decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1:1",
+      "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1",
+      "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+      "product": "BTCUSDT-PERP",
+      "side": "buy",
+      "quantity": "4",
+      "price": "10000",
+      "fee": "0",
+      "event_at": "2026-01-01T10:00:07Z",
+      "booked_at": "2026-01-01T10:00:07Z",
+      "fee_currency": "USDT"
+    },
+    {
+      "event_id": "update:decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1:2",
+      "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1",
+      "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+      "product": "BTCUSDT-PERP",
+      "status": "partial",
+      "remaining_quantity": "6",
+      "event_at": "2026-01-01T10:00:07Z",
+      "booked_at": "2026-01-01T10:00:07Z",
+      "reasons": [
+        "fill:perp-part-1"
+      ]
+    },
+    {
+      "event_id": "fill:decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0:2",
+      "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0",
+      "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+      "product": "BTC-USDT",
+      "side": "buy",
+      "quantity": "0.06",
+      "price": "10000",
+      "fee": "0",
+      "event_at": "2026-01-01T10:00:08Z",
+      "booked_at": "2026-01-01T10:00:08Z",
+      "fee_currency": "USDT"
+    },
+    {
+      "event_id": "update:decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0:3",
+      "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0",
+      "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+      "product": "BTC-USDT",
+      "status": "filled",
+      "remaining_quantity": "0",
+      "event_at": "2026-01-01T10:00:08Z",
+      "booked_at": "2026-01-01T10:00:08Z",
+      "reasons": [
+        "fill:spot-part-2"
+      ]
+    },
+    {
+      "event_id": "fill:decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1:2",
+      "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1",
+      "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+      "product": "BTCUSDT-PERP",
+      "side": "buy",
+      "quantity": "6",
+      "price": "10000",
+      "fee": "0",
+      "event_at": "2026-01-01T10:00:09Z",
+      "booked_at": "2026-01-01T10:00:09Z",
+      "fee_currency": "USDT"
+    },
+    {
+      "event_id": "update:decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1:3",
+      "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1",
+      "decision_id": "decision-20260101T100004000000Z-697ac7538213",
+      "product": "BTCUSDT-PERP",
+      "status": "filled",
+      "remaining_quantity": "0",
+      "event_at": "2026-01-01T10:00:09Z",
+      "booked_at": "2026-01-01T10:00:09Z",
+      "reasons": [
+        "fill:perp-part-2"
+      ]
+    },
+    {
+      "event_id": "funding-1",
+      "effective_at": "2026-01-01T10:30:00Z",
+      "booked_at": "2026-01-01T10:30:00Z",
+      "mark": "10000",
+      "rate": "0.001",
+      "product": "BTCUSDT-PERP"
+    },
+    {
+      "event_id": "update:decision-20260101T110004000000Z-cb8b416b0ed0:BTC-USDT:sell:0:1",
+      "order_intent_id": "decision-20260101T110004000000Z-cb8b416b0ed0:BTC-USDT:sell:0",
+      "decision_id": "decision-20260101T110004000000Z-cb8b416b0ed0",
+      "product": "BTC-USDT",
+      "status": "accepted",
+      "remaining_quantity": "0.1",
+      "event_at": "2026-01-01T11:00:04Z",
+      "booked_at": "2026-01-01T11:00:04Z",
+      "reasons": []
+    },
+    {
+      "event_id": "update:decision-20260101T110004000000Z-cb8b416b0ed0:BTCUSDT-PERP:sell:1:1",
+      "order_intent_id": "decision-20260101T110004000000Z-cb8b416b0ed0:BTCUSDT-PERP:sell:1",
+      "decision_id": "decision-20260101T110004000000Z-cb8b416b0ed0",
+      "product": "BTCUSDT-PERP",
+      "status": "accepted",
+      "remaining_quantity": "10",
+      "event_at": "2026-01-01T11:00:04Z",
+      "booked_at": "2026-01-01T11:00:04Z",
+      "reasons": []
+    },
+    {
+      "event_id": "fill:decision-20260101T110004000000Z-cb8b416b0ed0:BTC-USDT:sell:0:1",
+      "order_intent_id": "decision-20260101T110004000000Z-cb8b416b0ed0:BTC-USDT:sell:0",
+      "decision_id": "decision-20260101T110004000000Z-cb8b416b0ed0",
+      "product": "BTC-USDT",
+      "side": "sell",
+      "quantity": "0.1",
+      "price": "10000",
+      "fee": "0",
+      "event_at": "2026-01-01T11:00:06Z",
+      "booked_at": "2026-01-01T11:00:06Z",
+      "fee_currency": "USDT"
+    },
+    {
+      "event_id": "update:decision-20260101T110004000000Z-cb8b416b0ed0:BTC-USDT:sell:0:2",
+      "order_intent_id": "decision-20260101T110004000000Z-cb8b416b0ed0:BTC-USDT:sell:0",
+      "decision_id": "decision-20260101T110004000000Z-cb8b416b0ed0",
+      "product": "BTC-USDT",
+      "status": "filled",
+      "remaining_quantity": "0",
+      "event_at": "2026-01-01T11:00:06Z",
+      "booked_at": "2026-01-01T11:00:06Z",
+      "reasons": [
+        "fill:spot-close"
+      ]
+    },
+    {
+      "event_id": "fill:decision-20260101T110004000000Z-cb8b416b0ed0:BTCUSDT-PERP:sell:1:1",
+      "order_intent_id": "decision-20260101T110004000000Z-cb8b416b0ed0:BTCUSDT-PERP:sell:1",
+      "decision_id": "decision-20260101T110004000000Z-cb8b416b0ed0",
+      "product": "BTCUSDT-PERP",
+      "side": "sell",
+      "quantity": "10",
+      "price": "10000",
+      "fee": "0",
+      "event_at": "2026-01-01T11:00:07Z",
+      "booked_at": "2026-01-01T11:00:07Z",
+      "fee_currency": "USDT"
+    },
+    {
+      "event_id": "update:decision-20260101T110004000000Z-cb8b416b0ed0:BTCUSDT-PERP:sell:1:2",
+      "order_intent_id": "decision-20260101T110004000000Z-cb8b416b0ed0:BTCUSDT-PERP:sell:1",
+      "decision_id": "decision-20260101T110004000000Z-cb8b416b0ed0",
+      "product": "BTCUSDT-PERP",
+      "status": "filled",
+      "remaining_quantity": "0",
+      "event_at": "2026-01-01T11:00:07Z",
+      "booked_at": "2026-01-01T11:00:07Z",
+      "reasons": [
+        "fill:perp-close"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T09:59:59+00:00",
+        "event_at": "2026-01-01T09:59:59Z",
+        "available_at": "2026-01-01T09:59:59Z",
+        "equity": "10000",
+        "cash": "8000",
+        "collateral": "2000",
+        "used_margin": "0",
+        "available_margin": "2000",
+        "positions": [],
+        "pending_orders": [],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "0",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T10:00:03+00:00",
+        "event_at": "2026-01-01T10:00:03Z",
+        "available_at": "2026-01-01T10:00:03Z",
+        "equity": "10000",
+        "cash": "8000",
+        "collateral": "2000",
+        "used_margin": "0",
+        "available_margin": "2000",
+        "positions": [],
+        "pending_orders": [],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "0",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T10:00:04+00:00",
+        "event_at": "2026-01-01T10:00:04Z",
+        "available_at": "2026-01-01T10:00:04Z",
+        "equity": "10000",
+        "cash": "8000",
+        "collateral": "2000",
+        "used_margin": "0",
+        "available_margin": "2000",
+        "positions": [],
+        "pending_orders": [],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "0",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T10:00:04.500000+00:00",
+        "event_at": "2026-01-01T10:00:04.500000Z",
+        "available_at": "2026-01-01T10:00:04.500000Z",
+        "equity": "10000",
+        "cash": "8000",
+        "collateral": "2000",
+        "used_margin": "0",
+        "available_margin": "2000",
+        "positions": [],
+        "pending_orders": [
+          {
+            "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0",
+            "product": "BTC-USDT",
+            "side": "buy",
+            "remaining_quantity": "0.1",
+            "limit_price": "10000",
+            "status": "accepted",
+            "reduce_only": false
+          },
+          {
+            "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1",
+            "product": "BTCUSDT-PERP",
+            "side": "buy",
+            "remaining_quantity": "10",
+            "limit_price": "10000",
+            "status": "accepted",
+            "reduce_only": false
+          }
+        ],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "0",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T10:00:06+00:00",
+        "event_at": "2026-01-01T10:00:06Z",
+        "available_at": "2026-01-01T10:00:06Z",
+        "equity": "10000",
+        "cash": "7600",
+        "collateral": "2000",
+        "used_margin": "0",
+        "available_margin": "2000",
+        "positions": [
+          {
+            "product": "BTC-USDT",
+            "quantity": "0.04",
+            "average_entry": "10000"
+          }
+        ],
+        "pending_orders": [
+          {
+            "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0",
+            "product": "BTC-USDT",
+            "side": "buy",
+            "remaining_quantity": "0.06",
+            "limit_price": "10000",
+            "status": "partial",
+            "reduce_only": false
+          },
+          {
+            "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1",
+            "product": "BTCUSDT-PERP",
+            "side": "buy",
+            "remaining_quantity": "10",
+            "limit_price": "10000",
+            "status": "accepted",
+            "reduce_only": false
+          }
+        ],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "0",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T10:00:07+00:00",
+        "event_at": "2026-01-01T10:00:07Z",
+        "available_at": "2026-01-01T10:00:07Z",
+        "equity": "10000",
+        "cash": "7600",
+        "collateral": "2000",
+        "used_margin": "80",
+        "available_margin": "1920",
+        "positions": [
+          {
+            "product": "BTC-USDT",
+            "quantity": "0.04",
+            "average_entry": "10000"
+          },
+          {
+            "product": "BTCUSDT-PERP",
+            "quantity": "4",
+            "average_entry": "10000"
+          }
+        ],
+        "pending_orders": [
+          {
+            "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTC-USDT:buy:0",
+            "product": "BTC-USDT",
+            "side": "buy",
+            "remaining_quantity": "0.06",
+            "limit_price": "10000",
+            "status": "partial",
+            "reduce_only": false
+          },
+          {
+            "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1",
+            "product": "BTCUSDT-PERP",
+            "side": "buy",
+            "remaining_quantity": "6",
+            "limit_price": "10000",
+            "status": "partial",
+            "reduce_only": false
+          }
+        ],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "0",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T10:00:08+00:00",
+        "event_at": "2026-01-01T10:00:08Z",
+        "available_at": "2026-01-01T10:00:08Z",
+        "equity": "10000",
+        "cash": "7000",
+        "collateral": "2000",
+        "used_margin": "80",
+        "available_margin": "1920",
+        "positions": [
+          {
+            "product": "BTC-USDT",
+            "quantity": "0.1",
+            "average_entry": "10000"
+          },
+          {
+            "product": "BTCUSDT-PERP",
+            "quantity": "4",
+            "average_entry": "10000"
+          }
+        ],
+        "pending_orders": [
+          {
+            "order_intent_id": "decision-20260101T100004000000Z-697ac7538213:BTCUSDT-PERP:buy:1",
+            "product": "BTCUSDT-PERP",
+            "side": "buy",
+            "remaining_quantity": "6",
+            "limit_price": "10000",
+            "status": "partial",
+            "reduce_only": false
+          }
+        ],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "0",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T10:00:09+00:00",
+        "event_at": "2026-01-01T10:00:09Z",
+        "available_at": "2026-01-01T10:00:09Z",
+        "equity": "10000",
+        "cash": "7000",
+        "collateral": "2000",
+        "used_margin": "200",
+        "available_margin": "1800",
+        "positions": [
+          {
+            "product": "BTC-USDT",
+            "quantity": "0.1",
+            "average_entry": "10000"
+          },
+          {
+            "product": "BTCUSDT-PERP",
+            "quantity": "10",
+            "average_entry": "10000"
+          }
+        ],
+        "pending_orders": [],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "0",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T10:05:00+00:00",
+        "event_at": "2026-01-01T10:05:00Z",
+        "available_at": "2026-01-01T10:05:00Z",
+        "equity": "10000",
+        "cash": "7000",
+        "collateral": "2000",
+        "used_margin": "200",
+        "available_margin": "1800",
+        "positions": [
+          {
+            "product": "BTC-USDT",
+            "quantity": "0.1",
+            "average_entry": "10000"
+          },
+          {
+            "product": "BTCUSDT-PERP",
+            "quantity": "10",
+            "average_entry": "10000"
+          }
+        ],
+        "pending_orders": [],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "0",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T10:30:00+00:00",
+        "event_at": "2026-01-01T10:30:00Z",
+        "available_at": "2026-01-01T10:30:00Z",
+        "equity": "9999",
+        "cash": "7000",
+        "collateral": "1999",
+        "used_margin": "200",
+        "available_margin": "1799",
+        "positions": [
+          {
+            "product": "BTC-USDT",
+            "quantity": "0.1",
+            "average_entry": "10000"
+          },
+          {
+            "product": "BTCUSDT-PERP",
+            "quantity": "10",
+            "average_entry": "10000"
+          }
+        ],
+        "pending_orders": [],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "-1",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T11:00:03+00:00",
+        "event_at": "2026-01-01T11:00:03Z",
+        "available_at": "2026-01-01T11:00:03Z",
+        "equity": "9999",
+        "cash": "7000",
+        "collateral": "1999",
+        "used_margin": "200",
+        "available_margin": "1799",
+        "positions": [
+          {
+            "product": "BTC-USDT",
+            "quantity": "0.1",
+            "average_entry": "10000"
+          },
+          {
+            "product": "BTCUSDT-PERP",
+            "quantity": "10",
+            "average_entry": "10000"
+          }
+        ],
+        "pending_orders": [],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "-1",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T11:00:04+00:00",
+        "event_at": "2026-01-01T11:00:04Z",
+        "available_at": "2026-01-01T11:00:04Z",
+        "equity": "9999",
+        "cash": "7000",
+        "collateral": "1999",
+        "used_margin": "200",
+        "available_margin": "1799",
+        "positions": [
+          {
+            "product": "BTC-USDT",
+            "quantity": "0.1",
+            "average_entry": "10000"
+          },
+          {
+            "product": "BTCUSDT-PERP",
+            "quantity": "10",
+            "average_entry": "10000"
+          }
+        ],
+        "pending_orders": [],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "-1",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T11:00:06+00:00",
+        "event_at": "2026-01-01T11:00:06Z",
+        "available_at": "2026-01-01T11:00:06Z",
+        "equity": "9999",
+        "cash": "8000",
+        "collateral": "1999",
+        "used_margin": "200",
+        "available_margin": "1799",
+        "positions": [
+          {
+            "product": "BTCUSDT-PERP",
+            "quantity": "10",
+            "average_entry": "10000"
+          }
+        ],
+        "pending_orders": [
+          {
+            "order_intent_id": "decision-20260101T110004000000Z-cb8b416b0ed0:BTCUSDT-PERP:sell:1",
+            "product": "BTCUSDT-PERP",
+            "side": "sell",
+            "remaining_quantity": "10",
+            "limit_price": "10000",
+            "status": "accepted",
+            "reduce_only": true
+          }
+        ],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "-1",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    },
+    {
+      "account": {
+        "snapshot_id": "replay:2026-01-01T11:00:07+00:00",
+        "event_at": "2026-01-01T11:00:07Z",
+        "available_at": "2026-01-01T11:00:07Z",
+        "equity": "9999",
+        "cash": "8000",
+        "collateral": "1999",
+        "used_margin": "0",
+        "available_margin": "1999",
+        "positions": [],
+        "pending_orders": [],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "fees_paid": "0",
+      "funding_cash_flow": "-1",
+      "realized_pnl": "0",
+      "unrealized_pnl": "0"
+    }
+  ],
+  "decision_inputs": [
+    {
+      "decision_at": "2026-01-01T10:00:04Z",
+      "config": {
+        "config_version": "synthetic-config-1",
+        "venue": "synthetic",
+        "margin_mode": "isolated",
+        "configured_perp_leverage": 5,
+        "max_gross_exposure": "1",
+        "max_abs_net_exposure": "0.8",
+        "max_directional_btc": "0.9",
+        "fixed_risk_fraction": "0.01",
+        "margin_buffer_fraction": "0.1",
+        "fee_rate": "0",
+        "slippage_fraction": "0",
+        "max_liquidity_fraction": "1",
+        "max_basis_stress_fraction": "0.01",
+        "max_market_age_seconds": 30,
+        "order_ttl_seconds": 30,
+        "execution_latency_ms": 1000,
+        "allocations": [
+          {
+            "purpose": "directional",
+            "spot_weight": "0.5",
+            "perp_weight": "0.5"
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "product": "BTC-USDT",
+          "rule_version": "synthetic-spot-1",
+          "available_at": "2026-01-01T00:00:00Z",
+          "effective_at": "2026-01-01T00:00:00Z",
+          "contract_multiplier": "1",
+          "price_tick": "0.1",
+          "quantity_step": "0.001",
+          "min_notional": "10",
+          "margin_mode": "cash",
+          "margin_tiers": [],
+          "expires_at": null
+        },
+        {
+          "product": "BTCUSDT-PERP",
+          "rule_version": "synthetic-perp-1",
+          "available_at": "2026-01-01T00:00:00Z",
+          "effective_at": "2026-01-01T00:00:00Z",
+          "contract_multiplier": "0.01",
+          "price_tick": "0.1",
+          "quantity_step": "1",
+          "min_notional": "10",
+          "margin_mode": "isolated",
+          "margin_tiers": [
+            {
+              "max_notional": "10000",
+              "max_leverage": 30,
+              "maintenance_rate": "0.01"
+            }
+          ],
+          "expires_at": null
+        }
+      ],
+      "markets": [
+        {
+          "snapshot_id": "spot-10-original",
+          "product": "BTC-USDT",
+          "event_at": "2026-01-01T10:00:00Z",
+          "available_at": "2026-01-01T10:00:03Z",
+          "bid": "10000",
+          "ask": "10000",
+          "mark": "10000",
+          "index": "10000",
+          "liquidity": "1",
+          "quality": "verified",
+          "reason": null,
+          "tradable": true,
+          "last": null,
+          "availability_source": "observed",
+          "availability_delay_ms": null
+        },
+        {
+          "snapshot_id": "perp-10-original",
+          "product": "BTCUSDT-PERP",
+          "event_at": "2026-01-01T10:00:00Z",
+          "available_at": "2026-01-01T10:00:03Z",
+          "bid": "10000",
+          "ask": "10000",
+          "mark": "10000",
+          "index": "10000",
+          "liquidity": "100",
+          "quality": "verified",
+          "reason": null,
+          "tradable": true,
+          "last": null,
+          "availability_source": "observed",
+          "availability_delay_ms": null
+        }
+      ],
+      "signal": {
+        "signal_id": "open-long",
+        "strategy_version": "synthetic-signal-1",
+        "direction": "long",
+        "purpose": "directional",
+        "event_at": "2026-01-01T10:00:00Z",
+        "available_at": "2026-01-01T10:00:03Z",
+        "expires_at": "2026-01-01T11:00:00Z",
+        "entry_price": "10000",
+        "stop_price": "9500",
+        "perp_entry_price": null,
+        "perp_stop_price": null
+      },
+      "account": {
+        "snapshot_id": "replay:2026-01-01T10:00:04+00:00",
+        "event_at": "2026-01-01T10:00:04Z",
+        "available_at": "2026-01-01T10:00:04Z",
+        "equity": "10000",
+        "cash": "8000",
+        "collateral": "2000",
+        "used_margin": "0",
+        "available_margin": "2000",
+        "positions": [],
+        "pending_orders": [],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "risk": {
+        "snapshot_id": "synthetic-risk",
+        "risk_version": "synthetic-risk-1",
+        "available_at": "2026-01-01T10:00:03Z",
+        "expires_at": "2026-01-01T12:00:00Z",
+        "basis_stress_fraction": "0.001",
+        "volatility": null,
+        "covariance": null
+      },
+      "forecast": null
+    },
+    {
+      "decision_at": "2026-01-01T11:00:04Z",
+      "config": {
+        "config_version": "synthetic-config-1",
+        "venue": "synthetic",
+        "margin_mode": "isolated",
+        "configured_perp_leverage": 5,
+        "max_gross_exposure": "1",
+        "max_abs_net_exposure": "0.8",
+        "max_directional_btc": "0.9",
+        "fixed_risk_fraction": "0.01",
+        "margin_buffer_fraction": "0.1",
+        "fee_rate": "0",
+        "slippage_fraction": "0",
+        "max_liquidity_fraction": "1",
+        "max_basis_stress_fraction": "0.01",
+        "max_market_age_seconds": 30,
+        "order_ttl_seconds": 30,
+        "execution_latency_ms": 1000,
+        "allocations": [
+          {
+            "purpose": "directional",
+            "spot_weight": "0.5",
+            "perp_weight": "0.5"
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "product": "BTC-USDT",
+          "rule_version": "synthetic-spot-1",
+          "available_at": "2026-01-01T00:00:00Z",
+          "effective_at": "2026-01-01T00:00:00Z",
+          "contract_multiplier": "1",
+          "price_tick": "0.1",
+          "quantity_step": "0.001",
+          "min_notional": "10",
+          "margin_mode": "cash",
+          "margin_tiers": [],
+          "expires_at": null
+        },
+        {
+          "product": "BTCUSDT-PERP",
+          "rule_version": "synthetic-perp-1",
+          "available_at": "2026-01-01T00:00:00Z",
+          "effective_at": "2026-01-01T00:00:00Z",
+          "contract_multiplier": "0.01",
+          "price_tick": "0.1",
+          "quantity_step": "1",
+          "min_notional": "10",
+          "margin_mode": "isolated",
+          "margin_tiers": [
+            {
+              "max_notional": "10000",
+              "max_leverage": 30,
+              "maintenance_rate": "0.01"
+            }
+          ],
+          "expires_at": null
+        }
+      ],
+      "markets": [
+        {
+          "snapshot_id": "spot-11-original",
+          "product": "BTC-USDT",
+          "event_at": "2026-01-01T11:00:00Z",
+          "available_at": "2026-01-01T11:00:03Z",
+          "bid": "10000",
+          "ask": "10000",
+          "mark": "10000",
+          "index": "10000",
+          "liquidity": "1",
+          "quality": "verified",
+          "reason": null,
+          "tradable": true,
+          "last": null,
+          "availability_source": "observed",
+          "availability_delay_ms": null
+        },
+        {
+          "snapshot_id": "perp-11-original",
+          "product": "BTCUSDT-PERP",
+          "event_at": "2026-01-01T11:00:00Z",
+          "available_at": "2026-01-01T11:00:03Z",
+          "bid": "10000",
+          "ask": "10000",
+          "mark": "10000",
+          "index": "10000",
+          "liquidity": "100",
+          "quality": "verified",
+          "reason": null,
+          "tradable": true,
+          "last": null,
+          "availability_source": "observed",
+          "availability_delay_ms": null
+        }
+      ],
+      "signal": {
+        "signal_id": "close-to-flat",
+        "strategy_version": "synthetic-signal-1",
+        "direction": "flat",
+        "purpose": "directional",
+        "event_at": "2026-01-01T11:00:00Z",
+        "available_at": "2026-01-01T11:00:03Z",
+        "expires_at": "2026-01-01T12:00:00Z",
+        "entry_price": null,
+        "stop_price": null,
+        "perp_entry_price": null,
+        "perp_stop_price": null
+      },
+      "account": {
+        "snapshot_id": "replay:2026-01-01T11:00:04+00:00",
+        "event_at": "2026-01-01T11:00:04Z",
+        "available_at": "2026-01-01T11:00:04Z",
+        "equity": "9999",
+        "cash": "7000",
+        "collateral": "1999",
+        "used_margin": "200",
+        "available_margin": "1799",
+        "positions": [
+          {
+            "product": "BTC-USDT",
+            "quantity": "0.1",
+            "average_entry": "10000"
+          },
+          {
+            "product": "BTCUSDT-PERP",
+            "quantity": "10",
+            "average_entry": "10000"
+          }
+        ],
+        "pending_orders": [],
+        "reconciled": true,
+        "mode": "NORMAL",
+        "reconciliation_differences": []
+      },
+      "risk": {
+        "snapshot_id": "synthetic-risk",
+        "risk_version": "synthetic-risk-1",
+        "available_at": "2026-01-01T10:00:03Z",
+        "expires_at": "2026-01-01T12:00:00Z",
+        "basis_stress_fraction": "0.001",
+        "volatility": null,
+        "covariance": null
+      },
+      "forecast": null
+    }
+  ],
+  "max_drawdown": "0.0001",
+  "max_gross_exposure": "0.2000200020002000200020002",
+  "max_abs_net_exposure": "0.2000200020002000200020002",
+  "total_fees": "0",
+  "total_funding": "-1",
+  "reconciliation_results": []
+}

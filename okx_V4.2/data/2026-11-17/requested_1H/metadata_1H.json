@@ -1,0 +1,528 @@
+{
+  "source": "OKX V5 public API",
+  "candles_endpoint": "/api/v5/market/history-candles",
+  "funding_endpoint": "/api/v5/public/funding-rate-history",
+  "bar": "1H",
+  "interval_ms": 3600000,
+  "window_start_inclusive_utc": "2026-08-18T17:15:38.439000+00:00",
+  "window_end_exclusive_utc": "2026-11-16T17:15:38.439000+00:00",
+  "fetched_at_utc": "2026-11-16T17:16:51.376308+00:00",
+  "candle_timestamp_semantics": "UTC millisecond candle open time",
+  "candle_volume_semantics": "OKX vol field; contracts for derivatives",
+  "funding_stats": {
+    "QQQ-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787097600000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "SPY-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787097600000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "SNDK-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787097600000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "AAPL-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787097600000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "AMD-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787097600000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "NVDA-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787097600000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "INTC-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787097600000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "XAU-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787097600000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "CL-USDT-SWAP": {
+      "rows": 540,
+      "first_funding_time": 1787083200000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "BTC-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787097600000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "ETH-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787097600000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "SOL-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787097600000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "XRP-USDT-SWAP": {
+      "rows": 270,
+      "first_funding_time": 1787097600000,
+      "last_funding_time": 1794844800000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    }
+  },
+  "instruments": {
+    "QQQ-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    },
+    "SPY-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    },
+    "SNDK-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    },
+    "AAPL-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    },
+    "AMD-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    },
+    "NVDA-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    },
+    "INTC-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    },
+    "XAU-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    },
+    "CL-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    },
+    "BTC-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    },
+    "ETH-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    },
+    "SOL-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    },
+    "XRP-USDT-SWAP": {
+      "rows": 2159,
+      "first_ts": 1787076000000,
+      "last_ts": 1794844800000
+    }
+  },
+  "aligned_timestamps": 2159,
+  "aligned_panel_schema": [
+    "ts",
+    "instId",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "aligned_start_utc": "2026-08-18T18:00:00+00:00",
+  "aligned_end_utc": "2026-11-16T17:00:00+00:00",
+  "aligned_last_bar_open_utc": "2026-11-16T16:00:00+00:00",
+  "alignment_policy": "strict continuous series; exact common timestamp intersection; no fill",
+  "artifacts": [
+    {
+      "file": "QQQ-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 107369,
+      "sha256": "01d9b7671364a5dc1bfed15fadbcf95c7a01f3f2d096f5c3a129f8596e610605",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "SPY-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 105665,
+      "sha256": "0a612a6997a7a34932b3b0b9239f970c3710adfc6a885958504b52c86053aa9e",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "SNDK-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 114559,
+      "sha256": "37cc379e947430a6d4c53681b7b7f9785c4b3841b3cb017d5cc64603e626458b",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "AAPL-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 107010,
+      "sha256": "83b38fb99805c3d1f01f34dd31083b87ae7aec7a3f54a59eb4d082d54f7d56bf",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "AMD-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 106709,
+      "sha256": "7ddd4f5df8fa02a00f03899a029e4eeef64f8f0eddfa9e37affe256b914c32c9",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "NVDA-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 108762,
+      "sha256": "b95f4989a2c795ffeb39dc0cab530f6572f6ce0e83577cac04b2f73b600d7cf6",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "INTC-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 102325,
+      "sha256": "dd95c7ce1790cd0b5e227a2c1a62c9bff49810f987d5eef3874212ebec858cea",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "XAU-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 113855,
+      "sha256": "bd45a2e8d94eeaf18c64d76b2ebc148890852cff14c969215c250a6fab21c60d",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "CL-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 103768,
+      "sha256": "002ce47885586d04e662a7aed33ee8cc698dfa84a5b0534ab0d95202d2365d34",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "BTC-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 122610,
+      "sha256": "fd0f035836c4553e826ede5d614c04d3209943bd23810e6df0173393de9661b3",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "ETH-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 122094,
+      "sha256": "b5748851f9b5c95d17f6d6a99d2b1374e80b95f635d9dc0f928b597a75c1f134",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "SOL-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 110496,
+      "sha256": "f9843cd00eec160c86796837cc308d4b359d027e18da280a6fb513d2306e645f",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "XRP-USDT-SWAP_1H.csv",
+      "rows": 2159,
+      "bytes": 112066,
+      "sha256": "8853ac73a5668f29d77476fc6fb5b0938dd83c13f2f70bb4165147020523b666",
+      "columns": [
+        "ts",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "aligned_1H.csv",
+      "rows": 28067,
+      "bytes": 1836338,
+      "sha256": "44604b5922bd64333ff60e31298e2414d29d39a973dab1f5dbe913a2612ec96c",
+      "columns": [
+        "ts",
+        "instId",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    {
+      "file": "funding_QQQ-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 12625,
+      "sha256": "c4fd45b6230c285c4fb4c1cab1a275326f83f357a0d1b6acfad7dfebe7ca6c21",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_SPY-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 12143,
+      "sha256": "49a05824fdde17824fdab729f41bf4288fbf26cdc996d6f563c0f40142f310a8",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_SNDK-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 13757,
+      "sha256": "9a5b4d981de18dd2de9aad381fad8cc0bed93bafb12d2ef498acf18c3d33d992",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_AAPL-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 12009,
+      "sha256": "0456e7298ccac74cdc59e6b050a490b6a7cb0f05252e77bcb137fc82154348b0",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_AMD-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 11991,
+      "sha256": "1c572746493f855a940c2df98b7b049286575c3715fbd16199fac6d0daf11b29",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_NVDA-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 13461,
+      "sha256": "40ab28032ec6d2ded61de201253b949f1211e2a5d3a7d2fe0c03a4163a028156",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_INTC-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 14583,
+      "sha256": "0b4d321d6b6b2ad47e9e0a19f7eed25b7b9d8a8d60e4592eaaa766a4bb9c3e9c",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_XAU-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 14321,
+      "sha256": "14d250976743bfe5c3adbb83eb994c2472d444daa92c2ba416e8c71f59ec323a",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_CL-USDT-SWAP.csv",
+      "rows": 540,
+      "bytes": 28519,
+      "sha256": "68538f3cf318a836fa2e57065b9170124a3e2e7727ba430654110cff2365c339",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_BTC-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 16643,
+      "sha256": "c7d1e0ade5bc5bf408162922d415873eab7d8ec93725ee057989fbce53f4753b",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_ETH-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 17077,
+      "sha256": "397402ef89dd2df980c6aa20140ac5033662f530d5dabf85ee1a81758521ce67",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_SOL-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 16589,
+      "sha256": "bec2c46c1ec14b6a896aee4484196531f4f6ab48c66a4f4ba5b261923e0f03a7",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    },
+    {
+      "file": "funding_XRP-USDT-SWAP.csv",
+      "rows": 270,
+      "bytes": 15929,
+      "sha256": "0aa72e6b9a29c048b89bbefcc5ba2858244fc96fa0137df10adcc641da9dc949",
+      "columns": [
+        "fundingTime",
+        "fundingRate",
+        "realizedRate",
+        "method"
+      ]
+    }
+  ]
+}

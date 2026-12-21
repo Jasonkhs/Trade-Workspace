@@ -1,0 +1,17 @@
+{
+  "strategy": "experimental_hourly_five_factor",
+  "source": "D:\\Work\\Trade\\okx_V4\\factor_research\\reports\\hourly_paper\\probe_261203\\paper.sqlite3",
+  "signal_rule": "completed_hour_close_to_next_hour_open",
+  "hours": 24,
+  "start": "2026-12-02T14:00:00+00:00",
+  "end": "2026-12-03T13:00:00+00:00",
+  "initial_equity_usd": 10000,
+  "final_equity_usd": 9977.66445400623,
+  "profit_usd": -22.33554599377021,
+  "return_pct": -0.22335545993770212,
+  "max_drawdown_pct": 0.3609708139051593,
+  "fees_usd": 3.139695533478752,
+  "funding_usd": 0.03387329326470928,
+  "paper_fills": 19,
+  "note": "历史样本内工程验证；未计真实盘口、成交深度和冲击，不能视为未来收益。"
+}

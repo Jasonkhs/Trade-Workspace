@@ -1,0 +1,13 @@
+data/panel/
+state/
+logs/
+reports/
+.env
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.work/
+runs/
+data/crypto-*/
+dist/

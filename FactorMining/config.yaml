@@ -1,0 +1,66 @@
+# ============ 数据 ============
+data:
+  dir: data/panel            # 每个字段一个 parquet：index=时间, columns=币种
+  freq: 1d
+  bars_per_year: 365
+  universe_top_n: 40         # 按滚动成交额取前 N
+  min_listing_days: 90       # 上线不足该天数的币不进入标的池
+  liquidity_window: 30
+
+# 时间切分。test 对模型和迭代循环完全不可见，仅 --final 使用一次
+splits:
+  train: ["2019-01-01", "2022-12-31"]
+  valid: ["2023-01-01", "2024-06-30"]
+  test:  ["2024-07-01", "2025-12-31"]
+
+# ============ 回测 ============
+backtest:
+  rebalance_bars: 1          # 持有期 h；t 收盘出信号，t+1 收盘成交（1 根 K 线延迟）
+  n_groups: 5
+  fee_bps: 5                 # 单边
+  slippage_bps: 5            # 单边
+  decay_horizons: [1, 2, 5, 10]
+  winsor_q: 0.01
+
+# ============ 代码硬闸门（LLM 不能覆盖）============
+gates:
+  min_coverage: 0.6
+  min_train_rank_ic: 0.015
+  min_train_icir: 0.08       # 逐期 ICIR（未年化）
+  min_t_base: 2.5            # 实际阈值 = max(此值, 多重检验校正值)
+  fwer_alpha: 0.05
+  max_valid_ic_decay: 0.5    # 验证集 IC 较训练集衰减上限
+  min_net_ann_return: 0.0    # 扣费后多空年化收益下限（训练、验证都要满足）
+  min_monotonicity: 0.6      # 分层收益与组号的 Spearman
+  max_abs_corr_with_library: 0.7
+
+# ============ 循环 ============
+loop:
+  factors_per_round: 5
+  optimize_per_round: 2      # dual 最多两个改进名额，合格父本不足时由新假设补齐
+  max_rewrites: 2            # 每个根假设沿同一条链最多改写两次
+  max_windows: 3
+  max_rounds: 5              # 单次运行的默认轮数（可用 --rounds 覆盖）
+  target_accepted: 10        # 因子库达到该数量即停止
+  patience: 2                # 连续 N 轮无新增则停止
+  max_total_trials: 300      # 累计试验次数上限（每个窗口算一次试验）
+  exec_timeout_sec: 60
+
+# ============ 模型（型号为示例，按账户可用型号修改）============
+# 推理类模型通常不支持 temperature，请设为 null
+models:
+  gpt:
+    model: "gpt-4.1"
+    base_url: null
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.8
+  deepseek:
+    model: "deepseek-chat"
+    base_url: "https://api.deepseek.com"
+    api_key_env: DEEPSEEK_API_KEY
+    temperature: 0.1
+  glm:
+    model: "glm-4-plus"
+    base_url: "https://open.bigmodel.cn/api/paas/v4/"
+    api_key_env: ZHIPUAI_API_KEY
+    temperature: 0.3

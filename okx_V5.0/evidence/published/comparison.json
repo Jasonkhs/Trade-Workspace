@@ -1,0 +1,192 @@
+{
+  "adapter_sha256": "1339ac6e0f3dbdcd309a51da4bcd70a9f7a4b973ad39da5144bc2239ab70b249",
+  "fee_basis": "原生按成交币数扣费，自研按各期期初净值和换手扣费，仅同口径净值使用 1e-8 容差。",
+  "fills": [
+    {
+      "exit_reason": null,
+      "fee_rate": "0.001",
+      "fee_usdt": "9.99999999452808",
+      "price": "73713.1",
+      "quantity": "0.1356610968",
+      "reference": {
+        "fee_rate": "0.001",
+        "fee_usdt": "9.99999999452808",
+        "price": "73713.1",
+        "quantity": "0.1356610968",
+        "side": "buy",
+        "ts": 1787274000000
+      },
+      "side": "buy",
+      "ts": 1787274000000
+    },
+    {
+      "exit_reason": "exit_signal",
+      "fee_rate": "0.001",
+      "fee_usdt": "10.32378233426064",
+      "price": "76099.8",
+      "quantity": "0.1356610968",
+      "reference": {
+        "fee_rate": "0.001",
+        "fee_usdt": "10.32378233426064",
+        "price": "76099.8",
+        "quantity": "0.1356610968",
+        "side": "sell",
+        "ts": 1787468400000
+      },
+      "side": "sell",
+      "ts": 1787468400000
+    },
+    {
+      "exit_reason": null,
+      "fee_rate": "0.001",
+      "fee_usdt": "10.30345854975888",
+      "price": "77332.2",
+      "quantity": "0.1332363304",
+      "reference": {
+        "fee_rate": "0.001",
+        "fee_usdt": "10.30345854975888",
+        "price": "77332.2",
+        "quantity": "0.1332363304",
+        "side": "buy",
+        "ts": 1787515200000
+      },
+      "side": "buy",
+      "ts": 1787515200000
+    },
+    {
+      "exit_reason": "exit_signal",
+      "fee_rate": "0.001",
+      "fee_usdt": "10.31286503468512",
+      "price": "77402.8",
+      "quantity": "0.1332363304",
+      "reference": {
+        "fee_rate": "0.001",
+        "fee_usdt": "10.31286503468512",
+        "price": "77402.8",
+        "quantity": "0.1332363304",
+        "side": "sell",
+        "ts": 1787518800000
+      },
+      "side": "sell",
+      "ts": 1787518800000
+    },
+    {
+      "exit_reason": null,
+      "fee_rate": "0.001",
+      "fee_usdt": "10.29224871214623",
+      "price": "77742.9",
+      "quantity": "0.1323882787",
+      "reference": {
+        "fee_rate": "0.001",
+        "fee_usdt": "10.29224871214623",
+        "price": "77742.9",
+        "quantity": "0.1323882787",
+        "side": "buy",
+        "ts": 1787529600000
+      },
+      "side": "buy",
+      "ts": 1787529600000
+    },
+    {
+      "exit_reason": "exit_signal",
+      "fee_rate": "0.001",
+      "fee_usdt": "10.25762917726618",
+      "price": "77481.4",
+      "quantity": "0.1323882787",
+      "reference": {
+        "fee_rate": "0.001",
+        "fee_usdt": "10.25762917726618",
+        "price": "77481.4",
+        "quantity": "0.1323882787",
+        "side": "sell",
+        "ts": 1787540400000
+      },
+      "side": "sell",
+      "ts": 1787540400000
+    },
+    {
+      "exit_reason": null,
+      "fee_rate": "0.001",
+      "fee_usdt": "10.23707930284672",
+      "price": "76940.8",
+      "quantity": "0.1330513759",
+      "reference": {
+        "fee_rate": "0.001",
+        "fee_usdt": "10.23707930284672",
+        "price": "76940.8",
+        "quantity": "0.1330513759",
+        "side": "buy",
+        "ts": 1787544000000
+      },
+      "side": "buy",
+      "ts": 1787544000000
+    },
+    {
+      "exit_reason": "exit_signal",
+      "fee_rate": "0.001",
+      "fee_usdt": "10.23256886120371",
+      "price": "76906.9",
+      "quantity": "0.1330513759",
+      "reference": {
+        "fee_rate": "0.001",
+        "fee_usdt": "10.23256886120371",
+        "price": "76906.9",
+        "quantity": "0.1330513759",
+        "side": "sell",
+        "ts": 1787547600000
+      },
+      "side": "sell",
+      "ts": 1787547600000
+    },
+    {
+      "exit_reason": null,
+      "fee_rate": "0.001",
+      "fee_usdt": "10.21209920998830",
+      "price": "77153.4",
+      "quantity": "0.1323609745",
+      "reference": {
+        "fee_rate": "0.001",
+        "fee_usdt": "10.21209920998830",
+        "price": "77153.4",
+        "quantity": "0.1323609745",
+        "side": "buy",
+        "ts": 1787551200000
+      },
+      "side": "buy",
+      "ts": 1787551200000
+    },
+    {
+      "exit_reason": "exit_signal",
+      "fee_rate": "0.001",
+      "fee_usdt": "10.39931057232110",
+      "price": "78567.8",
+      "quantity": "0.1323609745",
+      "reference": {
+        "fee_rate": "0.001",
+        "fee_usdt": "10.39931057232110",
+        "price": "78567.8",
+        "quantity": "0.1323609745",
+        "side": "sell",
+        "ts": 1787695200000
+      },
+      "side": "sell",
+      "ts": 1787695200000
+    }
+  ],
+  "first_difference": null,
+  "freqtrade_trades": 5,
+  "frozen_hash": "827a0501e2a1d3d41cc7a605636830a4ab5b6c015b8cabea38654fe8a1a9cb7c",
+  "frozen_input_hash": "318b396264ede8e5f330e78cbbe3e038a8e9cc436187f5ab84653bf08babcebc",
+  "max_normalized_equity_error": 0.0,
+  "native_balance_usdt": "10378.69916871",
+  "native_config_hash": "f5583a64121289a87527e557f369e2535b7d813a07b71cecdbe2a6c6a86d5118",
+  "native_return": 0.037869916871,
+  "normalized_return": 0.037840218680270876,
+  "raw_return_gap": 2.969819072912161e-05,
+  "reference_return": 0.037840218680270876,
+  "reference_trades": 5,
+  "run_id": "development-54d6391544044b7084efbd034fea7b68",
+  "verdict": "matched",
+  "version": "2026.4",
+  "wallet_error_usdt": "9.53504E-9"
+}

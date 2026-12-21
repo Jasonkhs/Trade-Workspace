@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-11-27T09:22:17.079692+00:00",
+  "run_seconds": 313.0,
+  "config_path": "configs\\smoke.yaml",
+  "seed": 20261126,
+  "data_source": "synthetic",
+  "n_days": 150,
+  "n_symbols": 40,
+  "date_range": "2022-01-03 ~ 2022-06-01",
+  "deps": {
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "lightgbm": "4.7.0",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.4",
+    "scikit-learn": "1.9.1",
+    "pyarrow": "not-installed"
+  },
+  "sensitivity_method": "equal",
+  "labels_rows": 5447,
+  "config_frozen": {},
+  "cohort_id": null,
+  "cohort_size": 0,
+  "disabled_factors": [],
+  "universe_rank_by": "circ_mcap",
+  "pool_label": "liq_adv_top40_frozen_usdt",
+  "execution_delay_days": 1,
+  "data_quality": {}
+}

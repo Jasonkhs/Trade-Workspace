@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070a0f">
+<meta name="robots" content="noindex,nofollow">
+<title>V4.2 离线状态 · 只读</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070a0f;
+  --panel:rgba(16,23,34,.82);
+  --panel-strong:#101724;
+  --edge:rgba(151,173,203,.13);
+  --edge-strong:rgba(151,173,203,.24);
+  --text:#e9eff8;
+  --muted:#93a3b8;
+  --faint:#64748b;
+  --mint:#41e0b2;
+  --mint-soft:rgba(65,224,178,.12);
+  --blue:#82aaff;
+  --blue-soft:rgba(130,170,255,.12);
+  --amber:#f2b45f;
+  --amber-soft:rgba(242,180,95,.12);
+  --red:#ff7488;
+  --red-soft:rgba(255,116,136,.12);
+  --violet:#b79bff;
+  --radius:18px;
+  --shadow:0 22px 60px rgba(0,0,0,.34);
+  --font:"Inter","SF Pro Text","Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --mono:"SFMono-Regular","Cascadia Code","JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font:14px/1.6 var(--font);
+  font-variant-numeric:tabular-nums;
+  background:
+    radial-gradient(1100px 720px at 10% -12%,rgba(43,122,110,.20),transparent 62%),
+    radial-gradient(920px 620px at 102% -4%,rgba(56,84,158,.18),transparent 58%),
+    radial-gradient(780px 560px at 52% 112%,rgba(126,92,42,.11),transparent 62%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.34;
+  background-image:
+    linear-gradient(rgba(148,170,200,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,170,200,.055) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 0%,black,transparent 78%);
+}
+.ambient{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(520px 320px at 78% 8%,rgba(65,224,178,.06),transparent 70%);
+}
+a{color:var(--blue)}
+code,.mono{font-family:var(--mono);font-size:.92em}
+.wrap{width:min(1240px,calc(100% - 44px));margin:0 auto}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  border-bottom:1px solid var(--edge);
+  background:rgba(8,12,18,.74);
+  backdrop-filter:blur(18px) saturate(140%);
+}
+.topbar .wrap{display:flex;align-items:center;gap:18px;min-height:74px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.mark{
+  display:flex;
+  align-items:flex-end;
+  gap:3px;
+  height:28px;
+  padding:0 2px;
+}
+.mark i{
+  display:block;
+  width:5px;
+  border-radius:2px;
+  background:linear-gradient(180deg,var(--mint),rgba(65,224,178,.28));
+  box-shadow:0 0 16px rgba(65,224,178,.35);
+}
+.mark i:nth-child(1){height:12px}
+.mark i:nth-child(2){height:24px}
+.mark i:nth-child(3){height:17px;opacity:.7}
+.brand-title{display:block;font-size:17px;font-weight:650;letter-spacing:.2px;white-space:nowrap}
+.brand-title em{font-style:normal;color:var(--muted);font-weight:500;margin-left:7px}
+.brand-sub{display:block;color:var(--faint);font-size:11.5px;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-meta{display:flex;align-items:center;gap:9px;margin-left:auto}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  height:25px;
+  padding:0 9px;
+  border-radius:7px;
+  border:1px solid var(--edge);
+  font-size:11px;
+  letter-spacing:1.2px;
+  font-weight:600;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.chip--mint{color:var(--mint);border-color:rgba(65,224,178,.28);background:var(--mint-soft)}
+.chip--dim{color:var(--faint)}
+.poll{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;white-space:nowrap}
+.poll-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(65,224,178,.10);transition:background .2s,box-shadow .2s}
+.poll[data-tone="danger"] .poll-dot{background:var(--red);box-shadow:0 0 0 4px rgba(255,116,136,.10)}
+.poll[data-tone="warn"] .poll-dot{background:var(--amber);box-shadow:0 0 0 4px rgba(242,180,95,.10)}
+button{font:inherit;color:var(--text);cursor:pointer}
+.refresh{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  height:32px;
+  padding:0 12px;
+  border-radius:9px;
+  border:1px solid var(--edge);
+  background:rgba(255,255,255,.03);
+  color:var(--muted);
+  transition:border-color .2s,color .2s,background .2s;
+}
+.refresh:hover{border-color:var(--edge-strong);color:var(--text);background:rgba(255,255,255,.05)}
+.refresh svg{width:14px;height:14px;transition:transform .5s ease}
+body.is-loading .refresh svg{animation:spin .9s linear infinite}
+.refresh:focus-visible,.scenario-table:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.live-link{
+  display:inline-flex;
+  align-items:center;
+  height:32px;
+  padding:0 11px;
+  border-radius:9px;
+  border:1px solid rgba(65,224,178,.38);
+  background:var(--mint-soft);
+  color:var(--mint);
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:border-color .2s,background .2s;
+}
+.live-link:hover{border-color:var(--mint);background:rgba(65,224,178,.18)}
+.live-link::after{content:"↗";margin-left:6px;font-size:11px}
+.live-link:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+main{position:relative;z-index:1;padding:26px 0 34px}
+.notice{
+  display:flex;
+  gap:13px;
+  align-items:flex-start;
+  padding:14px 18px;
+  margin-bottom:18px;
+  border:1px solid rgba(242,180,95,.20);
+  border-radius:14px;
+  background:linear-gradient(90deg,rgba(242,180,95,.09),rgba(242,180,95,.025));
+  color:#d9c3a0;
+}
+.notice-icon{
+  flex:0 0 21px;
+  width:21px;height:21px;
+  display:grid;place-items:center;
+  margin-top:1px;
+  border-radius:50%;
+  border:1px solid rgba(242,180,95,.45);
+  color:var(--amber);
+  font:600 12px/1 var(--mono);
+}
+.notice p{margin:0;font-size:12.5px;line-height:1.75}
+.notice strong{color:#efd6ad;font-weight:600}
+.error-banner{
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  padding:15px 18px;
+  margin-bottom:18px;
+  border:1px solid rgba(255,116,136,.32);
+  border-radius:14px;
+  background:linear-gradient(90deg,rgba(255,116,136,.11),rgba(255,116,136,.03));
+}
+.error-icon{
+  flex:0 0 22px;
+  width:22px;height:22px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:rgba(255,116,136,.15);
+  color:var(--red);
+  font-weight:700;
+}
+.error-banner strong{display:block;font-size:13px;color:#ffc0c8;margin-bottom:2px}
+.error-banner p{margin:0;color:#d9a7ae;font-size:12.5px}
+.error-banner code{margin-left:auto;color:var(--red);font-size:11px;white-space:nowrap;padding-top:2px}
+.card{
+  position:relative;
+  border:1px solid var(--edge);
+  border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,.028),transparent 42%),var(--panel);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  animation:rise .55s cubic-bezier(.2,.7,.2,1) both;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
+}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:20px 28px;
+  padding:28px 30px 0;
+  margin-bottom:18px;
+}
+.hero-glow{
+  position:absolute;
+  width:460px;height:260px;
+  right:-120px;top:-140px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--sc-soft,rgba(130,170,255,.12)),transparent 68%);
+  pointer-events:none;
+}
+#hero[data-state="NORMAL"]{--sc:var(--mint);--sc-soft:rgba(65,224,178,.13)}
+#hero[data-state="CAUTION"]{--sc:var(--amber);--sc-soft:rgba(242,180,95,.13)}
+#hero[data-state="DELEVERAGING"]{--sc:#ff9f6e;--sc-soft:rgba(255,159,110,.13)}
+#hero[data-state="HALT"]{--sc:var(--red);--sc-soft:rgba(255,116,136,.13)}
+#hero[data-state="RECOVERY"]{--sc:var(--blue);--sc-soft:rgba(130,170,255,.14)}
+#hero[data-state="UNKNOWN"]{--sc:var(--faint);--sc-soft:rgba(148,163,184,.10)}
+.eyebrow{display:flex;align-items:center;gap:9px;color:var(--faint);font-size:11px;font-weight:600;letter-spacing:1.6px}
+.eyebrow-en{color:rgba(148,163,184,.55);font:500 10px/1 var(--mono);letter-spacing:1px}
+.state-line{display:flex;align-items:center;gap:13px;margin:9px 0 7px;flex-wrap:wrap}
+.state-dot{
+  width:13px;height:13px;
+  border-radius:50%;
+  background:var(--sc,var(--faint));
+  box-shadow:0 0 0 6px var(--sc-soft,rgba(148,163,184,.10)),0 0 26px var(--sc,transparent);
+  flex:0 0 auto;
+}
+#hero[data-state="HALT"] .state-dot,#hero[data-state="RECOVERY"] .state-dot{animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.55}}
+.state-line h1{margin:0;font-size:clamp(30px,4.1vw,46px);line-height:1.1;letter-spacing:-1.2px;font-weight:650;color:var(--sc,var(--text))}
+.state-code{font:500 11px/1 var(--mono);letter-spacing:1.4px;color:var(--muted);border:1px solid var(--edge);padding:6px 8px;border-radius:7px;background:rgba(255,255,255,.025)}
+.state-note{margin:0;max-width:52ch;color:var(--muted);font-size:13px}
+.hero-side{display:flex;flex-direction:column;gap:9px;min-width:190px;padding-top:4px}
+.pill{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:9px 13px;
+  border:1px solid var(--edge);
+  border-radius:11px;
+  background:rgba(255,255,255,.022);
+}
+.pill-label{font-size:11.5px;color:var(--faint);letter-spacing:.4px}
+.pill strong{font-size:13px;font-weight:600;color:var(--muted)}
+.pill[data-tone="ok"]{border-color:rgba(65,224,178,.24);background:var(--mint-soft)}
+.pill[data-tone="ok"] strong{color:var(--mint)}
+.pill[data-tone="warn"]{border-color:rgba(242,180,95,.24);background:var(--amber-soft)}
+.pill[data-tone="warn"] strong{color:var(--amber)}
+.pill[data-tone="danger"]{border-color:rgba(255,116,136,.26);background:var(--red-soft)}
+.pill[data-tone="danger"] strong{color:var(--red)}
+.pill--plain strong{font-family:var(--mono);font-size:12px;color:var(--text)}
+.hero-foot{
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  gap:22px;
+  flex-wrap:wrap;
+  margin:4px -30px 0;
+  padding:13px 30px;
+  border-top:1px solid var(--edge);
+  background:rgba(0,0,0,.12);
+  color:var(--faint);
+  font-size:11.5px;
+}
+.hero-foot code{
+  display:inline-block;
+  max-width:34ch;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  vertical-align:bottom;
+  color:var(--muted);
+  background:rgba(255,255,255,.04);
+  padding:2px 7px;
+  border-radius:5px;
+}
+.hero-foot-note{margin-left:auto;color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card--time{grid-column:span 4}
+.card--reasons{grid-column:span 8}
+.card--recon{grid-column:span 4}
+.card--protection{grid-column:span 4}
+.card--alerts{grid-column:span 4}
+.card--scenarios{grid-column:span 12}
+.charter{grid-column:1/-1}
+.charter summary{cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:17px 21px}
+.charter summary::before{content:"＋";color:var(--blue)}
+.charter[open] summary::before{content:"−"}
+.charter summary strong{flex:1;min-width:140px}
+.charter summary small{color:var(--amber)}
+.charter .card-body{border-top:1px solid var(--edge);color:var(--muted);font-size:13px}
+.charter-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:15px;margin:16px 0}
+.charter input{display:block;margin-top:6px;width:100%;padding:10px 12px;background:var(--bg);color:var(--text);border:1px solid var(--edge-strong);border-radius:8px;font:14px var(--mono)}
+.charter input[aria-invalid=true]{border-color:var(--red)}
+.charter :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.charter output{display:block;color:var(--mint);padding:12px;background:var(--mint-soft);border-radius:9px}
+.charter nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.charter button:disabled{opacity:.45;cursor:default}
+#risk-errors{color:var(--red);white-space:pre-line}
+#risk-example{color:var(--blue);border-color:var(--blue)}
+#risk-stress{background:var(--blue-soft);color:var(--text);margin-top:10px;white-space:pre-line}
+#risk-simulation .card-body{border-top:0;padding-top:6px}
+.sim-hint{margin:0 0 14px;color:var(--faint);font-size:12px;line-height:1.7}
+.sim-hint strong{color:var(--muted);font-weight:600}
+#risk-sim-errors{color:var(--red);white-space:pre-line;margin:10px 0 0;font-size:12.5px}
+.risk-notes{margin-top:14px;border-top:1px solid var(--edge)}
+.charter .risk-notes summary{padding:12px 0;color:var(--text)}
+.card-head{display:flex;align-items:flex-start;gap:14px;padding:19px 21px 15px;border-bottom:1px solid var(--edge)}
+.card-head h2{margin:0;font-size:14px;font-weight:600;letter-spacing:.3px}
+.card-head p{margin:3px 0 0;color:var(--faint);font-size:11.5px;line-height:1.5}
+.card-head .spacer{flex:1}
+.card-tag{
+  margin-left:auto;
+  flex:0 0 auto;
+  font-size:11px;
+  color:var(--muted);
+  border:1px solid var(--edge);
+  border-radius:6px;
+  padding:3px 8px;
+  white-space:nowrap;
+}
+.card-tag[data-tone="ok"]{color:var(--mint);border-color:rgba(65,224,178,.24);background:var(--mint-soft)}
+.card-tag[data-tone="warn"]{color:var(--amber);border-color:rgba(242,180,95,.24);background:var(--amber-soft)}
+.card-tag[data-tone="danger"]{color:var(--red);border-color:rgba(255,116,136,.24);background:var(--red-soft)}
+.card-body{padding:17px 21px 20px}
+.time-list{display:flex;flex-direction:column;padding:4px 21px 14px}
+.time-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(151,173,203,.08)}
+.time-row:last-child{border-bottom:0}
+.time-label{display:flex;flex-direction:column;gap:1px;min-width:0}
+.time-label span{font-size:12.5px;color:var(--muted)}
+.time-label small{font:400 10px/1.5 var(--mono);color:var(--faint);letter-spacing:.3px}
+.time-value{display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:right}
+.time-value strong{font-size:16px;font-weight:600;letter-spacing:-.2px;color:var(--text)}
+.time-value strong[data-tone="ok"]{color:var(--mint)}
+.time-value strong[data-tone="warn"]{color:var(--amber)}
+.time-value strong[data-tone="danger"]{color:var(--red)}
+.time-value strong[data-tone="muted"]{color:var(--faint)}
+.time-value span{font:400 10.5px/1.5 var(--mono);color:var(--faint);white-space:nowrap}
+.skew{margin:0 21px 17px;padding:9px 11px;border-radius:8px;border:1px solid rgba(242,180,95,.20);background:var(--amber-soft);color:#d8bd91;font-size:11.5px}
+.time-note{margin:0 21px 17px;color:var(--faint);font-size:11px;line-height:1.6}
+.blocked-strip{display:flex;align-items:center;gap:10px;padding:11px 21px;border-bottom:1px solid var(--edge);background:rgba(255,255,255,.012)}
+.blocked-strip .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.blocked-strip[data-tone="ok"] .dot{background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
+.blocked-strip[data-tone="warn"] .dot{background:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
+.blocked-strip[data-tone="danger"] .dot{background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+.blocked-strip strong{font-size:12px;color:var(--text);font-weight:600}
+.blocked-strip span{color:var(--faint);font-size:11px}
+.blocked-strip .count{margin-left:auto;color:var(--muted);font:500 11px/1 var(--mono)}
+.list{list-style:none;margin:0;padding:6px 21px 18px;display:flex;flex-direction:column}
+.list li{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid rgba(151,173,203,.075);font-size:12.5px;color:#c8d3e2;line-height:1.65;overflow-wrap:anywhere}
+.list li:last-child{border-bottom:0}
+.list .idx{flex:0 0 18px;font:500 10px/1.9 var(--mono);color:var(--faint);letter-spacing:.4px}
+.list .empty-row{color:var(--faint);font-size:12px;padding:8px 0}
+.list .empty-row .idx{display:none}
+.scroll{max-height:230px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(151,173,203,.25) transparent}
+.scroll::-webkit-scrollbar{width:8px}
+.scroll::-webkit-scrollbar-thumb{background:rgba(151,173,203,.22);border-radius:4px}
+.recon-line{display:flex;align-items:center;gap:10px;padding:17px 21px 0}
+.recon-line .badge{
+  display:inline-flex;align-items:center;gap:7px;
+  height:29px;padding:0 11px;border-radius:8px;
+  border:1px solid var(--edge);
+  font-size:12px;font-weight:600;color:var(--muted);
+}
+.recon-line .badge[data-tone="ok"]{color:var(--mint);border-color:rgba(65,224,178,.26);background:var(--mint-soft)}
+.recon-line .badge[data-tone="warn"]{color:var(--amber);border-color:rgba(242,180,95,.26);background:var(--amber-soft)}
+.recon-line .badge[data-tone="danger"]{color:var(--red);border-color:rgba(255,116,136,.26);background:var(--red-soft)}
+.recon-line small{margin-left:auto;color:var(--faint);font-size:11px}
+.protection-text{margin:17px 21px 0;color:#c8d3e2;font-size:12.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+.protection-note{margin:12px 21px 20px;color:var(--faint);font-size:11px}
+.alerts-list{padding-top:2px}
+.alerts-list li{color:#e4c9a2}
+.alerts-list li .idx{color:rgba(242,180,95,.65)}
+.scenario-head{align-items:center}
+.scenario-summary{
+  margin-left:auto;
+  font:600 11px/1 var(--mono);
+  color:var(--muted);
+  border:1px solid var(--edge);
+  border-radius:6px;
+  padding:6px 9px;
+  white-space:nowrap;
+}
+.scenario-summary[data-tone="ok"]{color:var(--mint);border-color:rgba(65,224,178,.26);background:var(--mint-soft)}
+.scenario-summary[data-tone="warn"]{color:var(--amber);border-color:rgba(242,180,95,.26);background:var(--amber-soft)}
+.table-wrap{overflow:auto;max-height:330px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{
+  position:sticky;top:0;z-index:1;
+  text-align:left;
+  padding:11px 21px;
+  font-weight:500;
+  font-size:11px;
+  letter-spacing:.8px;
+  color:var(--faint);
+  background:#0d131d;
+  border-bottom:1px solid var(--edge);
+  white-space:nowrap;
+}
+td{padding:11px 21px;border-bottom:1px solid rgba(151,173,203,.075);color:#c8d3e2;vertical-align:top;overflow-wrap:anywhere}
+th.result{text-align:right}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(255,255,255,.018)}
+td.id{font-family:var(--mono);font-size:11px;color:var(--faint);width:70px;white-space:nowrap}
+td.result{width:96px;white-space:nowrap;text-align:right}
+.result-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px;border:1px solid var(--edge)}
+.result-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.result-chip[data-pass="true"]{color:var(--mint);border-color:rgba(65,224,178,.24);background:var(--mint-soft)}
+.result-chip[data-pass="false"]{color:var(--red);border-color:rgba(255,116,136,.24);background:var(--red-soft)}
+.empty{padding:22px 21px;color:var(--faint);font-size:12px}
+footer{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+  padding:20px 0 30px;
+  color:var(--faint);
+  font-size:11px;
+  border-top:1px solid rgba(151,173,203,.08);
+  margin-top:22px;
+}
+footer code{color:var(--muted)}
+footer .stamp{margin-left:auto;font-family:var(--mono);font-size:10.5px}
+@media (max-width:1100px){
+  .card--time{grid-column:span 5}
+  .card--reasons{grid-column:span 7}
+  .card--recon,.card--protection{grid-column:span 6}
+  .card--alerts{grid-column:span 12}
+}
+@media (max-width:820px){
+  .wrap{width:calc(100% - 32px)}
+  .topbar .wrap{min-height:66px;gap:10px}
+  .brand-sub{display:none}
+  .chip--dim{display:none}
+  .hero{padding:22px 22px 0}
+  .hero-side{min-width:0;width:100%;flex-direction:row;flex-wrap:wrap;grid-column:1/-1}
+  .pill{flex:1 1 150px}
+  .hero-foot{margin:4px -22px 0;padding:12px 22px;gap:12px 18px}
+  .hero-foot-note{display:none}
+  .card--time,.card--reasons,.card--recon,.card--protection,.card--alerts{grid-column:span 12}
+}
+@media (max-width:560px){
+  body::before{background-size:44px 44px}
+  .wrap{width:calc(100% - 24px)}
+  .brand-title{font-size:15px}
+  .brand-title em{display:none}
+  .poll{display:none}
+  .live-link{font-size:11px;padding:0 8px}
+  .live-link::after{display:none}
+  .refresh{padding:0 9px}
+  .refresh span{display:none}
+  .notice{padding:12px 13px;gap:10px}
+  .notice p{font-size:12px}
+  main{padding-top:18px}
+  .hero{padding:19px 17px 0;border-radius:15px}
+  .state-line h1{font-size:31px}
+  .state-note{font-size:12.5px}
+  .hero-foot{margin:4px -17px 0;padding:11px 17px}
+  .hero-foot span:nth-child(2){display:none}
+  .grid{gap:12px}
+  .card{border-radius:15px}
+  .card-head{padding:16px 16px 13px;gap:9px}
+  .card-head p{display:none}
+  .card-body{padding:14px 16px 17px}
+  .time-list{padding:2px 16px 11px}
+  .time-note{margin:0 16px 14px}
+  .skew{margin:0 16px 14px}
+  .list{padding:4px 16px 15px}
+  .blocked-strip{padding:10px 16px}
+  .recon-line{padding:15px 16px 0}
+  .protection-text{margin:15px 16px 0}
+  .protection-note{margin:10px 16px 17px}
+  th,td{padding:10px 16px}
+  td.id{width:52px}
+  footer{padding:16px 0 24px;font-size:10.5px}
+  footer .stamp{margin-left:0;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text">
+        <span class="brand-title">V4.2 <em>离线状态台</em></span>
+        <span class="brand-sub">BTC-USDT-SWAP · 本地快照 · 只读</span>
+      </span>
+    </div>
+    <div class="top-meta">
+      <a class="live-link" id="live-link" href="http:&#47;&#47;127.0.0.1:8767/" title="需先启动 python -B -m dashboard.demo_monitor">实时 K 线与持仓</a>
+      <span class="chip chip--mint">只读</span>
+      <span class="chip chip--dim">OFFLINE</span>
+      <span class="poll" id="poll" data-tone="ok"><span class="poll-dot"></span><span id="poll-text">轮询中</span></span>
+      <button class="refresh" id="refresh" type="button" title="立即刷新" aria-label="立即刷新">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        <span>刷新</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" role="note">
+    <span class="notice-icon" aria-hidden="true">i</span>
+    <p><strong>这是本地离线快照，不是在线账户。</strong> 页面不连接交易所、不读取账户、不写入数据库；下方场景结果是历史离线试验，不代表实时持仓、资金或交易权限。</p>
+  </div>
+
+  <section class="error-banner" id="error" role="alert" aria-live="assertive" hidden>
+    <span class="error-icon" aria-hidden="true">!</span>
+    <div>
+      <strong id="error-title">快照读取失败</strong>
+      <p id="error-message">正在自动重试。</p>
+    </div>
+    <code id="error-code">—</code>
+  </section>
+
+  <section class="hero card" id="hero" data-state="UNKNOWN" aria-live="polite">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-main">
+      <div class="eyebrow">运行状态 <span class="eyebrow-en">STATE</span></div>
+      <div class="state-line">
+        <span class="state-dot" aria-hidden="true"></span>
+        <h1 id="state-label">读取中</h1>
+        <span class="state-code" id="state-code">—</span>
+      </div>
+      <p class="state-note" id="state-note">正在读取本地 V4.2 快照…</p>
+    </div>
+    <div class="hero-side">
+      <div class="pill" id="blocked-pill" data-tone="muted">
+        <span class="pill-label">新增权限</span>
+        <strong id="blocked-value">—</strong>
+      </div>
+      <div class="pill" id="recon-pill" data-tone="muted">
+        <span class="pill-label">对账</span>
+        <strong id="recon-value">—</strong>
+      </div>
+      <div class="pill pill--plain">
+        <span class="pill-label">模式</span>
+        <strong id="mode-value">—</strong>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <span>周期 <code id="cycle-id">—</code></span>
+      <span>决策 <code id="decision-id">—</code></span>
+      <span class="hero-foot-note">每 5 秒重新读取 SQLite</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <details class="card charter" id="risk-panel">
+      <summary><strong>Demo 风险章程 · 全仓动态杠杆 · 上限 50 倍</strong><small id="risk-count">待填写</small><span class="card-tag">离线草案 · 禁止发单</span></summary>
+      <div class="card-body">
+        使用合成权益 5,000 USDT 举例。全仓动态杠杆先算初始保证金预算，再取预算内的最低整数杠杆；所需杠杆超过 min(50, 输入上限, 档位) 时禁止模拟开仓，不截断仓位。全仓共享保证金，单笔估算保证金不限制实际亏损。刷新网页会重置试算，导出不会改变交易配置。
+        <nav><button class="refresh" id="risk-example" type="button">载入离线建议值</button>
+          <small>仅适用 BTC 单策略小时演练。已有输入时请先清空，避免覆盖。</small></nav>
+        <div class="charter-fields" id="risk-fields"></div>
+        <p id="risk-errors" role="alert"></p>
+        <output id="risk-preview" aria-live="polite"></output>
+        <details class="risk-notes">
+          <summary>如何计算最大回撤？</summary>
+          <p>无出入金时，净权益包含已实现和浮动盈亏，扣除手续费并计入资金费收支。已计入余额的费用不重复扣除。全仓应按同一账户范围计算，不能只看一笔订单的保证金。</p>
+          <p>当前回撤 =（截至当前的最高净权益 − 当前净权益）÷ 截至当前的最高净权益。历史最大回撤取观察期内所有时点的最大值。</p>
+          <p>假设权益依次为 5,000 → 5,200 → 5,044 → 5,148 USDT，当前回撤为 1%，期间最大回撤仍为 3%。有出入金时应先剔除现金流影响。</p>
+          <p id="risk-highwater"></p>
+        </details>
+        <output id="risk-stress" hidden></output>
+        <details class="risk-notes">
+          <summary>建议值的依据与压力测试假设</summary>
+          <p>本版全仓杠杆上限为 50 倍。建议单笔 0.25%、单品种上限 15%。单笔限额含估算摩擦，杠杆不放大风险预算。净敞口上限只适用于此处单腿持仓。</p>
+          <p>全仓动态杠杆：初始保证金预算 = min(5,000 × 权益百分比 ÷ 100, 可用保证金)；最低整数杠杆 = 名义 ÷ 预算向上取整，不截断仓位。所需杠杆超过 min(50, 输入上限, 档位) 时禁止模拟开仓。5,000 权益、5,000 可用保证金与 50 倍档位均为便于试算的合成假设，不是账户事实。</p>
+          <p>建议从权益高点分别回撤 1%、2%、3% 时预警、减仓、停止新增，约对应初始预算的 4、8、12 个单笔风险单位。演练恢复时预算减半，观察 3 个小时周期。止损后冷却 2 个小时周期。时长仅为待验证的规则假设。</p>
+          <p>按历史入场价 47,550、每张 0.01 BTC、假定步长 0.01 张，单边费用 0.05%、滑点 0.02%，双边合计按开仓名义的 0.14% 估计。取敞口上限与单笔预算 ÷ 2.14% 中较小者，再向下取整。3% 和 5% 为不利价格变动的压力情形。未计资金费、保证金档位及强平，止损不能保证成交价。</p>
+          <p>两组各 600 小时的历史样例按 11.6022% 敞口等比例缩放，最大回撤分别为 2.60% 和 1.98%。此处只测算收益路径对仓位的敏感性，未重放新风控动作。</p>
+        </details>
+        <p>恢复比例按单笔风险预算折算。只有新发临时断网、全量对账匹配、没有冻结且规则获批时，才可考虑降额恢复。旧锁、未知订单、人工干预、保护缺口或账实冲突仍需当次人工确认。</p>
+        <nav><button class="refresh" id="risk-save" type="button" disabled>导出未批准草案</button>
+          <button class="refresh" id="risk-clear" type="button">清空试算</button>
+          <small>只导出 9 项草案参数和预算说明，不附交易指令。</small></nav>
+      </div>
+    </details>
+    <section class="card charter risk-sim" id="risk-simulation" data-simulation-only="true" aria-labelledby="risk-simulation-title">
+      <header class="card-head">
+        <div>
+          <h2 id="risk-simulation-title">全仓动态杠杆 · 独立试算输入</h2>
+          <p>单独区块，不属于 #risk-panel 的 9 项草案输入；仅在浏览器内试算，不发单、不改仓位。</p>
+        </div>
+        <span class="card-tag" data-tone="warn">合成假设</span>
+      </header>
+      <div class="card-body">
+        <p class="sim-hint"><strong>合成假设：</strong>权益 5,000 USDT、可用保证金 5,000 USDT、档位 50 倍均为便于试算的合成值，不是账户事实。初始保证金预算 = min(5,000 × 权益百分比 ÷ 100, 可用保证金)；最低整数杠杆 = 名义 ÷ 预算向上取整，初始保证金 = 名义 ÷ 杠杆，均不截断仓位。</p>
+        <div class="charter-fields">
+          <label>保证金预算（权益 %）<input id="risk-margin-pct" type="text" inputmode="decimal" value="5" autocomplete="off" maxlength="16" aria-describedby="risk-sim-errors"></label>
+          <label>可用保证金（USDT）<input id="risk-available" type="text" inputmode="decimal" value="5000" autocomplete="off" maxlength="16" aria-describedby="risk-sim-errors"></label>
+          <label>档位上限（倍，可大于 50）<input id="risk-tier" type="text" inputmode="numeric" value="50" autocomplete="off" maxlength="16" aria-describedby="risk-sim-errors"></label>
+        </div>
+        <p id="risk-sim-errors" role="alert"></p>
+      </div>
+    </section>
+    <section class="card card--time">
+      <header class="card-head">
+        <div>
+          <h2>时间与心跳</h2>
+          <p>本地快照写入时间与交易心跳</p>
+        </div>
+        <span class="card-tag" id="age-tag" data-tone="muted">—</span>
+      </header>
+      <div class="time-list">
+        <div class="time-row">
+          <div class="time-label"><span>数据快照</span><small>updated_ms</small></div>
+          <div class="time-value"><strong id="age-data">—</strong><span id="at-data">—</span></div>
+        </div>
+        <div class="time-row">
+          <div class="time-label"><span>交易心跳</span><small>heartbeat_ms</small></div>
+          <div class="time-value"><strong id="age-heartbeat">—</strong><span id="at-heartbeat">—</span></div>
+        </div>
+        <div class="time-row">
+          <div class="time-label"><span>行情时间</span><small>market_ms</small></div>
+          <div class="time-value"><strong id="age-market">—</strong><span id="at-market">—</span></div>
+        </div>
+      </div>
+      <p class="time-note">年龄按本机时钟计算；颜色仅作阅读提示，不推断在线状态。</p>
+      <div class="skew" id="skew" hidden>快照时间在本机时间的未来，年龄仅供参考。</div>
+    </section>
+
+    <section class="card card--reasons">
+      <header class="card-head">
+        <div>
+          <h2>冻结与原因</h2>
+          <p>只展示快照记录的锁原因，不推断账户状态</p>
+        </div>
+        <span class="card-tag" id="reason-count">—</span>
+      </header>
+      <div class="blocked-strip" id="blocked-strip" data-tone="muted">
+        <span class="dot" aria-hidden="true"></span>
+        <strong id="blocked-strip-value">—</strong>
+        <span id="blocked-strip-note"></span>
+      </div>
+      <div class="scroll">
+        <ul class="list" id="reasons" aria-label="冻结原因"></ul>
+      </div>
+    </section>
+
+    <section class="card card--recon">
+      <header class="card-head">
+        <div>
+          <h2>对账与差异</h2>
+          <p>交易所记录与本地记录的核对结果</p>
+        </div>
+        <span class="card-tag" id="diff-count">—</span>
+      </header>
+      <div class="recon-line">
+        <span class="badge" id="recon-badge" data-tone="muted">—</span>
+        <small>reconciliation</small>
+      </div>
+      <div class="scroll">
+        <ul class="list" id="differences" aria-label="对账差异"></ul>
+      </div>
+    </section>
+
+    <section class="card card--protection">
+      <header class="card-head">
+        <div>
+          <h2>保护</h2>
+          <p>保护单覆盖与缺口说明</p>
+        </div>
+        <span class="card-tag" id="protection-tag" data-tone="muted">—</span>
+      </header>
+      <div class="protection-text" id="protection-text">—</div>
+      <p class="protection-note">文本原样展示自快照，未连接交易所核验。</p>
+    </section>
+
+    <section class="card card--alerts">
+      <header class="card-head">
+        <div>
+          <h2>告警</h2>
+          <p>快照中已记录的告警事项</p>
+        </div>
+        <span class="card-tag" id="alert-count">—</span>
+      </header>
+      <div class="scroll">
+        <ul class="list alerts-list" id="alerts" aria-label="告警"></ul>
+      </div>
+    </section>
+
+    <section class="card card--scenarios">
+      <header class="card-head scenario-head">
+        <div>
+          <h2>离线场景结果</h2>
+          <p>历史离线试验，仅证明测试结果，不代表在线账户或实盘能力</p>
+        </div>
+        <span class="scenario-summary" id="scenario-summary" data-tone="muted">—</span>
+      </header>
+      <div class="table-wrap" id="scenario-table">
+        <table>
+          <thead><tr><th scope="col">编号</th><th scope="col">场景</th><th scope="col" class="result">结果</th></tr></thead>
+          <tbody id="scenario-body"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="scenario-empty" hidden>暂无场景结果。</div>
+    </section>
+  </div>
+
+  <footer>
+    <span>数据源 <code>v42_monitor</code> · SQLite <code>mode=ro</code></span>
+    <span>仅监听 <code>127.0.0.1</code> · 不写入 · 不访问交易所</span>
+    <span class="stamp" id="stamp">尚未读取</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const REFRESH_SECONDS = 5;
+  const MAX_AGE_FRESH = 30 * 1000;
+  const MAX_AGE_WARM = 5 * 60 * 1000;
+
+  const STATES = {
+    NORMAL: ["正常", "按批准额度运行；新增仍需有效审批。"],
+    CAUTION: ["谨慎", "按获批额度缩量；保护只可收紧。"],
+    DELEVERAGING: ["降杠杆", "仅按已批准规则主动减仓。"],
+    HALT: ["停止", "停止新增；等待原因消除并逐锁批准。"],
+    RECOVERY: ["恢复核验", "核对完成前，新增与放行保持关闭。"],
+    UNKNOWN: ["未知状态", "字段无法识别，按最严格限制理解。"]
+  };
+
+  const RECON = {
+    matched: ["匹配", "ok"],
+    mismatch: ["存在差异", "danger"],
+    pending: ["待核", "warn"],
+    unknown: ["未知", "muted"]
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const ageRows = [
+    { key: "data", age: "age-data", at: "at-data" },
+    { key: "heartbeat", age: "age-heartbeat", at: "at-heartbeat" },
+    { key: "market", age: "age-market", at: "at-market" }
+  ];
+
+  let base = null;
+  let busy = false;
+  let remaining = REFRESH_SECONDS;
+  let lastSuccess = null;
+
+  const absoluteFormatter = new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  });
+
+
+  function formatAbsolute(ms) {
+    if (typeof ms !== "number" || !Number.isFinite(ms)) return "未提供";
+    try {
+      return absoluteFormatter.format(new Date(ms)).replace(/\//g, "-") + " 北京";
+    } catch (error) {
+      return "时间无效";
+    }
+  }
+
+  function formatDuration(ms) {
+    const total = Math.max(0, Math.floor(ms / 1000));
+    if (total < 60) return total + " 秒";
+    const minutes = Math.floor(total / 60);
+    const seconds = total % 60;
+    if (minutes < 60) {
+      return minutes + " 分 " + String(seconds).padStart(2, "0") + " 秒";
+    }
+    const hours = Math.floor(minutes / 60);
+    const restMinutes = minutes % 60;
+    if (hours < 24) {
+      return hours + " 小时 " + String(restMinutes).padStart(2, "0") + " 分";
+    }
+    const days = Math.floor(hours / 24);
+    return days + " 天 " + (hours % 24) + " 小时";
+  }
+
+  function formatAge(ms) {
+    if (ms < -2000) return "超前 " + formatDuration(-ms);
+    if (ms < 1000) return "刚刚";
+    return formatDuration(ms) + " 前";
+  }
+
+  function toneForAge(ms) {
+    if (ms < -2000) return "warn";
+    if (ms <= MAX_AGE_FRESH) return "ok";
+    if (ms <= MAX_AGE_WARM) return "warn";
+    return "danger";
+  }
+
+  function wordForAge(ms) {
+    if (ms < -2000) return "时钟偏差";
+    if (ms <= MAX_AGE_FRESH) return "新鲜";
+    if (ms <= MAX_AGE_WARM) return "较旧";
+    return "陈旧";
+  }
+
+  function setText(id, text) {
+    $(id).textContent = text;
+  }
+
+  function setTone(id, tone) {
+    $(id).dataset.tone = tone;
+  }
+
+  function setState(raw) {
+    const key = raw && STATES[raw] ? raw : null;
+    const label = key ? STATES[key][0] : "未提供";
+    const note = key ? STATES[key][1] : "快照未提供可识别的 state 字段。";
+    $("hero").dataset.state = key || "UNKNOWN";
+    setText("state-label", label);
+    setText("state-code", key || "—");
+    setText("state-note", note);
+    document.title = (key ? label + " · " : "") + "V4.2 离线状态";
+  }
+
+  function setUnavailable() {
+    $("hero").dataset.state = "UNKNOWN";
+    setText("state-label", "快照不可用");
+    setText("state-code", "—");
+    setText("state-note", "未能读取本地快照；页面会继续自动重试，不展示旧数据。");
+    document.title = "快照不可用 · V4.2 离线状态";
+  }
+
+  function renderList(id, items, emptyText) {
+    const list = $(id);
+    list.replaceChildren();
+    const values = Array.isArray(items) ? items : [];
+    if (values.length === 0) {
+      const li = document.createElement("li");
+      li.className = "empty-row";
+      li.textContent = emptyText;
+      list.append(li);
+      return;
+    }
+    values.forEach((value, index) => {
+      const li = document.createElement("li");
+      const marker = document.createElement("span");
+      marker.className = "idx";
+      marker.textContent = String(index + 1).padStart(2, "0");
+      const text = document.createElement("span");
+      text.textContent = String(value);
+      li.append(marker, text);
+      list.append(li);
+    });
+  }
+
+  function setBlocked(blocked) {
+    const pill = $("blocked-pill");
+    const strip = $("blocked-strip");
+    const value = $("blocked-value");
+    const stripValue = $("blocked-strip-value");
+    const stripNote = $("blocked-strip-note");
+    if (blocked === true) {
+      value.textContent = "冻结中";
+      stripValue.textContent = "冻结中";
+      stripNote.textContent = "快照标记 blocked=true，新增应保持关闭";
+      pill.dataset.tone = "danger";
+      strip.dataset.tone = "danger";
+    } else if (blocked === false) {
+      value.textContent = "未冻结";
+      stripValue.textContent = "未冻结";
+      stripNote.textContent = "仍以有效审批与对账结果为准";
+      pill.dataset.tone = "ok";
+      strip.dataset.tone = "ok";
+    } else {
+      value.textContent = "未知（按受限）";
+      stripValue.textContent = "未知";
+      stripNote.textContent = "快照未提供 blocked，界面按受限理解";
+      pill.dataset.tone = "warn";
+      strip.dataset.tone = "warn";
+    }
+  }
+
+  function setReconciliation(value) {
+    const pill = $("recon-pill");
+    const badge = $("recon-badge");
+    const label = RECON[value] ? RECON[value][0] : "未提供";
+    const tone = RECON[value] ? RECON[value][1] : "muted";
+    $("recon-value").textContent = label;
+    badge.textContent = label;
+    pill.dataset.tone = tone;
+    badge.dataset.tone = tone;
+  }
+
+  function renderScenarios(items) {
+    const list = Array.isArray(items) ? items : [];
+    const body = $("scenario-body");
+    body.replaceChildren();
+    const passed = list.filter((item) => item && item.passed === true).length;
+    const summary = $("scenario-summary");
+    summary.textContent = list.length ? passed + " / " + list.length + " 通过" : "—";
+    summary.dataset.tone = list.length === 0 ? "muted" : passed === list.length ? "ok" : "warn";
+    $("scenario-empty").hidden = list.length > 0;
+    $("scenario-table").hidden = list.length === 0;
+    list.forEach((item) => {
+      const row = document.createElement("tr");
+      const idCell = document.createElement("td");
+      idCell.className = "id";
+      idCell.textContent = "#" + String(item.id).padStart(2, "0");
+      const titleCell = document.createElement("td");
+      titleCell.textContent = String(item.title);
+      const resultCell = document.createElement("td");
+      resultCell.className = "result";
+      const chip = document.createElement("span");
+      chip.className = "result-chip";
+      chip.dataset.pass = item.passed === true ? "true" : "false";
+      chip.textContent = item.passed === true ? "通过" : "未通过";
+      resultCell.append(chip);
+      row.append(idCell, titleCell, resultCell);
+      body.append(row);
+    });
+  }
+
+  function renderAges() {
+    if (!base) return;
+    const elapsed = performance.now() - base.at;
+    const values = {};
+    ageRows.forEach((row) => {
+      const stored = base.ages[row.key];
+      if (typeof stored !== "number") {
+        values[row.key] = null;
+        setText(row.age, "—");
+        setTone(row.age, "muted");
+        return;
+      }
+      const age = stored + elapsed;
+      values[row.key] = age;
+      setText(row.age, formatAge(age));
+      setTone(row.age, toneForAge(age));
+    });
+    if (typeof values.data === "number") {
+      setText("age-tag", wordForAge(values.data));
+      setTone("age-tag", toneForAge(values.data));
+    } else {
+      setText("age-tag", "无时间戳");
+      setTone("age-tag", "muted");
+    }
+  }
+
+  function setPollText() {
+    if (busy) {
+      setText("poll-text", "刷新中…");
+      return;
+    }
+    if ($("poll").dataset.tone === "danger") {
+      setText("poll-text", "读取失败 · 重试中");
+      return;
+    }
+    setText("poll-text", Math.max(remaining, 1) + " 秒后刷新");
+  }
+
+  function hideError() {
+    $("error").hidden = true;
+    $("poll").dataset.tone = "ok";
+    setPollText();
+  }
+
+  function showError(code, message) {
+    $("error").hidden = false;
+    $("error-code").textContent = code || "UNKNOWN";
+    $("error-message").textContent = message || "状态快照暂不可用。";
+    $("poll").dataset.tone = "danger";
+    setText("poll-text", "读取失败 · 重试中");
+    setUnavailable();
+    base = null;
+    $("blocked-value").textContent = "未知（按受限）";
+    $("blocked-pill").dataset.tone = "warn";
+    $("blocked-strip-value").textContent = "未知";
+    $("blocked-strip-note").textContent = "快照不可用";
+    $("blocked-strip").dataset.tone = "warn";
+    $("recon-value").textContent = "未知";
+    $("recon-pill").dataset.tone = "muted";
+    $("recon-badge").textContent = "未知";
+    $("recon-badge").dataset.tone = "muted";
+    $("mode-value").textContent = "—";
+    $("cycle-id").textContent = "—";
+    $("decision-id").textContent = "—";
+    ageRows.forEach((row) => {
+      setText(row.age, "—");
+      setTone(row.age, "muted");
+      setText(row.at, "—");
+    });
+    setText("age-tag", "—");
+    setTone("age-tag", "muted");
+    $("skew").hidden = true;
+    $("reason-count").textContent = "—";
+    $("diff-count").textContent = "—";
+    $("alert-count").textContent = "—";
+    $("protection-tag").textContent = "—";
+    $("protection-tag").dataset.tone = "muted";
+    $("protection-text").textContent = "—";
+    renderList("reasons", [], "快照不可用，暂无冻结原因。");
+    renderList("differences", [], "快照不可用，暂无对账差异。");
+    renderList("alerts", [], "快照不可用，暂无告警。");
+    renderScenarios([]);
+    $("scenario-summary").textContent = "—";
+    $("scenario-summary").dataset.tone = "muted";
+    $("stamp").textContent = lastSuccess ? "上次成功 " + lastSuccess : "尚未成功读取";
+  }
+
+  function renderSnapshot(payload) {
+    const data = payload.data || {};
+    const ages = payload.ages || {};
+    base = { ages: ages, at: performance.now() };
+
+    setState(data.state);
+    setBlocked(data.blocked);
+    setReconciliation(data.reconciliation);
+    setText("mode-value", data.mode || "未提供");
+    setText("cycle-id", data.cycle_id || "—");
+    setText("decision-id", data.decision_id || "未产生");
+    $("cycle-id").title = data.cycle_id || "";
+    $("decision-id").title = data.decision_id || "";
+    setText("at-data", formatAbsolute(data.updated_ms));
+    setText("at-heartbeat", formatAbsolute(data.heartbeat_ms));
+    setText("at-market", formatAbsolute(data.market_ms));
+    $("skew").hidden = payload.clock_skew !== true;
+
+    const reasons = Array.isArray(data.reasons) ? data.reasons : [];
+    const differences = Array.isArray(data.differences) ? data.differences : [];
+    const alerts = Array.isArray(data.alerts) ? data.alerts : [];
+    setText("reason-count", reasons.length ? reasons.length + " 条" : "无");
+    setText("diff-count", differences.length ? differences.length + " 项" : "无");
+    setText("alert-count", alerts.length ? alerts.length + " 条" : "无");
+    renderList("reasons", reasons, "没有列出冻结原因。");
+    renderList("differences", differences, "没有列出对账差异。");
+    renderList("alerts", alerts, "没有列出告警。");
+
+    const protection = data.protection;
+    setText("protection-text", protection || "未提供保护字段。");
+    $("protection-text").style.color = protection ? "" : "var(--faint)";
+    setText("protection-tag", protection ? "已提供" : "未提供");
+    setTone("protection-tag", protection ? "ok" : "muted");
+
+    renderScenarios(data.scenario_results);
+    renderAges();
+    hideError();
+    lastSuccess = formatAbsolute(payload.generated_ms);
+    $("stamp").textContent = "最后成功 " + lastSuccess;
+  }
+
+  function resetCountdown() {
+    remaining = REFRESH_SECONDS;
+  }
+
+  async function refresh() {
+    if (busy) return;
+    busy = true;
+    document.body.classList.add("is-loading");
+    setPollText();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4000);
+    try {
+      const response = await fetch("/api/status", {
+        cache: "no-store",
+        headers: { "Accept": "application/json" },
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const payload = await response.json();
+      if (payload && payload.ok === true) {
+        renderSnapshot(payload);
+      } else {
+        const problem = payload && payload.error ? payload.error : {};
+        showError(problem.code || "unavailable", problem.message || "状态快照暂不可用。");
+      }
+    } catch (error) {
+      showError("network", "无法连接本地快照服务，页面会自动重试。");
+    } finally {
+      clearTimeout(timeout);
+      busy = false;
+      document.body.classList.remove("is-loading");
+      resetCountdown();
+      setPollText();
+    }
+  }
+
+  function tick() {
+    remaining -= 1;
+    if (remaining <= 0) {
+      resetCountdown();
+      refresh();
+    }
+    renderAges();
+    setPollText();
+  }
+
+  $("refresh").addEventListener("click", () => {
+    resetCountdown();
+    refresh();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refresh();
+  });
+
+  // 草案只在浏览器内试算，不参与状态判断或交易审批。
+  const riskFields = [
+    ["leverage_cap", "杠杆上限（倍）", "leverage"],
+    ["trade_pct", "单笔风险（%）", "percent"],
+    ["exposure_pct", "净敞口上限（占预算 %）", "exposure"],
+    ["warning_pct", "预警回撤（%）", "percent"],
+    ["reduce_pct", "强制减仓回撤（%）", "percent"],
+    ["halt_pct", "停止新增的回撤阈值（%）", "percent"],
+    ["recovery_pct", "恢复比例（%）", "reduced"],
+    ["observe_min", "恢复观察期（分钟）", "minutes"],
+    ["cooldown_min", "止损冷却期（分钟）", "minutes"]
+  ];
+
+  const riskExample = {
+    leverage_cap:"50", trade_pct:"0.25", exposure_pct:"15",
+    warning_pct:"1", reduce_pct:"2", halt_pct:"3",
+    recovery_pct:"50", observe_min:"180", cooldown_min:"120"
+  };
+
+  // 独立试算输入：不属于 9 项草案参数，只驱动 #risk-stress，不进入导出参数。
+  const SIM_MAX_LEVERAGE = 50;
+  const SIM_EQUITY_USDT = 5000;
+  const SIM_STEP_TEN_THOUSANDTHS = 47550n; // 每 0.01 张对应 4.755 USDT，以万分之一 USDT 计。
+  const simFields = [
+    ["margin_pct", "risk-margin-pct", "权益百分比", "percent"],
+    ["available", "risk-available", "可用保证金", "money"],
+    ["tier", "risk-tier", "档位", "tier"]
+  ];
+  const simDefaults = {margin_pct:"5", available:"5000", tier:"50"};
+  const simControls = new Map(simFields.map(([key, id]) => [key, $(id)]));
+
+  function evaluateDraft(raw) {
+    const values = {};
+    const errors = new Map();
+    let missing = 0;
+    for (const [key, label, kind] of riskFields) {
+      const text = raw[key].trim();
+      if (!text) { missing++; continue; }
+      const number = Number(text);
+      if (!/^\d+(?:\.\d{1,4})?$/.test(text) || number <= 0 ||
+          !Number.isSafeInteger(Math.round(number * 10000))) {
+        errors.set(key, label + "需填正数，最多四位小数");
+      } else if (kind === "minutes" && !Number.isSafeInteger(number)) {
+        errors.set(key, label + "需填整数分钟");
+      } else if (kind === "leverage" && (!Number.isInteger(number) || number < 1 || number > 50)) {
+        errors.set(key, "全仓试算杠杆须为 1 至 50 的整数");
+      } else if (kind === "percent" && number > 100) {
+        errors.set(key, label + "不能超过 100%");
+      } else if (kind === "reduced" && number >= 100) {
+        errors.set(key, "降额恢复比例必须小于 100%");
+      } else {
+        values[key] = number;
+      }
+    }
+    const {warning_pct, reduce_pct, halt_pct, trade_pct, leverage_cap, exposure_pct} = values;
+    if (warning_pct >= reduce_pct || reduce_pct >= halt_pct || warning_pct >= halt_pct) {
+      for (const key of ["warning_pct", "reduce_pct", "halt_pct"]) {
+        if (values[key]) errors.set(key, "回撤阈值须满足预警 < 强制减仓 < 最大回撤");
+      }
+    }
+    if (trade_pct > halt_pct) errors.set("trade_pct", "单笔风险超过最大回撤预算");
+    if (exposure_pct > Math.round(leverage_cap * 1000000) / 10000) {
+      errors.set("exposure_pct", "按全额预算作保证金，净敞口上限超过杠杆上限允许的名义金额");
+    }
+    return {values, errors, missing};
+  }
+
+  function evaluateSimulation(raw) {
+    const values = {};
+    const errors = new Map();
+    let missing = 0;
+    for (const [key, , label, kind] of simFields) {
+      const text = String(raw[key] === undefined ? "" : raw[key]).trim();
+      if (!text) { missing++; continue; }
+      const number = Number(text);
+      if (kind === "tier") {
+        if (!/^\d+$/.test(text) || !Number.isSafeInteger(number) || number < 1) {
+          errors.set(key, label + "须为不小于 1 的整数（可大于 50）");
+        } else {
+          values[key] = number;
+        }
+        continue;
+      }
+      if (!/^\d+(?:\.\d{1,4})?$/.test(text) || !Number.isFinite(number)) {
+        errors.set(key, label + "须填正数，最多四位小数");
+      } else if (kind === "percent" && (number <= 0 || number > 100)) {
+        errors.set(key, label + "须在 (0, 100] 之间");
+      } else if (kind === "money" && number <= 0) {
+        errors.set(key, label + "须大于 0 USDT");
+      } else {
+        values[key] = number;
+      }
+    }
+    return {values, errors, missing};
+  }
+
+  const controls = new Map();
+  for (const [key, title, kind] of riskFields) {
+    const label = document.createElement("label");
+    label.textContent = title;
+    const input = document.createElement("input");
+    input.id = "risk-" + key;
+    input.inputMode = kind === "minutes" ? "numeric" : "decimal";
+    input.placeholder = "待定";
+    input.autocomplete = "off";
+    input.maxLength = 16;
+    input.setAttribute("aria-describedby", "risk-errors");
+    controls.set(key, input);
+    label.append(input);
+    $("risk-fields").append(label);
+  }
+
+  function positionSteps(values, ratio) {
+    // 以十进制整数计算步数，避免浮点误差在临界值多给一档。
+    const scale = value => BigInt(Math.round(value * 10000));
+    const oneStep = 4755n; // 每 0.01 张对应 4.755 USDT，以千分之一 USDT 记。
+    const exposureSteps = 5000000n * scale(values.exposure_pct) / (1000000n * oneStep);
+    const riskSteps = 5000000n * scale(values.trade_pct) * scale(ratio) * 10000n /
+      (1000000n * 1000000n * oneStep * 214n);
+    return Number(riskSteps < exposureSteps ? riskSteps : exposureSteps);
+  }
+
+  function formatTenThousandths(units) {
+    const negative = units < 0n;
+    const text = (negative ? -units : units).toString().padStart(5, "0");
+    const whole = text.slice(0, -4);
+    let fraction = text.slice(-4).replace(/0+$/, "");
+    if (fraction.length < 2) fraction = fraction.padEnd(2, "0");
+    return (negative ? "-" : "") + whole + "." + fraction;
+  }
+
+  function money(value) {
+    return Number.isFinite(value)
+      ? value.toLocaleString("zh-CN", {minimumFractionDigits:2, maximumFractionDigits:8}) + " USDT"
+      : "待定";
+  }
+
+  function divideRounded(numerator, denominator) {
+    return (2n * numerator + denominator) / (2n * denominator);
+  }
+
+  function marginBudgetUnits(sim) {
+    // 5000 × 百分比 ÷ 100 = 50 × 百分比；统一换成万分之一 USDT 的整数。
+    const equityBudget = 50n * BigInt(Math.round(sim.margin_pct * 10000));
+    const available = BigInt(Math.round(sim.available * 10000));
+    return equityBudget < available ? equityBudget : available;
+  }
+
+  function stressLine(values, ratio, title, budget, cap, money) {
+    const steps = positionSteps(values, ratio);
+    if (steps <= 0) {
+      return {over: false, text: title + " · 不足一档，跳过开仓"};
+    }
+    const amount = steps * 4.755;
+    const notional = BigInt(steps) * SIM_STEP_TEN_THOUSANDTHS;
+    // 最低整数杠杆 = 名义 ÷ 预算向上取整；不截断名义，也不改仓位。
+    const leverage = (notional + budget - 1n) / budget;
+    const lines = [
+      title + " · " + (steps / 100).toFixed(2) + " 张，名义 " + money(amount),
+      "价格不利变动 2% / 3% / 5% 时，估算亏损 "
+        + [0.0214, 0.0314, 0.0514].map(rate => money(amount * rate)).join(" / ")
+    ];
+    if (leverage > BigInt(cap)) {
+      lines.push("动态杠杆 · 所需最低整数杠杆 " + leverage.toString()
+        + " 倍，超过上限 " + cap + " 倍，禁止模拟开仓");
+      return {over: true, text: lines.join("\n")};
+    }
+    lines.push("动态杠杆 · 最低整数杠杆 " + leverage.toString() + " 倍，初始保证金 "
+      + formatTenThousandths(divideRounded(notional, leverage)) + " USDT");
+    return {over: false, text: lines.join("\n")};
+  }
+
+  function previewStress(values, sim, money) {
+    const budget = marginBudgetUnits(sim);
+    const cap = Math.min(SIM_MAX_LEVERAGE, values.leverage_cap, sim.tier);
+    const regular = stressLine(values, 100, "常规", budget, cap, money);
+    const recovery = stressLine(values, values.recovery_pct, "恢复", budget, cap, money);
+    const over = regular.over || recovery.over;
+    const lines = [
+      "初始保证金预算 = min(5,000 × " + sim.margin_pct + "% , 可用 " + sim.available + ") = "
+        + formatTenThousandths(budget) + " USDT",
+      "最低整数杠杆 = 名义 ÷ 预算，精确向上取整；初始保证金 = 名义 ÷ 杠杆，不截断仓位、不改仓位",
+      "上限 = min(50, 杠杆输入 " + values.leverage_cap + ", 档位 " + sim.tier + ") = " + cap + " 倍",
+      "",
+      regular.text,
+      "",
+      recovery.text,
+      "",
+      over ? "所需杠杆超过上限：禁止模拟开仓，导出保持禁用。"
+        : "所需杠杆未超上限：可在本页继续试算；本页不发单、不改仓位。",
+      "状态限制：仅当看板状态允许新增、未冻结且对账匹配时才可讨论开仓；本页为离线静态试算，不校验也不改变实时状态。",
+      "估算不保证实际安全：未计资金费、档位变化、强平、滑点与流动性，全仓共享保证金，实际亏损可能超过估算。"
+    ];
+    return {over: over, message: over
+      ? "所需最低整数杠杆超过上限 " + cap + " 倍，禁止模拟开仓，导出已禁用"
+      : "", text: lines.join("\n")};
+  }
+
+  function previewDraft() {
+    const raw = Object.fromEntries(Array.from(controls, ([k, field]) => [k, field.value]));
+    const {values, errors, missing} = evaluateDraft(raw);
+    const simRaw = Object.fromEntries(Array.from(simControls, ([k, field]) => [k, field.value]));
+    const sim = evaluateSimulation(simRaw);
+    const ready = missing === 0 && errors.size === 0 && sim.missing === 0 && sim.errors.size === 0;
+    $("risk-example").disabled = Object.values(raw).some(text => text.trim());
+    for (const [key, input] of controls) input.setAttribute("aria-invalid", String(errors.has(key)));
+    for (const [key, input] of simControls) input.setAttribute("aria-invalid", String(sim.errors.has(key)));
+    $("risk-sim-errors").textContent = [...new Set(sim.errors.values())].join("\n");
+    const budget = SIM_EQUITY_USDT;
+    const single = budget * values.trade_pct / 100;
+    $("risk-preview").textContent = errors.size ? "修正标红项后重新试算" :
+      "单笔风险 " + money(single) + "　降额后 " + money(single * values.recovery_pct / 100)
+      + "　高点为 5,000 时的停开跌幅 " + money(budget * values.halt_pct / 100)
+      + "　净敞口上限 " + money(budget * values.exposure_pct / 100);
+    $("risk-highwater").textContent = values.halt_pct && !errors.has("halt_pct")
+      ? "按输入的 " + values.halt_pct + "% 阈值，高点 5,200 USDT 时，净权益降至 "
+        + money(5200 * (1 - values.halt_pct / 100)) + " 即触及停止新增线。该阈值不能保证损失封顶。"
+      : "填写回撤阈值后可查看示例停开线。";
+    const stress = ready ? previewStress(values, sim.values, money) : null;
+    const errorLines = [...new Set(errors.values())];
+    if (stress && stress.over) errorLines.push(stress.message);
+    $("risk-errors").textContent = errorLines.join("\n");
+    $("risk-count").textContent = missing + " 项待填 · "
+      + (errors.size + (stress && stress.over ? 1 : 0)) + " 项需修正";
+    $("risk-stress").hidden = !stress;
+    $("risk-stress").textContent = stress ? stress.text : "";
+    $("risk-save").disabled = !ready || Boolean(stress && stress.over);
+    if (!ready || (stress && stress.over)) return null;
+    return {version:"4.2", mode:"offline_draft", approved:false, trading_enabled:false,
+      reference_budget_usdt:budget, margin_mode:"cross",
+      leverage_policy:{method:"minimum_margin_fit",
+        margin_budget_pct:simRaw.margin_pct.trim(), available_usdt:simRaw.available.trim(),
+        tier_cap:simRaw.tier.trim(), simulation_only:true},
+      parameters:Object.fromEntries(riskFields.map(([k]) => [k,raw[k].trim()]))};
+  }
+
+  $("risk-fields").addEventListener("input", previewDraft);
+  for (const input of simControls.values()) input.addEventListener("input", previewDraft);
+  $("risk-example").addEventListener("click", () => {
+    for (const [key, input] of controls) input.value = riskExample[key];
+    previewDraft();
+  });
+  $("risk-clear").addEventListener("click", () => {
+    for (const input of controls.values()) input.value = "";
+    for (const [key, input] of simControls) input.value = simDefaults[key];
+    previewDraft();
+  });
+  $("risk-save").addEventListener("click", () => {
+    const draft = previewDraft();
+    if (!draft) return;
+    const link = document.createElement("a");
+    link.download = "V4.2-risk-draft.json";
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(draft, null, 2)], {type:"application/json"}));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+  previewDraft();
+  setInterval(tick, 1000);
+  refresh();
+})();
+</script>
+</body>
+</html>

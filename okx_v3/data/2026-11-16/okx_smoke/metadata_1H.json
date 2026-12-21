@@ -1,0 +1,75 @@
+{
+  "source": "OKX V5 public API",
+  "candles_endpoint": "/api/v5/market/history-candles",
+  "funding_endpoint": "/api/v5/public/funding-rate-history",
+  "bar": "1H",
+  "interval_ms": 3600000,
+  "window_start_inclusive_utc": "2026-11-13T00:02:48.133000+00:00",
+  "window_end_exclusive_utc": "2026-11-16T00:02:48.133000+00:00",
+  "fetched_at_utc": "2026-11-16T00:02:51.316420+00:00",
+  "candle_timestamp_semantics": "UTC millisecond candle open time",
+  "candle_volume_semantics": "OKX vol field; contracts for derivatives",
+  "funding_stats": {
+    "BTC-USDT-SWAP": {
+      "rows": 9,
+      "first_funding_time": 1794556800000,
+      "last_funding_time": 1794787200000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "ETH-USDT-SWAP": {
+      "rows": 9,
+      "first_funding_time": 1794556800000,
+      "last_funding_time": 1794787200000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "SOL-USDT-SWAP": {
+      "rows": 9,
+      "first_funding_time": 1794556800000,
+      "last_funding_time": 1794787200000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "XRP-USDT-SWAP": {
+      "rows": 9,
+      "first_funding_time": 1794556800000,
+      "last_funding_time": 1794787200000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    },
+    "DOGE-USDT-SWAP": {
+      "rows": 9,
+      "first_funding_time": 1794556800000,
+      "last_funding_time": 1794787200000,
+      "coverage_note": "raw settlement records only; do not treat absent coverage as zero"
+    }
+  },
+  "instruments": {
+    "BTC-USDT-SWAP": {
+      "rows": 71,
+      "first_ts": 1794531600000,
+      "last_ts": 1794783600000
+    },
+    "ETH-USDT-SWAP": {
+      "rows": 71,
+      "first_ts": 1794531600000,
+      "last_ts": 1794783600000
+    },
+    "SOL-USDT-SWAP": {
+      "rows": 71,
+      "first_ts": 1794531600000,
+      "last_ts": 1794783600000
+    },
+    "XRP-USDT-SWAP": {
+      "rows": 71,
+      "first_ts": 1794531600000,
+      "last_ts": 1794783600000
+    },
+    "DOGE-USDT-SWAP": {
+      "rows": 71,
+      "first_ts": 1794531600000,
+      "last_ts": 1794783600000
+    }
+  },
+  "aligned_timestamps": 71,
+  "aligned_start_utc": "2026-11-13T01:00:00+00:00",
+  "aligned_end_utc": "2026-11-15T23:00:00+00:00",
+  "alignment_policy": "strict continuous series; exact common timestamp intersection; no fill"
+}

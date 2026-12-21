@@ -1,0 +1,447 @@
+{
+  "method": "fixed EMA 12/48 unless overridden; signal at close, fill next open; full-fill assumption",
+  "data_source": "OKX V5 public API",
+  "manifest_fetched_at_utc": "2026-11-16T17:16:51.376308+00:00",
+  "instruments": [
+    "QQQ-USDT-SWAP",
+    "SPY-USDT-SWAP",
+    "SNDK-USDT-SWAP",
+    "AAPL-USDT-SWAP",
+    "AMD-USDT-SWAP",
+    "NVDA-USDT-SWAP",
+    "INTC-USDT-SWAP",
+    "XAU-USDT-SWAP",
+    "CL-USDT-SWAP",
+    "BTC-USDT-SWAP",
+    "ETH-USDT-SWAP",
+    "SOL-USDT-SWAP",
+    "XRP-USDT-SWAP"
+  ],
+  "coverage": {
+    "QQQ-USDT-SWAP": {
+      "funding_events": 270,
+      "funding_covered_bars": 2153
+    },
+    "SPY-USDT-SWAP": {
+      "funding_events": 270,
+      "funding_covered_bars": 2153
+    },
+    "SNDK-USDT-SWAP": {
+      "funding_events": 270,
+      "funding_covered_bars": 2153
+    },
+    "AAPL-USDT-SWAP": {
+      "funding_events": 270,
+      "funding_covered_bars": 2153
+    },
+    "AMD-USDT-SWAP": {
+      "funding_events": 270,
+      "funding_covered_bars": 2153
+    },
+    "NVDA-USDT-SWAP": {
+      "funding_events": 270,
+      "funding_covered_bars": 2153
+    },
+    "INTC-USDT-SWAP": {
+      "funding_events": 270,
+      "funding_covered_bars": 2153
+    },
+    "XAU-USDT-SWAP": {
+      "funding_events": 270,
+      "funding_covered_bars": 2153
+    },
+    "CL-USDT-SWAP": {
+      "funding_events": 540,
+      "funding_covered_bars": 2157
+    },
+    "BTC-USDT-SWAP": {
+      "funding_events": 270,
+      "funding_covered_bars": 2153
+    },
+    "ETH-USDT-SWAP": {
+      "funding_events": 270,
+      "funding_covered_bars": 2153
+    },
+    "SOL-USDT-SWAP": {
+      "funding_events": 270,
+      "funding_covered_bars": 2153
+    },
+    "XRP-USDT-SWAP": {
+      "funding_events": 270,
+      "funding_covered_bars": 2153
+    }
+  },
+  "fees_per_side": 0.0005,
+  "slippage_per_side": 0.0002,
+  "actual_funding_used": true,
+  "btc_ahr999_gate": {
+    "source": "BTC-USDT spot 1H resampled to complete UTC days",
+    "history_sha256": "1748616d2c4f996f9db450cd6fe9ef06a8997e8be983ca3a05f1b275a70ceef8",
+    "long_veto_bars": 0,
+    "short_veto_bars": 306,
+    "rule": "Ahr999 > 1.2 vetoes BTC longs; Ahr999 < 0.45 vetoes BTC shorts. Anti-Ahr999 is its reciprocal."
+  },
+  "funding_interval_hours_verified_in_file": {
+    "QQQ-USDT-SWAP": 8,
+    "SPY-USDT-SWAP": 8,
+    "SNDK-USDT-SWAP": 8,
+    "AAPL-USDT-SWAP": 8,
+    "AMD-USDT-SWAP": 8,
+    "NVDA-USDT-SWAP": 8,
+    "INTC-USDT-SWAP": 8,
+    "XAU-USDT-SWAP": 8,
+    "CL-USDT-SWAP": 4,
+    "BTC-USDT-SWAP": 8,
+    "ETH-USDT-SWAP": 8,
+    "SOL-USDT-SWAP": 8,
+    "XRP-USDT-SWAP": 8
+  },
+  "allocation": "half Kelly estimated on training net returns; 0.25 shrink; 2% hypothetical stop sizing cap; 1x leverage",
+  "weights_frozen_at_holdout": {
+    "QQQ-USDT-SWAP": {
+      "weight": 0.0,
+      "half_kelly_fraction": 0.0,
+      "reason": "non_positive_edge",
+      "leverage_cap": 1
+    },
+    "SPY-USDT-SWAP": {
+      "weight": 0.0,
+      "half_kelly_fraction": 0.0,
+      "reason": "non_positive_edge",
+      "leverage_cap": 1
+    },
+    "SNDK-USDT-SWAP": {
+      "weight": 0.0,
+      "half_kelly_fraction": 0.0,
+      "reason": "non_positive_edge",
+      "leverage_cap": 1
+    },
+    "AAPL-USDT-SWAP": {
+      "weight": 0.0,
+      "half_kelly_fraction": 0.0,
+      "reason": "non_positive_edge",
+      "leverage_cap": 1
+    },
+    "AMD-USDT-SWAP": {
+      "weight": 0.11682242990654207,
+      "half_kelly_fraction": 0.3,
+      "reason": "ok",
+      "leverage_cap": 1
+    },
+    "NVDA-USDT-SWAP": {
+      "weight": 0.11682242990654207,
+      "half_kelly_fraction": 0.2600505500759514,
+      "reason": "ok",
+      "leverage_cap": 1
+    },
+    "INTC-USDT-SWAP": {
+      "weight": 0.11682242990654207,
+      "half_kelly_fraction": 0.3,
+      "reason": "ok",
+      "leverage_cap": 1
+    },
+    "XAU-USDT-SWAP": {
+      "weight": 0.0,
+      "half_kelly_fraction": 0.0,
+      "reason": "non_positive_edge",
+      "leverage_cap": 1
+    },
+    "CL-USDT-SWAP": {
+      "weight": 0.0,
+      "half_kelly_fraction": 0.0,
+      "reason": "non_positive_edge",
+      "leverage_cap": 1
+    },
+    "BTC-USDT-SWAP": {
+      "weight": 0.11682242990654207,
+      "half_kelly_fraction": 0.18727768112779522,
+      "reason": "ok",
+      "leverage_cap": 1
+    },
+    "ETH-USDT-SWAP": {
+      "weight": 0.0,
+      "half_kelly_fraction": 0.0,
+      "reason": "non_positive_edge",
+      "leverage_cap": 1
+    },
+    "SOL-USDT-SWAP": {
+      "weight": 0.0,
+      "half_kelly_fraction": 0.0,
+      "reason": "non_positive_edge",
+      "leverage_cap": 1
+    },
+    "XRP-USDT-SWAP": {
+      "weight": 0.0,
+      "half_kelly_fraction": 0.0,
+      "reason": "non_positive_edge",
+      "leverage_cap": 1
+    }
+  },
+  "max_observed_gross_exposure": 0.4672897196261683,
+  "total_notional_turnover_per_initial_equity": 45.44392523364486,
+  "execution_cost_sum_per_initial_equity": 0.03181074766355141,
+  "signed_funding_cost_sum_per_initial_equity": -0.0021090132296133412,
+  "per_instrument_full_window_unweighted": {
+    "QQQ-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": -0.03411001195428576,
+      "annualized_return": -0.13169047357234975,
+      "annualized_sharpe": -0.5528679973224822,
+      "annualized_sortino": -0.8165846443781798,
+      "annualized_volatility": 0.21405528331755605,
+      "max_drawdown": -0.09055986681664574,
+      "calmar_ratio": -1.4541813962577939,
+      "profit_factor_per_bar": 0.9803467153362944,
+      "worst_bar_return": -0.015661258124419694,
+      "best_bar_return": 0.02710102083909771,
+      "win_rate": 0.48118903855085926
+    },
+    "SPY-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": -0.16573950939109694,
+      "annualized_return": -0.5215937093525924,
+      "annualized_sharpe": -5.518893349415029,
+      "annualized_sortino": -6.944454556192791,
+      "annualized_volatility": 0.13200798453248846,
+      "max_drawdown": -0.16573950939109694,
+      "calmar_ratio": -3.147069224887008,
+      "profit_factor_per_bar": 0.8183648041738609,
+      "worst_bar_return": -0.017142353928404564,
+      "best_bar_return": 0.008523033768475519,
+      "win_rate": 0.47840222944728283
+    },
+    "SNDK-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": 0.4900579616775824,
+      "annualized_return": 4.066626127656786,
+      "annualized_sharpe": 2.3649510868799672,
+      "annualized_sortino": 3.5902440298320717,
+      "annualized_volatility": 0.8319049551847064,
+      "max_drawdown": -0.23591750058242833,
+      "calmar_ratio": 17.237492418397032,
+      "profit_factor_per_bar": 1.0941282042745424,
+      "worst_bar_return": -0.08088338643604913,
+      "best_bar_return": 0.07363101990306287,
+      "win_rate": 0.4849047840222945
+    },
+    "AAPL-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": -0.177891541674719,
+      "annualized_return": -0.5493196907801846,
+      "annualized_sharpe": -2.9874922615001442,
+      "annualized_sortino": -4.224028788996212,
+      "annualized_volatility": 0.25584028598662,
+      "max_drawdown": -0.2011229494792116,
+      "calmar_ratio": -2.731263101513749,
+      "profit_factor_per_bar": 0.884996902989804,
+      "worst_bar_return": -0.02003810928760208,
+      "best_bar_return": 0.03622121444136872,
+      "win_rate": 0.46493265211333024
+    },
+    "AMD-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": 0.2259374265795524,
+      "annualized_return": 1.2906283983482303,
+      "annualized_sharpe": 1.566854905830469,
+      "annualized_sortino": 2.3213191623499654,
+      "annualized_volatility": 0.6732527727599005,
+      "max_drawdown": -0.22807979387536026,
+      "calmar_ratio": 5.658670487283611,
+      "profit_factor_per_bar": 1.0625807231948285,
+      "worst_bar_return": -0.07865006390961948,
+      "best_bar_return": 0.07982404810427979,
+      "win_rate": 0.49605202043660007
+    },
+    "NVDA-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": -0.04170043163426573,
+      "annualized_return": -0.159120925458475,
+      "annualized_sharpe": -0.17041584742744526,
+      "annualized_sortino": -0.24405807996639156,
+      "annualized_volatility": 0.442645668135153,
+      "max_drawdown": -0.16754621550657023,
+      "calmar_ratio": -0.9497136355922953,
+      "profit_factor_per_bar": 0.9933009364203154,
+      "worst_bar_return": -0.042386985454331325,
+      "best_bar_return": 0.052428681572860514,
+      "win_rate": 0.4816535067347887
+    },
+    "INTC-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": 0.5918940015522687,
+      "annualized_return": 5.630349539771958,
+      "annualized_sharpe": 2.8728253937576858,
+      "annualized_sortino": 4.826105484673295,
+      "annualized_volatility": 0.7556046119418545,
+      "max_drawdown": -0.23251160068663157,
+      "calmar_ratio": 24.21534892515012,
+      "profit_factor_per_bar": 1.1150369025379652,
+      "worst_bar_return": -0.04276729559748427,
+      "best_bar_return": 0.16921409214092142,
+      "win_rate": 0.47654435671156525
+    },
+    "XAU-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": -0.020599713581495482,
+      "annualized_return": -0.08120314265387085,
+      "annualized_sharpe": -0.28302462196279077,
+      "annualized_sortino": -0.3992344627629634,
+      "annualized_volatility": 0.21645800996048245,
+      "max_drawdown": -0.16942381086635971,
+      "calmar_ratio": -0.4792900256382694,
+      "profit_factor_per_bar": 0.990390673550158,
+      "worst_bar_return": -0.02196015571330423,
+      "best_bar_return": 0.011661511940374236,
+      "win_rate": 0.47004180213655367
+    },
+    "CL-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": -0.12101008696100257,
+      "annualized_return": -0.40832264837538035,
+      "annualized_sharpe": -0.9654635559651334,
+      "annualized_sortino": -1.3727332137746444,
+      "annualized_volatility": 0.442339597423595,
+      "max_drawdown": -0.30742722937802947,
+      "calmar_ratio": -1.3281928513667354,
+      "profit_factor_per_bar": 0.9685600660671747,
+      "worst_bar_return": -0.02600202604920414,
+      "best_bar_return": 0.03905826190734518,
+      "win_rate": 0.47004180213655367
+    },
+    "BTC-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": -0.21900112838911978,
+      "annualized_return": -0.6342180456794207,
+      "annualized_sharpe": -2.801350038407547,
+      "annualized_sortino": -3.8956582157402293,
+      "annualized_volatility": 0.3385544040264057,
+      "max_drawdown": -0.3137400499566064,
+      "calmar_ratio": -2.0214762054354867,
+      "profit_factor_per_bar": 0.9030601517787192,
+      "worst_bar_return": -0.029226250800013853,
+      "best_bar_return": 0.038957685971642064,
+      "win_rate": 0.4073385973060845
+    },
+    "ETH-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": -0.21036209927558047,
+      "annualized_return": -0.6174739567302352,
+      "annualized_sharpe": -1.6465939716463667,
+      "annualized_sortino": -2.3679494155433725,
+      "annualized_volatility": 0.5059660780038564,
+      "max_drawdown": -0.4049572025746512,
+      "calmar_ratio": -1.5247881820706917,
+      "profit_factor_per_bar": 0.944624380847505,
+      "worst_bar_return": -0.0488952607785782,
+      "best_bar_return": 0.04735078625811262,
+      "win_rate": 0.46864839758476545
+    },
+    "SOL-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": 0.012419579104963718,
+      "annualized_return": 0.05150327952755318,
+      "annualized_sharpe": 0.385961168582402,
+      "annualized_sortino": 0.5518955543850871,
+      "annualized_volatility": 0.606320739672063,
+      "max_drawdown": -0.31901823322344347,
+      "calmar_ratio": 0.16144305924821475,
+      "profit_factor_per_bar": 1.0125131961346225,
+      "worst_bar_return": -0.05149771285229465,
+      "best_bar_return": 0.036684374060338754,
+      "win_rate": 0.4853692522062239
+    },
+    "XRP-USDT-SWAP": {
+      "observations": 2153,
+      "total_return": -0.032614481051004285,
+      "annualized_return": -0.1262072744977839,
+      "annualized_sharpe": 0.16477584670594025,
+      "annualized_sortino": 0.23662905906929255,
+      "annualized_volatility": 0.7097097341948505,
+      "max_drawdown": -0.4394288848626866,
+      "calmar_ratio": -0.28720750693760455,
+      "profit_factor_per_bar": 1.0056798609478323,
+      "worst_bar_return": -0.08063545553014795,
+      "best_bar_return": 0.06485005328056026,
+      "win_rate": 0.47050627032048303
+    }
+  },
+  "train": {
+    "observations": 1291,
+    "total_return": 0.03622585866163752,
+    "annualized_return": 0.27310739943386486,
+    "annualized_sharpe": 1.9559131083242323,
+    "annualized_sortino": 3.063305734351394,
+    "annualized_volatility": 0.12760889206973414,
+    "max_drawdown": -0.05030601559144998,
+    "calmar_ratio": 5.428921297441856,
+    "profit_factor_per_bar": 1.0728817813697313,
+    "worst_bar_return": -0.00901914922019709,
+    "best_bar_return": 0.009744978834444034,
+    "win_rate": 0.47172734314484893
+  },
+  "holdout": {
+    "observations": 862,
+    "total_return": 0.024564564488544605,
+    "annualized_return": 0.2796907701664484,
+    "annualized_sharpe": 1.2791040679095993,
+    "annualized_sortino": 1.8599643433024717,
+    "annualized_volatility": 0.2100170606809376,
+    "max_drawdown": -0.04439248644230487,
+    "calmar_ratio": 6.300407852350222,
+    "profit_factor_per_bar": 1.0455585394206315,
+    "worst_bar_return": -0.015223730075273192,
+    "best_bar_return": 0.017208936195695444,
+    "win_rate": 0.5185614849187935
+  },
+  "holdout_double_execution_cost": {
+    "observations": 862,
+    "total_return": 0.010155743381397464,
+    "annualized_return": 0.10814373952179102,
+    "annualized_sharpe": 0.5923456951635545,
+    "annualized_sortino": 0.8549787618958756,
+    "annualized_volatility": 0.2107958689699415,
+    "max_drawdown": -0.04907772430644097,
+    "calmar_ratio": 2.2035198463266603,
+    "profit_factor_per_bar": 1.0208084229043863,
+    "worst_bar_return": -0.01555083287901151,
+    "best_bar_return": 0.017208936195695444,
+    "win_rate": 0.5162412993039444
+  },
+  "holdout_remove_one_asset_total_return": {
+    "QQQ-USDT-SWAP": 0.024564564488544605,
+    "SPY-USDT-SWAP": 0.024564564488544605,
+    "SNDK-USDT-SWAP": 0.024564564488544605,
+    "AAPL-USDT-SWAP": 0.024564564488544605,
+    "AMD-USDT-SWAP": 0.010114930965166025,
+    "NVDA-USDT-SWAP": 0.030824581850312338,
+    "INTC-USDT-SWAP": -0.021659357929255774,
+    "XAU-USDT-SWAP": 0.024564564488544605,
+    "CL-USDT-SWAP": 0.024564564488544605,
+    "BTC-USDT-SWAP": 0.05650212238559482,
+    "ETH-USDT-SWAP": 0.024564564488544605,
+    "SOL-USDT-SWAP": 0.024564564488544605,
+    "XRP-USDT-SWAP": 0.024564564488544605
+  },
+  "holdout_uncertainty": {
+    "status": "descriptive_only",
+    "daily_observations": 37,
+    "block_days": 7,
+    "bootstrap_draws": 2000,
+    "mean_daily_return_ci95": [
+      -0.0016046502619249652,
+      0.0033432834717464833
+    ],
+    "bootstrap_fraction_mean_positive": 0.719,
+    "interpretation": "Conditional uncertainty for this fixed historical sample; not live-system success probability. Selection and regime uncertainty are not covered."
+  },
+  "evidence_checks": {
+    "holdout_mean_daily_return_ci_lower_above_zero": false,
+    "double_execution_cost_holdout_positive": true,
+    "every_remove_one_asset_holdout_positive": false
+  },
+  "research_evidence_status": "insufficient",
+  "first_common_bar_utc": "2026-08-19T00:00:00+00:00",
+  "last_common_bar_utc": "2026-11-16T16:00:00+00:00",
+  "holdout_start_utc": "2026-10-11T19:00:00+00:00",
+  "confidence_assessment": "Unvalidated for live trading: one historical holdout, fixed universe, no trial-count correction, execution/impact/liquidation not modeled. No defensible single system confidence percentage."
+}

@@ -1,0 +1,1577 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:btc-pme:pme.v1",
+  "title": "BTC PME v1",
+  "description": "Offline BTC spot and USDT-linear perpetual. Python contracts add temporal, financial and cross-field checks.",
+  "$ref": "#/$defs/Scenario",
+  "$defs": {
+    "AccountSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_id": {
+          "type": "string"
+        },
+        "event_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC source fact or exchange event time"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "First UTC instant the consumer can know this record; must be <= decision_at"
+        },
+        "equity": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT"
+        },
+        "cash": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT balance in the cash spot partition"
+        },
+        "collateral": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT balance owned by the perpetual partition before unrealized PnL"
+        },
+        "used_margin": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT"
+        },
+        "available_margin": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT"
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Position"
+          },
+          "default": []
+        },
+        "pending_orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PendingOrder"
+          },
+          "default": []
+        },
+        "reconciled": {
+          "type": "boolean",
+          "default": true
+        },
+        "mode": {
+          "$ref": "#/$defs/Mode",
+          "default": "NORMAL"
+        },
+        "reconciliation_differences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "event_at",
+        "available_at",
+        "equity",
+        "cash",
+        "collateral",
+        "used_margin",
+        "available_margin"
+      ],
+      "description": "ledger; positions, cash, margin and open orders"
+    },
+    "BacktestResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "const": "pme.v1"
+        },
+        "input_fingerprint": {
+          "type": "string"
+        },
+        "code_fingerprint": {
+          "type": "string"
+        },
+        "config_fingerprint": {
+          "type": "string"
+        },
+        "plans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanResult"
+          }
+        },
+        "approvals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RiskDecision"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/OrderUpdate"
+              },
+              {
+                "$ref": "#/$defs/FillEvent"
+              },
+              {
+                "$ref": "#/$defs/FundingEvent"
+              },
+              {
+                "$ref": "#/$defs/LiquidationEvent"
+              }
+            ]
+          }
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PortfolioState"
+          }
+        },
+        "decision_inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DecisionInput"
+          },
+          "description": "Frozen inputs in the same order as plans"
+        },
+        "max_drawdown": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "max_gross_exposure": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "max_abs_net_exposure": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "total_fees": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "total_funding": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "reconciliation_results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AccountSnapshot"
+          },
+          "default": []
+        }
+      },
+      "required": [
+        "version",
+        "input_fingerprint",
+        "code_fingerprint",
+        "config_fingerprint",
+        "plans",
+        "approvals",
+        "events",
+        "states"
+      ],
+      "description": "replay driver; inputs and outputs are versioned"
+    },
+    "DecisionInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decision_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC decision clock; never precedes the availability of selected input"
+        },
+        "config": {
+          "$ref": "#/$defs/RiskConfig"
+        },
+        "instruments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InstrumentSpec"
+          }
+        },
+        "markets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MarketSnapshot"
+          }
+        },
+        "signal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrategySignal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "account": {
+          "$ref": "#/$defs/AccountSnapshot"
+        },
+        "risk": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RiskSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "forecast": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ForecastBundle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "decision_at",
+        "config",
+        "instruments",
+        "markets",
+        "signal",
+        "account"
+      ],
+      "description": "as-of replay adapter; immutable decision snapshot"
+    },
+    "Direction": {
+      "type": "string",
+      "enum": [
+        "long",
+        "short",
+        "flat"
+      ]
+    },
+    "FillEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "order_intent_id": {
+          "type": "string"
+        },
+        "decision_id": {
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "side": {
+          "$ref": "#/$defs/Side"
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Native quantity, BTC for spot and contracts for perpetual"
+        },
+        "price": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT/BTC"
+        },
+        "fee": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT"
+        },
+        "event_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC source fact or exchange event time"
+        },
+        "booked_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC time execution or settlement is recorded by the ledger"
+        },
+        "fee_currency": {
+          "type": "string",
+          "default": "USDT"
+        }
+      },
+      "required": [
+        "event_id",
+        "order_intent_id",
+        "decision_id",
+        "product",
+        "side",
+        "quantity",
+        "price",
+        "fee",
+        "event_at",
+        "booked_at"
+      ],
+      "description": "simulated execution; actual fill and explicit fee"
+    },
+    "ForecastBundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_version": {
+          "type": "string"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "First UTC instant the consumer can know this record; must be <= decision_at"
+        },
+        "horizon_seconds": {
+          "type": "integer"
+        },
+        "expected_return": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "estimation_error": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        }
+      },
+      "required": [
+        "model_version",
+        "available_at",
+        "horizon_seconds",
+        "expected_return",
+        "estimation_error"
+      ],
+      "description": "research; optional forecast supplied to PME"
+    },
+    "FundingEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "effective_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC time a rule, funding settlement or liquidation takes economic effect"
+        },
+        "booked_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC time execution or settlement is recorded by the ledger"
+        },
+        "mark": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT/BTC"
+        },
+        "rate": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Rates and ratios are fractions; e.g. 0.01 is 1 percent"
+        },
+        "product": {
+          "$ref": "#/$defs/Product",
+          "default": "BTCUSDT-PERP"
+        }
+      },
+      "required": [
+        "event_id",
+        "effective_at",
+        "booked_at",
+        "mark",
+        "rate"
+      ],
+      "description": "settlement input; binding position at effective_at"
+    },
+    "InstrumentSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "rule_version": {
+          "type": "string"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "First UTC instant the consumer can know this record; must be <= decision_at"
+        },
+        "effective_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC time a rule, funding settlement or liquidation takes economic effect"
+        },
+        "contract_multiplier": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "BTC represented by one native quantity unit; 1 for spot"
+        },
+        "price_tick": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT/BTC"
+        },
+        "quantity_step": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "BTC for spot; contracts for perpetual"
+        },
+        "min_notional": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT"
+        },
+        "margin_mode": {
+          "type": "string"
+        },
+        "margin_tiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MarginTier"
+          },
+          "default": []
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exclusive UTC end of eligibility",
+          "default": null
+        }
+      },
+      "required": [
+        "product",
+        "rule_version",
+        "available_at",
+        "effective_at",
+        "contract_multiplier",
+        "price_tick",
+        "quantity_step",
+        "min_notional",
+        "margin_mode"
+      ],
+      "description": "data; historical contract rules"
+    },
+    "LiquidationEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "effective_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC time a rule, funding settlement or liquidation takes economic effect"
+        },
+        "booked_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC time execution or settlement is recorded by the ledger"
+        },
+        "mark": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "USDT/BTC"
+        },
+        "status": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Native quantity, BTC for spot and contracts for perpetual"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "fee": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT",
+          "default": "0"
+        },
+        "product": {
+          "$ref": "#/$defs/Product",
+          "default": "BTCUSDT-PERP"
+        },
+        "position_equity": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT; null when unavailable"
+        },
+        "maintenance_margin": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT; null when unavailable"
+        }
+      },
+      "required": [
+        "event_id",
+        "effective_at",
+        "booked_at",
+        "mark",
+        "status",
+        "quantity",
+        "reason"
+      ],
+      "description": "isolated-margin simulation; may be unverifiable"
+    },
+    "MarginTier": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_notional": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT"
+        },
+        "max_leverage": {
+          "type": "integer"
+        },
+        "maintenance_rate": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Rates and ratios are fractions; e.g. 0.01 is 1 percent"
+        }
+      },
+      "required": [
+        "max_notional",
+        "max_leverage",
+        "maintenance_rate"
+      ]
+    },
+    "MarketSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_id": {
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "event_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC source fact or exchange event time"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "First UTC instant the consumer can know this record; must be <= decision_at"
+        },
+        "bid": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "USDT/BTC"
+        },
+        "ask": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "USDT/BTC"
+        },
+        "mark": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "USDT/BTC"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "USDT/BTC"
+        },
+        "liquidity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native quantity available at this synthetic event, null if unknown"
+        },
+        "quality": {
+          "type": "string",
+          "default": "verified"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tradable": {
+          "type": "boolean",
+          "default": true
+        },
+        "last": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "USDT/BTC",
+          "default": null
+        },
+        "availability_source": {
+          "type": "string",
+          "description": "observed or the named conservative estimation method",
+          "default": "observed"
+        },
+        "availability_delay_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Configured estimation delay when availability is estimated",
+          "default": null
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "product",
+        "event_at",
+        "available_at",
+        "bid",
+        "ask",
+        "mark",
+        "index",
+        "liquidity"
+      ],
+      "description": "data; quotes, valuation and matchable event liquidity"
+    },
+    "Mode": {
+      "type": "string",
+      "enum": [
+        "NORMAL",
+        "REDUCE_ONLY",
+        "HALT",
+        "RECOVERY"
+      ]
+    },
+    "OrderIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decision_id": {
+          "type": "string"
+        },
+        "order_intent_id": {
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "side": {
+          "$ref": "#/$defs/Side"
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Native quantity, BTC for spot and contracts for perpetual"
+        },
+        "limit_price": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT/BTC"
+        },
+        "reduce_only": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "Exclusive UTC end of eligibility"
+        }
+      },
+      "required": [
+        "decision_id",
+        "order_intent_id",
+        "product",
+        "side",
+        "quantity",
+        "limit_price",
+        "reduce_only",
+        "created_at",
+        "expires_at"
+      ],
+      "description": "PME; immutable independently reviewable request"
+    },
+    "OrderStatus": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "partial",
+        "filled",
+        "cancel_pending",
+        "canceled",
+        "expired",
+        "rejected"
+      ]
+    },
+    "OrderUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "order_intent_id": {
+          "type": "string"
+        },
+        "decision_id": {
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "status": {
+          "$ref": "#/$defs/OrderStatus"
+        },
+        "remaining_quantity": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Unfilled native quantity; cancel_pending still contributes to risk"
+        },
+        "event_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC source fact or exchange event time"
+        },
+        "booked_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC time execution or settlement is recorded by the ledger"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      },
+      "required": [
+        "event_id",
+        "order_intent_id",
+        "decision_id",
+        "product",
+        "status",
+        "remaining_quantity",
+        "event_at",
+        "booked_at"
+      ],
+      "description": "simulated execution; order lifecycle fact"
+    },
+    "PendingOrder": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "order_intent_id": {
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "side": {
+          "$ref": "#/$defs/Side"
+        },
+        "remaining_quantity": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Unfilled native quantity; cancel_pending still contributes to risk"
+        },
+        "limit_price": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT/BTC"
+        },
+        "status": {
+          "$ref": "#/$defs/OrderStatus",
+          "default": "accepted"
+        },
+        "reduce_only": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "order_intent_id",
+        "product",
+        "side",
+        "remaining_quantity",
+        "limit_price"
+      ]
+    },
+    "PlanResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/TargetPortfolio"
+        },
+        "intents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OrderIntent"
+          }
+        }
+      },
+      "required": [
+        "target",
+        "intents"
+      ]
+    },
+    "PortfolioState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "account": {
+          "$ref": "#/$defs/AccountSnapshot"
+        },
+        "fees_paid": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "funding_cash_flow": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT"
+        },
+        "realized_pnl": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT"
+        },
+        "unrealized_pnl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT"
+        }
+      },
+      "required": [
+        "account",
+        "fees_paid",
+        "funding_cash_flow",
+        "realized_pnl",
+        "unrealized_pnl"
+      ],
+      "description": "ledger; marked balance and cumulative cash flows"
+    },
+    "Position": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "$ref": "#/$defs/Product"
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Signed native inventory; spot inventory is nonnegative"
+        },
+        "average_entry": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT/BTC",
+          "default": "0"
+        }
+      },
+      "required": [
+        "product",
+        "quantity"
+      ]
+    },
+    "Product": {
+      "type": "string",
+      "enum": [
+        "BTC-USDT",
+        "BTCUSDT-PERP"
+      ]
+    },
+    "ProductAllocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "purpose": {
+          "type": "string"
+        },
+        "spot_weight": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Rates and ratios are fractions; e.g. 0.01 is 1 percent"
+        },
+        "perp_weight": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Rates and ratios are fractions; e.g. 0.01 is 1 percent"
+        }
+      },
+      "required": [
+        "purpose",
+        "spot_weight",
+        "perp_weight"
+      ]
+    },
+    "RiskConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "config_version": {
+          "type": "string"
+        },
+        "venue": {
+          "type": "string"
+        },
+        "margin_mode": {
+          "type": "string"
+        },
+        "configured_perp_leverage": {
+          "type": "integer"
+        },
+        "max_gross_exposure": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "max_abs_net_exposure": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "max_directional_btc": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "fixed_risk_fraction": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Rates and ratios are fractions; e.g. 0.01 is 1 percent"
+        },
+        "margin_buffer_fraction": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Rates and ratios are fractions; e.g. 0.01 is 1 percent"
+        },
+        "fee_rate": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Rates and ratios are fractions; e.g. 0.01 is 1 percent"
+        },
+        "slippage_fraction": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Rates and ratios are fractions; e.g. 0.01 is 1 percent"
+        },
+        "max_liquidity_fraction": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Rates and ratios are fractions; e.g. 0.01 is 1 percent"
+        },
+        "max_basis_stress_fraction": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Rates and ratios are fractions; e.g. 0.01 is 1 percent"
+        },
+        "max_market_age_seconds": {
+          "type": "integer"
+        },
+        "order_ttl_seconds": {
+          "type": "integer"
+        },
+        "execution_latency_ms": {
+          "type": "integer"
+        },
+        "allocations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProductAllocation"
+          }
+        }
+      },
+      "required": [
+        "config_version",
+        "venue",
+        "margin_mode",
+        "configured_perp_leverage",
+        "max_gross_exposure",
+        "max_abs_net_exposure",
+        "max_directional_btc",
+        "fixed_risk_fraction",
+        "margin_buffer_fraction",
+        "fee_rate",
+        "slippage_fraction",
+        "max_liquidity_fraction",
+        "max_basis_stress_fraction",
+        "max_market_age_seconds",
+        "order_ttl_seconds",
+        "execution_latency_ms",
+        "allocations"
+      ]
+    },
+    "RiskDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "$ref": "#/$defs/Verdict"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Stable reason codes for this interface version"
+        },
+        "decision_id": {
+          "type": "string"
+        },
+        "order_intent_id": {
+          "type": "string"
+        },
+        "order_digest": {
+          "type": "string",
+          "description": "SHA-256 of the canonical OrderIntent values"
+        },
+        "snapshot_fingerprint": {
+          "type": "string",
+          "description": "SHA-256 of the complete canonical DecisionInput"
+        },
+        "config_version": {
+          "type": "string"
+        },
+        "rule_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "Exclusive UTC end of eligibility"
+        }
+      },
+      "required": [
+        "verdict",
+        "reasons",
+        "decision_id",
+        "order_intent_id",
+        "order_digest",
+        "snapshot_fingerprint",
+        "config_version",
+        "rule_versions",
+        "approved_at",
+        "expires_at"
+      ],
+      "description": "independent risk check; submission approval"
+    },
+    "RiskSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_id": {
+          "type": "string"
+        },
+        "risk_version": {
+          "type": "string"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "First UTC instant the consumer can know this record; must be <= decision_at"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "Exclusive UTC end of eligibility"
+        },
+        "basis_stress_fraction": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Rates and ratios are fractions; e.g. 0.01 is 1 percent"
+        },
+        "volatility": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "covariance": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "risk_version",
+        "available_at",
+        "expires_at",
+        "basis_stress_fraction"
+      ],
+      "description": "risk inputs; estimated or configured risk measurements"
+    },
+    "Scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "const": "pme.v1"
+        },
+        "config": {
+          "$ref": "#/$defs/RiskConfig"
+        },
+        "instruments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InstrumentSpec"
+          }
+        },
+        "markets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MarketSnapshot"
+          }
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StrategySignal"
+          }
+        },
+        "risk_snapshots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RiskSnapshot"
+          }
+        },
+        "initial_account": {
+          "$ref": "#/$defs/AccountSnapshot"
+        },
+        "decision_times": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+          }
+        },
+        "funding_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FundingEvent"
+          }
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScenarioExpected"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reconciliations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AccountSnapshot"
+          },
+          "default": [],
+          "description": "Explicit trusted snapshots used for offline reconciliation, in availability order"
+        }
+      },
+      "required": [
+        "version",
+        "config",
+        "instruments",
+        "markets",
+        "signals",
+        "risk_snapshots",
+        "initial_account",
+        "decision_times",
+        "funding_events"
+      ]
+    },
+    "ScenarioExpected": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "first_spot_quantity": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "first_perp_quantity": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "final_equity": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "USDT"
+        },
+        "total_fills": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "first_spot_quantity",
+        "first_perp_quantity",
+        "final_equity",
+        "total_fills"
+      ]
+    },
+    "Side": {
+      "type": "string",
+      "enum": [
+        "buy",
+        "sell"
+      ]
+    },
+    "StrategySignal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "signal_id": {
+          "type": "string"
+        },
+        "strategy_version": {
+          "type": "string"
+        },
+        "direction": {
+          "$ref": "#/$defs/Direction"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "event_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC source fact or exchange event time"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "First UTC instant the consumer can know this record; must be <= decision_at"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "Exclusive UTC end of eligibility"
+        },
+        "entry_price": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "USDT/BTC"
+        },
+        "stop_price": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "USDT/BTC"
+        },
+        "perp_entry_price": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "USDT/BTC; explicit perpetual override for a hedge leg",
+          "default": null
+        },
+        "perp_stop_price": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "USDT/BTC; explicit perpetual override for a hedge leg",
+          "default": null
+        }
+      },
+      "required": [
+        "signal_id",
+        "strategy_version",
+        "direction",
+        "purpose",
+        "event_at",
+        "available_at",
+        "expires_at",
+        "entry_price",
+        "stop_price"
+      ],
+      "description": "strategy; direction, purpose, entry and stop"
+    },
+    "TargetPortfolio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decision_id": {
+          "type": "string"
+        },
+        "decision_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+          "description": "UTC decision clock; never precedes the availability of selected input"
+        },
+        "input_fingerprint": {
+          "type": "string"
+        },
+        "config_version": {
+          "type": "string"
+        },
+        "target_positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Position"
+          }
+        },
+        "current_gross_exposure": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "current_net_exposure": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "target_gross_exposure": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "target_net_exposure": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Stable reason codes for this interface version",
+          "default": []
+        },
+        "mode": {
+          "$ref": "#/$defs/Mode",
+          "default": "NORMAL"
+        }
+      },
+      "required": [
+        "decision_id",
+        "decision_at",
+        "input_fingerprint",
+        "config_version",
+        "target_positions"
+      ],
+      "description": "PME; prechecked quantity targets and constraints"
+    },
+    "Verdict": {
+      "type": "string",
+      "enum": [
+        "allow",
+        "reject",
+        "reduce_only",
+        "halt"
+      ]
+    }
+  }
+}

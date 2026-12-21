@@ -1,0 +1,69 @@
+{
+  "account_authorized": false,
+  "availability": {
+    "allow_estimated": true,
+    "counts": {
+      "estimated": 28799,
+      "observed": 0,
+      "unknown": 0
+    },
+    "decision_delay_seconds": 60,
+    "limitation": "仅统计本次开发切片的导入记录，含修订。估计时点不证明历史实收，未知时点不进入决策。未证明真实成交、终审资格或账户权限。",
+    "model": "CSV 归档。假设每根终值在收盘后 60 秒可得，缺 confirm 的行只作开发期终值假设。",
+    "ratios": {
+      "estimated": 1.0,
+      "observed": 0.0,
+      "unknown": 0.0
+    },
+    "sources": [
+      {
+        "counts": {
+          "estimated": 28799,
+          "observed": 0,
+          "unknown": 0
+        },
+        "max_delay_seconds": 60.0,
+        "min_delay_seconds": 60.0,
+        "models": [
+          "archive-close-plus-60s-v1"
+        ],
+        "ratios": {
+          "estimated": 1.0,
+          "observed": 0.0,
+          "unknown": 0.0
+        },
+        "source_id": "okx_archive_csv",
+        "total": 28799
+      }
+    ],
+    "total": 28799
+  },
+  "bars": 28799,
+  "comparison": {
+    "adapter_sha256": "1339ac6e0f3dbdcd309a51da4bcd70a9f7a4b973ad39da5144bc2239ab70b249",
+    "fee_basis": "原生按成交币数扣费，自研按各期期初净值和换手扣费，仅同口径净值使用 1e-8 容差。",
+    "first_difference": null,
+    "freqtrade_trades": 540,
+    "frozen_hash": "81981c2106afd99e5fb129e45a45038232c3a0393c3066a8ca0afe6576ed3a68",
+    "frozen_input_hash": "2e05bea94a1b3e452af897715c5d7f2e0701dbeecadd7480e24e86aff4499cdb",
+    "max_normalized_equity_error": 0.0,
+    "native_balance_usdt": "10247.798891669998",
+    "native_config_hash": "d465c8354617f125945d301cafe0fca35deb5d8d8c042308bdde0b10d6e412c8",
+    "native_return": 0.0247798891669998,
+    "normalized_return": 0.024688379872390698,
+    "raw_return_gap": 9.150929460910104e-05,
+    "reference_return": 0.024688379872390698,
+    "reference_trades": 540,
+    "run_id": "development-c94b0b84a0bd413dae72cf97cb52e111",
+    "verdict": "matched",
+    "version": "2026.4",
+    "wallet_error_usdt": "1.4799086E-8"
+  },
+  "engineering": "matched",
+  "frozen_hash": "81981c2106afd99e5fb129e45a45038232c3a0393c3066a8ca0afe6576ed3a68",
+  "output": "D:\\Work\\Trade\\okx_V5.0\\runs\\v5-btc-28799",
+  "report": "D:\\Work\\Trade\\okx_V5.0\\runs\\v5-btc-28799\\report.json",
+  "strategy": "BTC-USDT/EMA12-48/1h/v5.0",
+  "strategy_eligibility": "development_only",
+  "trades": 540
+}

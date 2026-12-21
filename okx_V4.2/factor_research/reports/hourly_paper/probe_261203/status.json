@@ -1,0 +1,31 @@
+{
+  "mode": "local_paper_only",
+  "strategy": "experimental_hourly_five_factor",
+  "status": "running",
+  "started_at": "2026-12-03T14:38:28+00:00",
+  "updated_at": "2026-12-03T14:38:41+00:00",
+  "initial_equity_usd": 10000.0,
+  "equity_usd": 9997.924408206576,
+  "profit_usd": -2.0755917934238823,
+  "return_pct": -0.020755917934234258,
+  "cash_usd": 9997.924408206576,
+  "fees_usd": 0.9999631188735579,
+  "funding_usd": 0.0,
+  "paper_fills": 2,
+  "positions_base_units": {
+    "BTC-USDT-SWAP": 0.018654889213276685,
+    "ETH-USDT-SWAP": 0.0,
+    "SOL-USDT-SWAP": -14.946566026455422,
+    "XRP-USDT-SWAP": 0.0,
+    "DOGE-USDT-SWAP": 0.0
+  },
+  "last_signal_end": "2026-12-03T14:00:00+00:00",
+  "checkpoint_12h": null,
+  "quote_times": {
+    "BTC-USDT-SWAP": "2026-12-03T14:38:39+00:00",
+    "ETH-USDT-SWAP": "2026-12-03T14:38:39+00:00",
+    "SOL-USDT-SWAP": "2026-12-03T14:38:39+00:00",
+    "XRP-USDT-SWAP": "2026-12-03T14:38:40+00:00",
+    "DOGE-USDT-SWAP": "2026-12-03T14:38:40+00:00"
+  }
+}

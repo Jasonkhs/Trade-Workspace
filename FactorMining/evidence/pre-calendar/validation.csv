@@ -1,0 +1,11 @@
+"name","formula","direction","window","status","missing_exit_count","symbol","date","net_ann_return"
+"rev_ret","Sub(Div($close,Ref($close,W)),1)","negative","5","unpriced","1","OCEANUSDT","2024-06-26",
+"funding_mean","Mean($funding_rate,W)","negative","3","partial_fill","0",,,"-0.412838"
+"low_vol","Std(Log(Div($close,Ref($close,1))),W)","negative","10","unpriced","2","WAVESUSDT","2024-06-12",
+"taker_buy","Mean($taker_buy_ratio,W)","negative","3","unpriced","1","WAVESUSDT","2024-06-12",
+"relative_volume","Div($quote_volume,Mean($quote_volume,W))","negative","20","partial_fill","0",,,"-0.997468"
+"range_mean","Mean(Div(Sub($high,$low),$close),W)","positive","20","unpriced","2","WAVESUSDT","2024-06-12",
+"price_position","Rank($close,W)","positive","40","unpriced","1","OCEANUSDT","2024-06-26",
+"funding_change","Delta($funding_rate,W)","negative","1","unpriced","2","WAVESUSDT","2024-06-12",
+"flow_stability","Std($taker_buy_ratio,W)","negative","10","unpriced","1","OCEANUSDT","2024-06-26",
+"liquidity_shock","Mean(Div(Abs(Log(Div($close,Ref($close,1)))),$quote_volume),W)","positive","5","unpriced","1","OCEANUSDT","2024-06-26",

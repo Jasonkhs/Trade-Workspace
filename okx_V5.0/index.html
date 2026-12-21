@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>OKX v5.0 · 回放与研究</title><link rel="stylesheet" href="evidence/reader.css">
+</head><body>
+<header><div class="wrap"><div class="logo"><i aria-hidden="true"><b></b><b></b><b></b></i>OKX 交易系统 <small>v5.0</small></div>
+<nav aria-label="目录"><a href="#cases">场景回放</a><a href="#research">现货研究</a><a href="evidence/verification/index.html">验收记录</a><a href="#run">运行说明</a></nav></div></header>
+<main>
+<div class="row"><h1>回放与研究</h1><span class="badge">本地历史快照 · 无交易权限</span></div>
+<p>BTC 现金现货与 USDT 线性永续 · 小时决策 · R3 离线演练</p>
+<section class="area hero" aria-label="第八章主流程">
+<div class="row"><h2>撤单期间又成交了 2 张</h2><span class="badge">账实相符</span></div>
+<p>第一轮委托 10 张，先成交 4 张。撤单确认前再成交 2 张，余下 4 张已撤。第二轮的目标正好是 6 张，系统保留保护，不再下单。</p>
+<div class="nums">
+<div><span>期末抵押品</span><strong>999.67</strong><small>USDT</small></div>
+<div><span>持仓 / 有效保护</span><strong>6 / 6</strong><small>张</small></div>
+<div><span>手续费支出</span><strong>0.30</strong><small>USDT</small></div>
+<div><span>资金费收支</span><strong class="loss">−0.03</strong><small>USDT</small></div>
+</div>
+<div class="row"><a class="cta" href="evidence/cases/main/dashboard.html">打开两轮回放 <span aria-hidden="true">→</span></a><small>第 08 章合成场景 · 初始抵押品 1,000 USDT</small></div>
+</section>
+<section id="cases" class="section">
+<div class="row"><h2>对比不同场景</h2><a href="evidence/verification/index.html">查验收证据 →</a></div>
+<div class="choices">
+<a href="evidence/cases/funding-sign/dashboard.html"><span class="warning">待核 →</span><b>资金费记反</b><p>本地 999.73，模拟端 999.67。查看 0.06 USDT 差额如何阻断新增风险。</p></a>
+<a href="evidence/cases/timeout/dashboard.html"><span>查看 →</span><b>投递后超时</b><p>只发出 1 次，按原客户号补查 2 次。对账已相符，原冻结仍保留。</p></a>
+<a href="evidence/cases/multi/dashboard.html"><span>查看 →</span><b>现货与永续连续五小时</b><p>两档买入现货、卖出、开空、保护平仓。查看 5 笔成交及两类余额。</p></a>
+<a href="evidence/ema/dashboard.html"><span>查看 →</span><b>已见行情生成方向</b><p>从 51 根归档小时线取信号，四轮决策共买入 0.004 BTC。执行价格为模拟值。</p></a>
+</div>
+<details class="area"><summary>展开全部 19 份回放记录 · 选择场景查看看板</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="回放比较">
+<table class="stats"><thead><tr><th>场景</th><th>投递</th><th>补查</th><th>成交</th><th>抵押品 USDT</th><th>对账</th><th>冻结记录</th><th>依据</th></tr></thead><tbody>
+<tr><td><a href="evidence/cases/main/dashboard.html">第 08 章主流程</a></td><td>1</td><td>0</td><td>2</td><td>999.67</td><td>相符</td><td>0</td><td><a href="evidence/cases/main/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/again/dashboard.html">同输入独立重放</a></td><td>1</td><td>0</td><td>2</td><td>999.67</td><td>相符</td><td>0</td><td><a href="evidence/cases/again/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/resumed/dashboard.html">F1 后恢复</a></td><td>1</td><td>0</td><td>2</td><td>999.67</td><td>相符</td><td>0</td><td><a href="evidence/cases/resumed/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/paper/dashboard.html">本地纸面</a></td><td>1</td><td>0</td><td>2</td><td>999.67</td><td>相符</td><td>0</td><td><a href="evidence/cases/paper/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/shadow/dashboard.html">影子观察</a></td><td>0</td><td>0</td><td>0</td><td>1000</td><td>相符</td><td>0</td><td><a href="evidence/cases/shadow/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/reject/dashboard.html">保证金复核拒绝</a></td><td>0</td><td>0</td><td>0</td><td>1000</td><td>相符</td><td>0</td><td><a href="evidence/cases/reject/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/timeout/dashboard.html">受理响应丢失</a></td><td>1</td><td>2</td><td>2</td><td>999.67</td><td>相符</td><td>2</td><td><a href="evidence/cases/timeout/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/duplicate/dashboard.html">重复乱序回报</a></td><td>1</td><td>0</td><td>2</td><td>999.67</td><td>相符</td><td>0</td><td><a href="evidence/cases/duplicate/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/revision/dashboard.html">收盘后出现修订</a></td><td>1</td><td>0</td><td>2</td><td>999.67</td><td>相符</td><td>0</td><td><a href="evidence/cases/revision/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/changed-account/dashboard.html">登记后账户变化</a></td><td>0</td><td>0</td><td>0</td><td>1000</td><td>相符</td><td>0</td><td><a href="evidence/cases/changed-account/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/missing-fill/dashboard.html">外部少一笔成交</a></td><td>1</td><td>0</td><td>2</td><td>999.67</td><td class="warning">待核</td><td>2</td><td><a href="evidence/cases/missing-fill/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/no-quote/dashboard.html">缺必需报价</a></td><td>0</td><td>0</td><td>0</td><td>1000</td><td>相符</td><td>0</td><td><a href="evidence/cases/no-quote/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/protection-gap/dashboard.html">保护覆盖不足</a></td><td>1</td><td>0</td><td>2</td><td>999.67</td><td class="warning">待核</td><td>5</td><td><a href="evidence/cases/protection-gap/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/funding-sign/dashboard.html">资金费方向反记</a></td><td>1</td><td>0</td><td>2</td><td>999.73</td><td class="warning">待核</td><td>3</td><td><a href="evidence/cases/funding-sign/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/heartbeat-loss/dashboard.html">告警心跳中断</a></td><td>0</td><td>0</td><td>0</td><td>1000</td><td>相符</td><td>0</td><td><a href="evidence/cases/heartbeat-loss/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/clock-drift/dashboard.html">时钟漂移</a></td><td>0</td><td>0</td><td>0</td><td>1000</td><td>相符</td><td>0</td><td><a href="evidence/cases/clock-drift/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/venue-reject/dashboard.html">模拟端明确拒单</a></td><td>2</td><td>0</td><td>0</td><td>1000</td><td>相符</td><td>0</td><td><a href="evidence/cases/venue-reject/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/multi/dashboard.html">多小时现货与永续</a></td><td>3</td><td>0</td><td>5</td><td>996.66577</td><td>相符</td><td>0</td><td><a href="evidence/cases/multi/monitor/forms.json">表单</a></td></tr>
+<tr><td><a href="evidence/cases/multi-resumed/dashboard.html">跨品种首档成交后恢复</a></td><td>3</td><td>0</td><td>5</td><td>996.66577</td><td>相符</td><td>0</td><td><a href="evidence/cases/multi-resumed/monitor/forms.json">表单</a></td></tr>
+</tbody></table></div></details>
+<p class="muted">表内投递均指本地模拟请求。对账相符只说明两侧账目一致，是否允许后续动作还需核对告警、保护和冻结。</p>
+</section>
+<section id="research" class="section"><div class="row"><h2>BTC 现货研究</h2><span class="badge warning">仅供开发 · 未获准入</span></div>
+<p>两套引擎对同一组 EMA 12 / 48 信号的 540 对进出记录一致。三段滚动验证有两段亏损，成本翻倍后全样本收益转负。</p>
+<div class="choices">
+<a href="evidence/study/study.html"><span>报告 →</span><b>28,799 根小时线</b><p>净收益 +2.47%　最大回撤 50.82%<br>买入持有 +123.91%　双倍费率 −46.43%</p></a>
+<a href="evidence/published/study.html"><span>报告 →</span><b>168 根已发布小时线</b><p>从发布库读取 7 天的已见切片。5 对进出，单边费率 0.1%。用于核对数据接入。</p></a>
+</div>
+<p class="muted">两个区间存在重叠，均假设收盘后 60 秒可得。研究使用模拟开盘成交，不能证明真实成交条件或独立样本表现。</p>
+</section>
+<section id="run" class="section"><h2>重新运行</h2>
+<p>在文件夹中双击 <code>OKX-V5.cmd</code>。需要 Python 3.12 或更高版本。每次新建一个运行目录并打开当次看板，不改动本页快照。</p>
+<div class="pillbox"><a href="README.md">使用说明</a><a href="docs/release.md">验证范围与限制</a><a href="evidence/verification/index.html">349 项测试与映射</a><a href="evidence/F10-check.json">模块交接核对</a></div>
+</section>
+</main><footer>本机离线演练　·　未连接交易所、账户或通知服务　·　未使用未见终审样本</footer>
+</body></html>
