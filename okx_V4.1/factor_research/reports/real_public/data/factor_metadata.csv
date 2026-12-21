@@ -1,9 +1,0 @@
-,Unnamed: 0.2,Unnamed: 0.1,Unnamed: 0,name,category,direction,dependencies,lookback,economic_rationale,leakage_risk,version,neutralization
-0,0,0,0,momentum_30d,momentum,1,prices,30,加密市场动量在 1 个月尺度较稳；剔除最近 3 日避免把短期反转算进动量。,使用 close[T] 与更早收盘，T 收盘后才可得；执行必须用 open[T+1]，不得用 close[T] 成交。,1.0.0,market_cap_sector
-1,1,1,1,reversal_3d,reversal,-1,prices,3,短期过度反应：最近 3 日涨幅高的币随后倾向回落。,只用 close[T] 及之前数据；不得用当日收盘价成交。,1.0.0,market_cap_sector
-2,2,2,2,size_log_mcap,size,-1,market,1,小市值溢价：流通市值越小，长期期望收益越高（同时流动性更差、归零风险更高）。,市值本身晚发布（默认 date+6h），标签 T 只能用更早一期市值，不能假设当天市值已公布。,1.0.0,size_exempt
-3,3,3,3,max_30d,lottery,-1,prices,30,彩票偏好：近 30 日出现过的最大单日涨幅越高，未来收益越低。,滚动窗口只含 T 及之前收益；窗口内极值必须在 T 才可知。,1.0.0,market_cap_sector
-4,4,4,4,amihud_illiq_30d,liquidity,1,prices,30,Amihud 非流动性：单位成交额推动的价格变动越大，流动性溢价越高。,使用 T 及之前的收益与成交额；成交额若被修订，历史标签只认当时版本。,1.0.0,market_cap_sector
-5,5,5,5,funding_rate_7d,crowding,-1,derivs,7,资金费率极高代表多头拥挤，常是反向信号；费率均值比单次结算更稳。,每个 8 小时事件按真实时刻归属 bar_end 标签，只用 available_at <= T 的结算。,1.0.0,market_cap_sector
-6,6,6,6,oi_mcap_change_7d,crowding,1,"derivs,market",7,持仓量相对市值抬升代表新增杠杆与关注度，短期可能延续，也可能转向拥挤。,OI 与市值均按各自发布延迟取当时可见版本，不得用同日未发布市值。,1.0.0,market_cap_sector
-7,7,7,7,unlock_30d_ratio,tokenomics,-1,unlocks,30,未来 30 日解锁量占流通量比例越高，供给冲击越大，解禁前通常承压。,允许使用未来解锁计划，但只限 available_at <= T 的公告；未公布日程不得出现。,1.0.0,market_cap_sector

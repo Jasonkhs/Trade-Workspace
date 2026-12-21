@@ -1,6 +1,0 @@
-# Paths consumed by the version-local run.py entry point.
-# All application modules now live directly in this version root.
-paths:
-  research_dir: .
-  research_config: config/settings.yaml
-  data_dir: data
