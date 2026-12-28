@@ -1,0 +1,116 @@
+{
+  "schema": "F01-C-DRAFT-v0.1",
+  "status": "DRAFT_NOT_SIGNED",
+  "authorization_warning": "本草案仅供审阅，工作区内自签协议 JSON 不得作为自动化工具的放行依据；未经用户明确签发，严禁启动 C-P1 收益计算或策略回测。",
+  "disclaimer": "历史仿真，非当年实录，不构成实盘可交易证明",
+  "mode": "SIMULATION_ONLY",
+  "project": "SPOT17-C",
+  "physical_isolation": {
+    "workspace_root": "D:\\Work\\Trade\\spot17-research",
+    "isolated_from_mf_series": true,
+    "mf_series_status": "ARCHIVE_I05",
+    "mf_series_M_untouched": 71,
+    "okx_v5_untouched": true,
+    "okx_v5_multifactor_untouched": true,
+    "live_or_demo_account_allowed": false
+  },
+  "user_hard_redlines": {
+    "full_account_net_annualized_return_min_pct": 4.0,
+    "full_account_net_return_comparison": "strictly_greater_than",
+    "unwarned_plus_100pct_jump_zero_margin_touch": true,
+    "margin_touch_satisfaction_mechanism": "纯自有现金现货无杠杆多头 + USDT 现金，无空头、无保证金、无强平（结构性绝对满足）",
+    "max_drawdown_cap_pct": 15.0,
+    "max_drawdown_cap_status": "PROPOSED_DEFAULT_PENDING_USER_CONFIRMATION"
+  },
+  "data_contract": {
+    "stage_prerequisite": "C-P0",
+    "zone_allowed": "inner",
+    "forbidden_zones": ["outer", "buffer", "forward", "sealed"],
+    "inner_window_utc": {
+      "start_inclusive": "2022-01-01T00:00:00.000Z",
+      "end_exclusive": "2025-11-21T00:00:00.000Z",
+      "grid_hours_per_symbol": 34080
+    },
+    "universe_count": 17,
+    "excluded_sealed_count": 54,
+    "strict_access": 0,
+    "universe_symbols": [
+      "BTC-USDT",
+      "ETH-USDT",
+      "DOGE-USDT",
+      "BCH-USDT",
+      "XRP-USDT",
+      "SOL-USDT",
+      "LTC-USDT",
+      "OKB-USDT",
+      "AAVE-USDT",
+      "UNI-USDT",
+      "BNB-USDT",
+      "TRX-USDT",
+      "ADA-USDT",
+      "AVAX-USDT",
+      "SUI-USDT",
+      "FIL-USDT",
+      "ICP-USDT"
+    ],
+    "point_in_time_listing_eligibility": {
+      "rule": "仅允许在标的完成首根完整 60 分钟小时线且走完预设预热窗口后进入当期可投资池；BNB-USDT 与 SUI-USDT 在上市前保持 unlisted（不可交易、不填零价）。",
+      "BNB-USDT_first_complete_hour_utc": "2022-12-21T03:00:00.000Z",
+      "SUI-USDT_first_complete_hour_utc": "2023-05-03T13:00:00.000Z",
+      "SUI-USDT_incomplete_hour_excluded_utc": "2023-05-03T12:00:00.000Z"
+    },
+    "raw_preservation_rules": {
+      "drop_zero_volume_bars": false,
+      "forward_or_back_fill": false,
+      "modify_anomaly_prices": false,
+      "trade_on_zero_vol_or_incomplete_or_unlisted": false,
+      "anomaly_hour_sensitivity_required": true
+    },
+    "survivor_bias_disclosure": "17 个交易对源自 2026 年现存 71 项晨研名单回看，存在不可消除的幸存者偏差，禁止外推全市场，仅限 SIMULATION_ONLY 离线研究。"
+  },
+  "proposed_c_p1_gates": {
+    "independent_trial_ledger": "registry/spot17/",
+    "M_C_start": 0,
+    "M_C_initial_budget_max": 2,
+    "parameter_sweep_allowed": false,
+    "cost_levels_one_way_bps": {
+      "1x": {"fee_bps": 5, "slippage_bps": 5, "total_bps": 10},
+      "2x": {"fee_bps": 10, "slippage_bps": 10, "total_bps": 20},
+      "3x": {"fee_bps": 15, "slippage_bps": 15, "total_bps": 30}
+    },
+    "execution_stress_levels": {
+      "extra_delay_minutes": [1, 5, 60],
+      "minute_volume_capacity_pct": [1.0, 0.25]
+    },
+    "economic_gates": {
+      "1x_and_2x_full_account_net_annualized_pct_gt": 4.0,
+      "max_drawdown_pct_le": 15.0,
+      "daily_avg_turnover_pct_le": 20.0,
+      "margin_touch_or_liquidation_count": 0
+    },
+    "survivor_bias_stress_gates": {
+      "drop_top_k_winning_symbols": [1, 3, 5],
+      "worst_case_net_annualized_after_drop_top1_pct_gt": 4.0,
+      "report_drop_top3_and_top5_and_hhi_concentration": true,
+      "veto_if_excess_return_driven_solely_by_single_survivor": true
+    },
+    "benchmarks_required": [
+      "USDT_CASH_0PCT",
+      "USDT_CASH_4PCT",
+      "INVESTABLE_17SPOT_EQUAL_WEIGHT",
+      "BTC_SPOT_BUY_AND_HOLD"
+    ],
+    "statistical_gates": {
+      "walk_forward_folds": "待 C-P1 正式签发前冻结（须含预热、训练、间隔与折外评分）",
+      "prefix_zero_diff_required": true,
+      "decimal_double_ledger_tolerance": 1e-8,
+      "dsr_min_on_1x_and_2x": 0.95,
+      "dsr_note": "仅在具备 >=2 条同期同口径非退化候选日收益序列时计算；缺证标不可判，不拼成本档、不补零。"
+    }
+  },
+  "governance_prerequisites_for_c_p1": [
+    "用户审阅并明确签发正式 F01-C（确认最大回撤上限与 1–2 个低频现货基线规格）",
+    "对已签 F01-C 与初始预登记台账建立防强推保护或第三方不可改时间锚（普通私有 Git 推送可被仓主改写，仅作软备份、不单独构成第三方不可改存证）",
+    "保持执行者与一级核验者严格分离，不向核验者传递执行者会话内容"
+  ]
+}

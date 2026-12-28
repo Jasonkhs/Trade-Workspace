@@ -1,0 +1,1059 @@
+{
+  "disclaimer": "历史仿真，非当年实录，不构成实盘可交易证明",
+  "inner_window": {
+    "end_ms_exclusive": 1763683200000,
+    "end_utc_exclusive": "2025-11-21T00:00:00.000Z",
+    "grid_hours_per_symbol": 34080,
+    "start_ms": 1640995200000,
+    "start_utc": "2022-01-01T00:00:00.000Z"
+  },
+  "mf_series_M_untouched": 71,
+  "mf_series_isolated": true,
+  "mode": "SIMULATION_ONLY",
+  "outputs": {
+    "hourly_panel_sqlite": {
+      "bytes": 101863424,
+      "panel_rows_sha256": "7d4bd693570d5dec9655ae9be5ceabb6fd98ce3b32b77243e2c3c5fe3895e5c5",
+      "rel_path": "data/c_p0/hourly_panel.sqlite3",
+      "sha256": "81c67461f7da8fe7f8fd3a45a92932d1511d9e638fdfaa004d602818dba9bdb2"
+    },
+    "panel_summary_csv": {
+      "bytes": 3471,
+      "rel_path": "evidence/c_p0/panel_summary.csv",
+      "sha256": "77cf087e34961a061fd8e536c43278db723fbbc56ca3e9777723a5b0288a6105"
+    }
+  },
+  "project": "SPOT17-C-P0",
+  "returns_or_signals_computed": false,
+  "stage": "C-P0",
+  "strict_access": 0,
+  "survivor_bias_disclosure": "17 个加密现货交易对源自 2026 年现存 71 项晨研名单回看，仅保留内层 [2022-01-01, 2025-11-21) 有真实确认记录的 17 项，其余 54 项（TAO 及 53 项股/基/商品标的）因内层全为空而整项剔除。本池存在不可消除的 2026 幸存者偏差，仅限现货无杠杆 SIMULATION_ONLY 离线研究，严禁外推全市场。",
+  "symbols": [
+    {
+      "above_high_minutes": 497,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 417,
+      "anomaly_minutes": 804,
+      "below_low_minutes": 307,
+      "clean_minutes": 2042608,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 17429887,
+          "csv_sha256": "a45ab96125496ae8ade18a2bea990f9cadba8cad5800c445592360ce39d3848d",
+          "rel_path": "data/inner/minute/csv/BTC-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "42fbe62be0fa0270e6bce15b3ee76616ad6eff6a96dc05a50e30bf8acf395cd2",
+          "year_utc": 2022,
+          "zero_volume_minutes": 1319
+        },
+        {
+          "bytes": 17183198,
+          "csv_sha256": "1f5294ec42c05b3562749e555b4cb5f9d6237369af53aef359c2832faab6c097",
+          "rel_path": "data/inner/minute/csv/BTC-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "ab2e8268ec70d1e19c12839099412a0357b57b922a0798a237e5e16829eec5c4",
+          "year_utc": 2023,
+          "zero_volume_minutes": 69
+        },
+        {
+          "bytes": 18340821,
+          "csv_sha256": "6a625fcfe771237fa35401087ed1278454f3609b5a11513de53237ae5209c3b0",
+          "rel_path": "data/inner/minute/csv/BTC-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "a8ba6529af321a8e36d8b481e78c4bb303322e248052fb05481d65fd386f5b7b",
+          "year_utc": 2024,
+          "zero_volume_minutes": 0
+        },
+        {
+          "bytes": 16202445,
+          "csv_sha256": "71809dce4ae2ebe583ea576328d0aaffa0cc55d52720e7e3ceeea29c57ae7a7c",
+          "rel_path": "data/inner/minute/csv/BTC-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "d2a0778a2a5f5c90d07c7c443d62695d56559982ec630075943f20f01d619d12",
+          "year_utc": 2025,
+          "zero_volume_minutes": 0
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 69156351,
+      "inst_id": "BTC-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "64fe33b0ff3e8fa1fa7a10ae79872bdce82900d271cf206f8f3b37bcaf5bee95",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 1388
+    },
+    {
+      "above_high_minutes": 590,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 500,
+      "anomaly_minutes": 1105,
+      "below_low_minutes": 515,
+      "clean_minutes": 2042136,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 16824087,
+          "csv_sha256": "41581648d27c409f9e7da6c8ff667cd462c689b68b4160978a2e45bc6bee625e",
+          "rel_path": "data/inner/minute/csv/ETH-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "187f29ba136625dbe41849ec6ce4b168967619f4208fb1baeee12631c7824aea",
+          "year_utc": 2022,
+          "zero_volume_minutes": 1429
+        },
+        {
+          "bytes": 16208059,
+          "csv_sha256": "cd2af45e1409fcc47bda07e52f5019efd188d40077a7b79483ad2b77c3593f07",
+          "rel_path": "data/inner/minute/csv/ETH-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "3e7b3a045da58d98f886a83e520bbe900655013190cd0cd84d9a8e1dc0f829e4",
+          "year_utc": 2023,
+          "zero_volume_minutes": 129
+        },
+        {
+          "bytes": 17355349,
+          "csv_sha256": "572611632cb633c25c760fddb1886fa092e9c3a1f3b9544e69f49e412ae2d813",
+          "rel_path": "data/inner/minute/csv/ETH-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "89e6c75f549fe5ad9fd842e9989bf30cfb43ec16ca08e4806a9084a52a4aaf76",
+          "year_utc": 2024,
+          "zero_volume_minutes": 1
+        },
+        {
+          "bytes": 15618028,
+          "csv_sha256": "792911a419627f47c3401b8556b494bfaab89fb8493e23c1d1c6af3391faca9d",
+          "rel_path": "data/inner/minute/csv/ETH-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "397cc07f66206ec7c712aadc3057238bc6766eb459b8ac928f5e73ce794c40ea",
+          "year_utc": 2025,
+          "zero_volume_minutes": 0
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 66005523,
+      "inst_id": "ETH-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "b123c896c6211ffdbd734dbfa9eb194a6961006f67ab14e95afefb3da4919d0c",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 1559
+    },
+    {
+      "above_high_minutes": 2485,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 1249,
+      "anomaly_minutes": 4580,
+      "below_low_minutes": 2095,
+      "clean_minutes": 2020385,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 17445016,
+          "csv_sha256": "925df95c63834b87dc54579c1fbff57054897942efc0c1cdd993c34970b1615e",
+          "rel_path": "data/inner/minute/csv/DOGE-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "29bbeaf988812339e67f21c7d4bdc33ddc48d787f3af7ca8c9fb7deeb73506f3",
+          "year_utc": 2022,
+          "zero_volume_minutes": 4262
+        },
+        {
+          "bytes": 15814812,
+          "csv_sha256": "8acf7f3325635f39c43baa62f769e4dd8e45a01e8b47f037af8a0d668d22fb1e",
+          "rel_path": "data/inner/minute/csv/DOGE-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "171778d3ab514e4d72bc47588a241e3e0d4613cfb060dd7e210efecf177d16af",
+          "year_utc": 2023,
+          "zero_volume_minutes": 14392
+        },
+        {
+          "bytes": 17899442,
+          "csv_sha256": "13322070b19e0b752c57cdf9591a8f9fc8845a32e345eafc909e941837e7af12",
+          "rel_path": "data/inner/minute/csv/DOGE-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "4956201608ff0305e0a5072552cb359183dc53eff759a84eab1cdf0070b0947c",
+          "year_utc": 2024,
+          "zero_volume_minutes": 1163
+        },
+        {
+          "bytes": 16270040,
+          "csv_sha256": "8cf473c7be3e515712ec815c94a90bbfe0dcc542a3aea4262bef85bf2b1d95c5",
+          "rel_path": "data/inner/minute/csv/DOGE-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "068d176ea73477b154e8409bb025a1ec22df19b67cdfa52e94eb43b8d23c9032",
+          "year_utc": 2025,
+          "zero_volume_minutes": 18
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 67429310,
+      "inst_id": "DOGE-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "d95b1486fe92f305b57148a02ba07694bcc8b5d4136f4af3f0d177c4c47e9a5d",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 19835
+    },
+    {
+      "above_high_minutes": 4597,
+      "all_zero_vol_hours": 12,
+      "anomaly_hours": 1709,
+      "anomaly_minutes": 8616,
+      "below_low_minutes": 4019,
+      "clean_minutes": 1861348,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 14926315,
+          "csv_sha256": "d78572870c7f587ef8e908834078c10e9a6a00ebdac1d3b7cce1bfaebf5dd60f",
+          "rel_path": "data/inner/minute/csv/BCH-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "019032403f69ec00a1f06e70e1b6775d17c7845eff5a98653f75553948bf5a82",
+          "year_utc": 2022,
+          "zero_volume_minutes": 11205
+        },
+        {
+          "bytes": 13509199,
+          "csv_sha256": "b574bc3a29932744ec92bef308bf0aadd12a3a308b392e474f616c769f1402f6",
+          "rel_path": "data/inner/minute/csv/BCH-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "2bd0a1945dfe176f88881ab1658c619110ec27aa62dba1ed3f46b2786cf2ac3f",
+          "year_utc": 2023,
+          "zero_volume_minutes": 47230
+        },
+        {
+          "bytes": 12516157,
+          "csv_sha256": "b5999f06a9f55955050cec64789322899636aa2feb9b33a84baf1e29e6beb319",
+          "rel_path": "data/inner/minute/csv/BCH-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "2fbf64258136a88fe10a12ec6f0fa9e61efb060391a1c28521aa9cd58a14bb7d",
+          "year_utc": 2024,
+          "zero_volume_minutes": 52688
+        },
+        {
+          "bytes": 10606737,
+          "csv_sha256": "53e3b00273d8bb1f3d18987ac0faa06f3071f04db1a632ce402f27d6d72f8f0a",
+          "rel_path": "data/inner/minute/csv/BCH-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "8ea6f64064d57dcf8688b440378d575fc9d2d020deb16e24961cf2e817fb16c9",
+          "year_utc": 2025,
+          "zero_volume_minutes": 63713
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 51558408,
+      "inst_id": "BCH-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "097571fb7a184a81fe30f1f33c080809c09c5e99910933f5936947aa8ad1bc15",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 174836
+    },
+    {
+      "above_high_minutes": 750,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 624,
+      "anomaly_minutes": 1385,
+      "below_low_minutes": 635,
+      "clean_minutes": 2036310,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 17702999,
+          "csv_sha256": "e4495a16bdc53de8a10ce741d2a5e37f50c1158c34c506ed641247f7814cd2aa",
+          "rel_path": "data/inner/minute/csv/XRP-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "97bd01ae871629854d0bd07627e40961c9cc90ffeb36373accf69f0762730921",
+          "year_utc": 2022,
+          "zero_volume_minutes": 1946
+        },
+        {
+          "bytes": 17060560,
+          "csv_sha256": "88cc62a2915e6a71b44eab45429ccaf0bc4e169ff02a5e0e1f68d6d7a0dc6c90",
+          "rel_path": "data/inner/minute/csv/XRP-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "7d58f5b4bf5f165713765bd524ca49c224f4267040df26ae1753f9e3beb04c20",
+          "year_utc": 2023,
+          "zero_volume_minutes": 2305
+        },
+        {
+          "bytes": 16035044,
+          "csv_sha256": "56ed9f885518ec56c45cfd238ce98af0ffa08d87b76b870482f3615436add911",
+          "rel_path": "data/inner/minute/csv/XRP-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "af49f60131d4a003a8a0b9aa4d3feeae64fccf7470b524a60c273bc3b6d7eeba",
+          "year_utc": 2024,
+          "zero_volume_minutes": 2814
+        },
+        {
+          "bytes": 15497208,
+          "csv_sha256": "04d592231abcb1e56e9180ebc258ebd091906c9efd9aa280e45ee900d7bd7c98",
+          "rel_path": "data/inner/minute/csv/XRP-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "483d8977f85e2bd50840c2e6d1ce0f3631425298db3b4366a1ed19c38ceeb95d",
+          "year_utc": 2025,
+          "zero_volume_minutes": 40
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 66295811,
+      "inst_id": "XRP-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "32602fa79a95d124412c9f8cbf082b0e1706e97128347f63f3605372d0bd9240",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 7105
+    },
+    {
+      "above_high_minutes": 7243,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 1320,
+      "anomaly_minutes": 13248,
+      "below_low_minutes": 6005,
+      "clean_minutes": 2013547,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 15464922,
+          "csv_sha256": "7c2125a2f3d44cc828479a16886669ef4a2195e38819c2b7e9e38dfe1f32b7d8",
+          "rel_path": "data/inner/minute/csv/SOL-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "8b93671ad08e6fe18778f9450b706984836d9100a911bd6ada1f7bdad6163e6f",
+          "year_utc": 2022,
+          "zero_volume_minutes": 5513
+        },
+        {
+          "bytes": 15392524,
+          "csv_sha256": "c4995e406a246e69abda7001b7f23065703cd944758b2416421660aa704ecf64",
+          "rel_path": "data/inner/minute/csv/SOL-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "3a4f2f55598ad9c3df1f4a8d6566187103653b547279b49144f7824e26cc5bc2",
+          "year_utc": 2023,
+          "zero_volume_minutes": 12484
+        },
+        {
+          "bytes": 16124533,
+          "csv_sha256": "1af78a6e6930b0042373b06c6d529e51f73c9799041dcb0dc7a2d3e291e36d92",
+          "rel_path": "data/inner/minute/csv/SOL-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "39c033a81ab34e656291182ac76faeb6a371e1749562f477064c131342923027",
+          "year_utc": 2024,
+          "zero_volume_minutes": 7
+        },
+        {
+          "bytes": 14366611,
+          "csv_sha256": "33ad4ea80178b887401ff1b1d31ba7272528173bce7910bdaa5dfccfae80a97e",
+          "rel_path": "data/inner/minute/csv/SOL-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "a586bd0a284b015638f6edc22cee35979c42851ca3505974d42ea1b13eb6447f",
+          "year_utc": 2025,
+          "zero_volume_minutes": 1
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 61348590,
+      "inst_id": "SOL-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "e7f520938799f7c0f48c133376903b65cab7af18419c842440a839183d44b728",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 18005
+    },
+    {
+      "above_high_minutes": 3826,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 1729,
+      "anomaly_minutes": 7260,
+      "below_low_minutes": 3434,
+      "clean_minutes": 1997874,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 14483663,
+          "csv_sha256": "3223ab79cf56c0d97157b0900f59ec13463590beb57816d009e6cc4ed3fb4ffc",
+          "rel_path": "data/inner/minute/csv/LTC-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "e95da1f9f04c1a569050921bb133a04905209fbef7338234cb1f2f4c14eae7a0",
+          "year_utc": 2022,
+          "zero_volume_minutes": 7517
+        },
+        {
+          "bytes": 13999635,
+          "csv_sha256": "7fdfedeae0b8491f90d22dd4e63bd7cb6cb3cdf946463107c36c3860f345d7ae",
+          "rel_path": "data/inner/minute/csv/LTC-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "c65793c03560af51fc97cbb1107f03148944935eb72fe78c55d88906b3e81626",
+          "year_utc": 2023,
+          "zero_volume_minutes": 16195
+        },
+        {
+          "bytes": 14291239,
+          "csv_sha256": "917b812ff029df2b0f3b14900b439b5f5ba4be06af3ed5abe563292a1202c4b3",
+          "rel_path": "data/inner/minute/csv/LTC-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "8c404fd4cd6616439d39006f4dbd516605af4bab9222f37f4a904c09791287cd",
+          "year_utc": 2024,
+          "zero_volume_minutes": 14347
+        },
+        {
+          "bytes": 13310606,
+          "csv_sha256": "b0a62348173ae61ad51b6dde81859cd5ffd4a6130a67c7bf586dafc90dde2e07",
+          "rel_path": "data/inner/minute/csv/LTC-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "3b66b0c8f14ef6b19a23672647ae9b7a44934e151693502f48b05f0d925744cf",
+          "year_utc": 2025,
+          "zero_volume_minutes": 1607
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 56085143,
+      "inst_id": "LTC-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "2ceffb2f226cbe394ed2f27e883091cdf01c968f0a8c643f77378596f388ca60",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 39666
+    },
+    {
+      "above_high_minutes": 2216,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 1379,
+      "anomaly_minutes": 4294,
+      "below_low_minutes": 2078,
+      "clean_minutes": 1971341,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 15362897,
+          "csv_sha256": "5a2fc6a0e10694276211fe2705ae4423e8df756475efb9d14427e8e82fe724c1",
+          "rel_path": "data/inner/minute/csv/OKB-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "fb4c7f2cc99c166faede3bfa2505a3e7bfd5ace3f2ffac685d220e6357311f9c",
+          "year_utc": 2022,
+          "zero_volume_minutes": 9872
+        },
+        {
+          "bytes": 13135743,
+          "csv_sha256": "4dafed3385503cfc8b186ac453201bf9bbea0802cbcfdeab4d985677ea1d2302",
+          "rel_path": "data/inner/minute/csv/OKB-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "724da56c1a04d9f5c386b610ef935c45b42f25c222c111dc613152fa1debfd73",
+          "year_utc": 2023,
+          "zero_volume_minutes": 21675
+        },
+        {
+          "bytes": 13072806,
+          "csv_sha256": "e070e47acac2865d7ccda90dbcde1a74edbb004f7eac14c644e618aaa50660b3",
+          "rel_path": "data/inner/minute/csv/OKB-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "85302d2053831f8e6ff2cef0595a7d5078fbfff6fcf99ee59e25e5625c7a1e61",
+          "year_utc": 2024,
+          "zero_volume_minutes": 17396
+        },
+        {
+          "bytes": 12137360,
+          "csv_sha256": "d34e5a9411d92f5b6b680dc406f3119e4210e80085fbf99a62aa46bbeb54c273",
+          "rel_path": "data/inner/minute/csv/OKB-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "07a0cb4a970abd437a8d4e420665600db5df81af415177d59790ede964771a3c",
+          "year_utc": 2025,
+          "zero_volume_minutes": 20222
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 53708806,
+      "inst_id": "OKB-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "43551b71c59623ed7f7e368362e7427c838b843805691e4dd979139a356ee7e2",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 69165
+    },
+    {
+      "above_high_minutes": 12156,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 2692,
+      "anomaly_minutes": 23115,
+      "below_low_minutes": 10959,
+      "clean_minutes": 1757655,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 14414572,
+          "csv_sha256": "2bb948b84595aa3a4e4574c79d835a8ae3c8fccfb9f99a182bfc8f92b65ab4c2",
+          "rel_path": "data/inner/minute/csv/AAVE-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "855595ff58d9cec9e7bfc7f2278996ad4f9a14ee76e85ddda66da8808ba25af0",
+          "year_utc": 2022,
+          "zero_volume_minutes": 27397
+        },
+        {
+          "bytes": 11270201,
+          "csv_sha256": "93fdd2bccbe88ca6001bacc767cbb74bfe9262940992483686815addb7c79209",
+          "rel_path": "data/inner/minute/csv/AAVE-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "0ec77a6015bd2647310f6d79935338f83e1b33bb45f7b784c40f1e44813f310f",
+          "year_utc": 2023,
+          "zero_volume_minutes": 141394
+        },
+        {
+          "bytes": 13147159,
+          "csv_sha256": "91251098e352c4e2a982bb3c88f5c71de52bccce6c3494ba890b6c37ae832280",
+          "rel_path": "data/inner/minute/csv/AAVE-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "c852d96a1f4b65bff622503cdbe6c1e36dc5a490b18962600e851bf1d5925664",
+          "year_utc": 2024,
+          "zero_volume_minutes": 81053
+        },
+        {
+          "bytes": 13180773,
+          "csv_sha256": "cbfaa5ec6593670f98e49e77cadf89fb4f288619da793aeb098d2a8b58090d35",
+          "rel_path": "data/inner/minute/csv/AAVE-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "fd3dbb802e4047df52480786b4d50e9700e0f7defea5378e2c7bb7eb1c6b4c6b",
+          "year_utc": 2025,
+          "zero_volume_minutes": 14186
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 52012705,
+      "inst_id": "AAVE-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "7bd9697111eeb2a226651bbf8c7bc7314d6f676c5cae9489f2a97ca485f6747f",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 264030
+    },
+    {
+      "above_high_minutes": 11732,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 2629,
+      "anomaly_minutes": 22928,
+      "below_low_minutes": 11196,
+      "clean_minutes": 1811508,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 14755491,
+          "csv_sha256": "e0e38fda066044491bfc883ecf3d7ea56cc3c5a4d17b93c88d96f1944fba505b",
+          "rel_path": "data/inner/minute/csv/UNI-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "63652ee5a5dffb6d373be2f08526e2c72f7e993e46d7c0cd6161980c75f6591c",
+          "year_utc": 2022,
+          "zero_volume_minutes": 21628
+        },
+        {
+          "bytes": 12071534,
+          "csv_sha256": "01e51136e3c550b83e0c7c271cf3f2815410a6ed4722b68a6b10701881d9172a",
+          "rel_path": "data/inner/minute/csv/UNI-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "81ec876def38e539dc968593a9f784bb0aa5cf2a445917e1b24a67095763e8d6",
+          "year_utc": 2023,
+          "zero_volume_minutes": 111659
+        },
+        {
+          "bytes": 13961027,
+          "csv_sha256": "89cafb6d4861c0181725cea615e136ff47d204b9d369d84b8908d4a5f29c5140",
+          "rel_path": "data/inner/minute/csv/UNI-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "6e338b0a2f7c8f11d56cb423197c7fc5b478e01c4826fb0b416b71793eb5d759",
+          "year_utc": 2024,
+          "zero_volume_minutes": 61154
+        },
+        {
+          "bytes": 13275112,
+          "csv_sha256": "878916b084f6674d80faa22cb33fde5ac3bc561c023b2c9ee44f7dfae24825ad",
+          "rel_path": "data/inner/minute/csv/UNI-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "1aaaa6cfc2eb89e127c7f4ca12a327b8560e32da6fe4b5c49208467ab9e39bbb",
+          "year_utc": 2025,
+          "zero_volume_minutes": 15923
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 54063164,
+      "inst_id": "UNI-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "6333f642e211687e1aa2dfea193651de7843f856b5a4badae4794470a0abc826",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 210364
+    },
+    {
+      "above_high_minutes": 4376,
+      "all_zero_vol_hours": 0,
+      "anomaly_hours": 1566,
+      "anomaly_minutes": 8447,
+      "below_low_minutes": 4071,
+      "clean_minutes": 1480737,
+      "complete_hours": 25581,
+      "files": [
+        {
+          "bytes": 405558,
+          "csv_sha256": "9b403ab6e6fb37f133e7b22225bd924f598d1dc5ed26a3fe1c786e2f1f5c2434",
+          "rel_path": "data/inner/minute/csv/BNB-USDT/2022.csv.gz",
+          "rows": 15660,
+          "sha256": "ebd24f069165195e217cf2b6d13ad18e10468c8ab7b048c629503569adc97304",
+          "year_utc": 2022,
+          "zero_volume_minutes": 547
+        },
+        {
+          "bytes": 13358238,
+          "csv_sha256": "f4135ef5061c2d695f202b32f00701b7dfb9ae155775547db0bf34d6423a04db",
+          "rel_path": "data/inner/minute/csv/BNB-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "10a0a1d61fa9d120cf6939189eaad9d573e2e5dc9eb15956e2ae6390a52ca736",
+          "year_utc": 2023,
+          "zero_volume_minutes": 28411
+        },
+        {
+          "bytes": 13190822,
+          "csv_sha256": "f7d712800f386f3fc81275a263008e0c85f208893e3c20bca2d8eee936262ba6",
+          "rel_path": "data/inner/minute/csv/BNB-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "0ec26ae3225c2f0c400ee92022723eb0ba2aea588ed51cd55a2048dd58434fd3",
+          "year_utc": 2024,
+          "zero_volume_minutes": 11427
+        },
+        {
+          "bytes": 11978530,
+          "csv_sha256": "0e88b254917103e454f21327cabbbf5e2e49d99347f7539df983bf34057c2428",
+          "rel_path": "data/inner/minute/csv/BNB-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "2e3ac9f938eede50621d80d6ca5dfe1617af5ed2d4632f71f6168f72a41ac179",
+          "year_utc": 2025,
+          "zero_volume_minutes": 5291
+        }
+      ],
+      "first_minute_ms": 1671591600000,
+      "first_minute_utc": "2022-12-21T03:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 38933148,
+      "inst_id": "BNB-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 1534860,
+      "panel_rows_sha256": "0165c41239a7dcd64f1909a0d5a9016187c0346a41123e73b0ea666ae5c70878",
+      "unlisted_hours": 8499,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 45676
+    },
+    {
+      "above_high_minutes": 5596,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 1696,
+      "anomaly_minutes": 10300,
+      "below_low_minutes": 4704,
+      "clean_minutes": 2024297,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 16153851,
+          "csv_sha256": "e9fd841b966c54343ce5e7b112086d4803006d8e57ca9b672becc2a65d79e80f",
+          "rel_path": "data/inner/minute/csv/TRX-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "f3364e11cae3a0ad2ec6dee0e1fc6aeb85ad854fdbaa89c5618f264036971e12",
+          "year_utc": 2022,
+          "zero_volume_minutes": 2114
+        },
+        {
+          "bytes": 15253732,
+          "csv_sha256": "babace6f1dfb53d32eb6024ef547241d6e1fe0ff835a0aabcf8a718d4d0d5c31",
+          "rel_path": "data/inner/minute/csv/TRX-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "168c54c4304004192aabaccbb480d182a364fbcc1f3cd2faacba60f5741a3bd7",
+          "year_utc": 2023,
+          "zero_volume_minutes": 5608
+        },
+        {
+          "bytes": 16226040,
+          "csv_sha256": "ee5191e7a2d085f0e815e42c25f9a10b6b3bdf1d2f5a9433539be92e4148babd",
+          "rel_path": "data/inner/minute/csv/TRX-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "6d79ef737fc6b929e7a7a8b7c968dbc4c0b772d304dd730721b4960642737ac7",
+          "year_utc": 2024,
+          "zero_volume_minutes": 1823
+        },
+        {
+          "bytes": 15028013,
+          "csv_sha256": "c996d6c0ae8f43e1f8e19920e7b222bc8a9896e53361711786e45f4a280f026f",
+          "rel_path": "data/inner/minute/csv/TRX-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "8ffd6c4c2ba2925170653b96fc8822e254b084ea8e79d7b8dae6acf5996af479",
+          "year_utc": 2025,
+          "zero_volume_minutes": 658
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 62661636,
+      "inst_id": "TRX-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "4eda9f8fa947c96c9b8bbf1f303cc7298b16304cb31282d6c5beda426d9f2d7b",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 10203
+    },
+    {
+      "above_high_minutes": 1539,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 999,
+      "anomaly_minutes": 2642,
+      "below_low_minutes": 1103,
+      "clean_minutes": 1955030,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 17025173,
+          "csv_sha256": "3ddfbfc1e71a8bc4b73346441416f9bdda55f1b7c88df2acdccf7237cca3bbdc",
+          "rel_path": "data/inner/minute/csv/ADA-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "1e4302a0f0df2d0ac0cdc41afca258d10a425f2948a4d796a5eb58e669e6dc8e",
+          "year_utc": 2022,
+          "zero_volume_minutes": 4599
+        },
+        {
+          "bytes": 14397130,
+          "csv_sha256": "9a02fcbacdcae2b4de8be5972d9dae39b9807ceb7e6550658ef69b4be538dc66",
+          "rel_path": "data/inner/minute/csv/ADA-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "0a928d1ca54c6867a8c5cd4365b45da59a0817880cd1612fb94fd7db2d199cee",
+          "year_utc": 2023,
+          "zero_volume_minutes": 44335
+        },
+        {
+          "bytes": 13651763,
+          "csv_sha256": "176ec87e1dda303a4beb5c51f0c1877121fcdebeeff622875fdf24f3c446fe23",
+          "rel_path": "data/inner/minute/csv/ADA-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "4ee7d17bfc78f409155da04c958f0e649285e8f713664844eafa29c466f0beb2",
+          "year_utc": 2024,
+          "zero_volume_minutes": 34784
+        },
+        {
+          "bytes": 13197715,
+          "csv_sha256": "de76563fa0e3e93382bb5ad8a105e049725461ff3a9f64b6e9c30247e4cf7585",
+          "rel_path": "data/inner/minute/csv/ADA-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "e4edf005af8bdb5b30005be243bbf10d83e484ff3d20ee5583952f3aa98a560c",
+          "year_utc": 2025,
+          "zero_volume_minutes": 3410
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 58271781,
+      "inst_id": "ADA-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "3d250d5ecc137f01c8c6a94a4cdbdac7917ea195c7d7b60b81bc97dc5846c1c1",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 87128
+    },
+    {
+      "above_high_minutes": 23297,
+      "all_zero_vol_hours": 11,
+      "anomaly_hours": 2879,
+      "anomaly_minutes": 43958,
+      "below_low_minutes": 20661,
+      "clean_minutes": 1841205,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 14259234,
+          "csv_sha256": "dca00dce89285879ab300105bbc600843830541e5ae6defbf5a3b07b9c07543e",
+          "rel_path": "data/inner/minute/csv/AVAX-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "f88920c71a70e31c3109dc2048e8e5c5222a97991a02c3ef313669852105eaed",
+          "year_utc": 2022,
+          "zero_volume_minutes": 38327
+        },
+        {
+          "bytes": 12028337,
+          "csv_sha256": "38c5de0879fb62671b21b885199d6baaae666f4c3c75813d29107247fc3b4166",
+          "rel_path": "data/inner/minute/csv/AVAX-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "9c98a3f06ef6a28f877fe8dce2a6ea3950d96daa954c274243e0324ee4ca047f",
+          "year_utc": 2023,
+          "zero_volume_minutes": 91365
+        },
+        {
+          "bytes": 15619631,
+          "csv_sha256": "7beec4b2f96cfcc344c24e544efdc9067dbef3ecad84749a0abfa13a80836b85",
+          "rel_path": "data/inner/minute/csv/AVAX-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "5b0d5f19f78cd305274d68a9651dcb0c0d4cb3f2483c06743c6d93ac1f443fdf",
+          "year_utc": 2024,
+          "zero_volume_minutes": 20005
+        },
+        {
+          "bytes": 13674876,
+          "csv_sha256": "837d48ccba0fda45c9fa436cac10e2eaa8b85a26ee832abb710c42fc6905a300",
+          "rel_path": "data/inner/minute/csv/AVAX-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "f74e99e4c17153e5578879a8b0027d0ec4b7bcffcbdf6997005f9df084860dd4",
+          "year_utc": 2025,
+          "zero_volume_minutes": 9940
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 55582078,
+      "inst_id": "AVAX-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "bf6e10f0b06be4a20061d305b46e0059855624dc94501cdd6e1b4cc3222778af",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 159637
+    },
+    {
+      "above_high_minutes": 0,
+      "all_zero_vol_hours": 0,
+      "anomaly_hours": 0,
+      "anomaly_minutes": 0,
+      "below_low_minutes": 0,
+      "clean_minutes": 1313567,
+      "complete_hours": 22379,
+      "files": [
+        {
+          "bytes": 9198919,
+          "csv_sha256": "08aa1591b45d83915d38a9d64874c96a9c85dc34efe2ef025223a0ebd4679cde",
+          "rel_path": "data/inner/minute/csv/SUI-USDT/2023.csv.gz",
+          "rows": 349190,
+          "sha256": "a48ea0085a2fe577f592524377cdf659c994ac0aec03dd599865ada634bd4cef",
+          "year_utc": 2023,
+          "zero_volume_minutes": 24988
+        },
+        {
+          "bytes": 15715829,
+          "csv_sha256": "9832cadfb1f7394747328897c0e98d47f0929819e37e3050e97247190fea6029",
+          "rel_path": "data/inner/minute/csv/SUI-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "069df7c38f6e067bb6138b05f0e649c61793cb4ee8013e4db7a681658436bc8b",
+          "year_utc": 2024,
+          "zero_volume_minutes": 4066
+        },
+        {
+          "bytes": 14348451,
+          "csv_sha256": "3a8ab4c7bb559e971fb5bd488bcf11387fdb5b4c089b4924a9a4dbcc5c61d003",
+          "rel_path": "data/inner/minute/csv/SUI-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "1456d782ed8edcfebcbf712ceb4ba895925e0a870221013e390488ac65de731e",
+          "year_utc": 2025,
+          "zero_volume_minutes": 169
+        }
+      ],
+      "first_minute_ms": 1683115800000,
+      "first_minute_utc": "2023-05-03T12:10:00.000Z",
+      "incomplete_hours": 1,
+      "input_bytes": 39263199,
+      "inst_id": "SUI-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 1342790,
+      "panel_rows_sha256": "cb39807f472f36a3ddd7f3f28e1c906365f1caecb051c0c06c8890eb2fbcda6f",
+      "unlisted_hours": 11700,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 29223
+    },
+    {
+      "above_high_minutes": 7698,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 1897,
+      "anomaly_minutes": 14983,
+      "below_low_minutes": 7285,
+      "clean_minutes": 1976264,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 15388893,
+          "csv_sha256": "d4116a774213d13336474efafc0bb941fec38925b7db075915d5e31c511aba76",
+          "rel_path": "data/inner/minute/csv/FIL-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "d846634c57ab50ff920bfc4f9b17794fce06cabe0c9e088072a76220a439d8f5",
+          "year_utc": 2022,
+          "zero_volume_minutes": 7235
+        },
+        {
+          "bytes": 14161513,
+          "csv_sha256": "656e37e9779dcaf1ee9ec75466ce0d0f85564e9e457d30cde9a700567e0924e2",
+          "rel_path": "data/inner/minute/csv/FIL-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "95ec624aa8a1b2f15391083693c2eb373bb24493970f7c3bd74f8e90b6a37b2c",
+          "year_utc": 2023,
+          "zero_volume_minutes": 24860
+        },
+        {
+          "bytes": 15272999,
+          "csv_sha256": "a427f927b2d7aa686d011fbc8743322a564688d53467c9a5ea9d38d2f77a4e80",
+          "rel_path": "data/inner/minute/csv/FIL-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "8fe356b3905cb67ed4d3aba8b73dd26645ade251c66fb1156572efc9d16545ec",
+          "year_utc": 2024,
+          "zero_volume_minutes": 6521
+        },
+        {
+          "bytes": 12598905,
+          "csv_sha256": "d82a5519fe9f2277c99d50aa241d9de3cbf962f2625f6bea631cbadf3a2bf87f",
+          "rel_path": "data/inner/minute/csv/FIL-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "b725402fb24d066c0758f45b90fd65bc3cba37e85a9127a67518624c6798a0d6",
+          "year_utc": 2025,
+          "zero_volume_minutes": 14937
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 57422310,
+      "inst_id": "FIL-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "faa21c3931fbd2e17cf30a50cc10938c73d33d93b1d1043673633ca28a8b84e8",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 53553
+    },
+    {
+      "above_high_minutes": 28887,
+      "all_zero_vol_hours": 10,
+      "anomaly_hours": 3062,
+      "anomaly_minutes": 54215,
+      "below_low_minutes": 25328,
+      "clean_minutes": 1646959,
+      "complete_hours": 34080,
+      "files": [
+        {
+          "bytes": 11251745,
+          "csv_sha256": "dc7cfad9715bb78cf0fac4ff125d5ed2c383003f895f84a4be74c028418a7ed3",
+          "rel_path": "data/inner/minute/csv/ICP-USDT/2022.csv.gz",
+          "rows": 525600,
+          "sha256": "7c1f792dd5bc9d7a48ec02f55a6e293b3287ddb93f0cd9aeb8bde704dbe5c3d4",
+          "year_utc": 2022,
+          "zero_volume_minutes": 110262
+        },
+        {
+          "bytes": 9967940,
+          "csv_sha256": "9e9c68cfea3080b736c0c50158a28422fc87bb0cd651bdce550e0e249d5084d8",
+          "rel_path": "data/inner/minute/csv/ICP-USDT/2023.csv.gz",
+          "rows": 525600,
+          "sha256": "85e6266ee51e8e8f96ffa1c063b218ad54455e5377adc89926764e1148852691",
+          "year_utc": 2023,
+          "zero_volume_minutes": 180076
+        },
+        {
+          "bytes": 14744797,
+          "csv_sha256": "5eaab11b46e9b148ca40716c4d9fa8a7411481e07ef79dd8158747be91a1cff2",
+          "rel_path": "data/inner/minute/csv/ICP-USDT/2024.csv.gz",
+          "rows": 527040,
+          "sha256": "5e15bbade56d5907892e56cd48adfdff748970330daba1e9b21b144da98cee6b",
+          "year_utc": 2024,
+          "zero_volume_minutes": 32714
+        },
+        {
+          "bytes": 12668662,
+          "csv_sha256": "47f5ea045baad6698bc618f6bc3e158636331641115c513a561502c5533eb535",
+          "rel_path": "data/inner/minute/csv/ICP-USDT/2025.csv.gz",
+          "rows": 466560,
+          "sha256": "8c43c89adb3c1b5df3aefb3d45fe011c7036d572088cceb044cb8ee44046670a",
+          "year_utc": 2025,
+          "zero_volume_minutes": 20574
+        }
+      ],
+      "first_minute_ms": 1640995200000,
+      "first_minute_utc": "2022-01-01T00:00:00.000Z",
+      "incomplete_hours": 0,
+      "input_bytes": 48633144,
+      "inst_id": "ICP-USDT",
+      "last_minute_ms": 1763683140000,
+      "last_minute_utc": "2025-11-20T23:59:00.000Z",
+      "observed_minutes": 2044800,
+      "panel_rows_sha256": "5d149546d4f800af05f529d3827ff5829d2eaac7f524301524c6bebd76fd325a",
+      "unlisted_hours": 0,
+      "zero_disagreement_minutes": 0,
+      "zero_volume_minutes": 343626
+    }
+  ],
+  "totals": {
+    "above_high_minutes": 117485,
+    "all_zero_vol_hours": 153,
+    "anomaly_hours": 26347,
+    "anomaly_minutes": 221880,
+    "below_low_minutes": 104395,
+    "clean_minutes": 31792771,
+    "complete_hours": 559160,
+    "excluded_sealed_symbols": 54,
+    "grid_cells": 579360,
+    "grid_hours_per_symbol": 34080,
+    "incomplete_hours": 1,
+    "input_bytes": 958431107,
+    "input_files": 67,
+    "observed_minutes": 33549650,
+    "roster_total_symbols": 71,
+    "symbols": 17,
+    "trace_matched_positive_changed": 11,
+    "trace_mismatch_positive_different": 6,
+    "unlisted_hours": 20199,
+    "zero_disagreement_minutes": 0,
+    "zero_volume_minutes": 1534999
+  },
+  "trials_M_C": 0,
+  "upstream_anchors_sha256": {
+    "data/quality/morning_inner_files.tsv": "0e4d1f1e605191e7645d2ff8c0a6a4dc9afae622b67910dfeaa6a0b6b1151faa",
+    "data/quality/morning_inner_issues/issues.csv.gz": "d5d79ab0e1b039dceb62361b31bf20a0040ad1e7535bc901dce5318233e0702a",
+    "data/quality/morning_trace_inner.json": "69c237b5741ff4e1c8df270121cc5098f45c3fe31f307cf3fa424f83f327c24f",
+    "protocol/MF-02/morning71.json": "2ac9a96c670602bfd9588e5f1645505f2dcafea40d2d6e00de2c4f9ca3fd5d64"
+  },
+  "upstream_source_root": "D:\\Work\\Trade\\mf02-research",
+  "zone": "inner"
+}
