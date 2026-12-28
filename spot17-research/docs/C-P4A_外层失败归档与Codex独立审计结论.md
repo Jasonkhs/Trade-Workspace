@@ -45,4 +45,4 @@
 - **永久登记的工程缺陷（严禁修改已冻结对象或借此重跑 `C05`）**：
   1. `P1-01`（预开封冻结脚本 `spot17/run_cp4a.py`）：外层试错账本 `registry/spot17/outer_trials.jsonl` 是在完成外层读取与回测后写入，而非在首次读取 `.m1` 分片前原子持久化登记；未发现任何重复执行迹象，但未来若新立项授权新实验，必须在首次读取封存区之前完成原子扣减与崩溃故障回执。
   2. `verify_cp4a.py`（预开封冻结脚本）：误调用内层 `C-P0` 围栏导致按字面子串 `'outer'` 拦截正常外层路径，已保留原件零改动并新增只读 `spot17/audit_cp4a.py`。
-  3. `P2-01/02/03`（新增只读核验器 `spot17/audit_cp4a.py`）：Python audit hook 事件与路径白名单可进一步收紧、TSA 自动检查可升级为完整离线 CMS 验签、并补齐全部延迟/容量/CSV/持续停牌自动语义复算（本次已由 Codex 人工脚本额外覆盖通过）。
+  3. `P2-01/02/03`（新增只读核验器 `spot17/audit_cp4a.py`）：已在不触碰任何冻结/TSA 锚定原件的前提下完成本地加固并补齐 `tests/test_audit_cp4a.py`（累计 40 项 pytest 通过）：补足文件系统变更事件拦截、真实路径白名单与严格 SQLite `file://` `mode=ro&immutable=1` URI 校验（明确 OS 只读沙箱为主边界）；实现离线 ASN.1 DER、CMS `messageDigest`、RSA PKCS#1 v1.5 签名、`id-kp-timeStamping` EKU 与 `DigiCert Trusted Root G4` 证书链自动验签；补齐延迟 0/1/5/60m（1x/2x）、容量 1%/0.25%、事前异常、全部四项基准、独立面板停牌推导、账本全字段交叉核对与 397 天六列 CSV 连续性/有限性校验（注：此加固版为收官工程补充，未另行追加第二轮 Codex 审计，不改变本次 `ARCHIVE_C_OUTER_FAIL` 结论）。
