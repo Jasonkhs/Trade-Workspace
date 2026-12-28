@@ -261,6 +261,8 @@ class BacktestConfig:
     # "strict_ex_ante": NEVER reads ex-post full-hour attributes of h_exec (C-P2 default).
     # "legacy_cp1_hour_flag": reproduces archived C-P1 evidence bit-for-bit.
     execution_causality_mode: str = "strict_ex_ante"
+    # None = daily rebalance at 00:00 UTC; 0..6 = weekly rebalance on that UTC weekday (0=Monday).
+    rebalance_weekday_utc: int | None = None
 
 
 @dataclass(slots=True)
@@ -386,10 +388,23 @@ def run_backtest(
     anomaly_skipped = 0
     margin_touch_count = 0
 
+    if config.rebalance_weekday_utc is not None and not (
+        0 <= config.rebalance_weekday_utc <= 6
+    ):
+        raise ValueError(
+            f"invalid rebalance_weekday_utc: {config.rebalance_weekday_utc}"
+        )
+
     for d in range(start_day, total_days):
         h0 = d * 24
         day_ts = dataset.start_ms + d * DAY_MS
-        h_exec = h0 + 1 if config.delay_minutes == 60 else h0
+
+        # Pure integer UTC weekday: 1970-01-01 was Thursday (3) -> 0=Mon..6=Sun
+        utc_weekday = ((day_ts // DAY_MS) + 3) % 7
+        is_rebalance_day = (
+            config.rebalance_weekday_utc is None
+            or utc_weekday == config.rebalance_weekday_utc
+        )
 
         # Causal drawdown strictly up to end of previous hour (t - 1)
         prev_eq_f = cash_f
@@ -399,6 +414,45 @@ def run_backtest(
         if prev_eq_f > peak_eq_f:
             peak_eq_f = prev_eq_f
         curr_dd = (peak_eq_f - prev_eq_f) / peak_eq_f if peak_eq_f > 0.0 else 0.0
+
+        if not is_rebalance_day:
+            daily_gross_turnover.append(0.0)
+            daily_one_way_turnover.append(0.0)
+            for h in range(h0, h0 + 24):
+                eq_d = cash_d
+                eq_f = cash_f
+                for i in range(n_sym):
+                    cl_d = dataset.close_dec[i][h]
+                    cl_f = dataset.close_flt[i][h]
+                    if cl_d is not None and cl_f is not None:
+                        if qty_d[i] > DEC_ZERO and last_close_d[i] is not None:
+                            sym_pnl_d[i] += qty_d[i] * (cl_d - last_close_d[i])
+                        last_close_d[i] = cl_d
+                        last_close_f[i] = cl_f
+                    if qty_d[i] > DEC_ZERO:
+                        px_d = last_close_d[i]
+                        px_f = last_close_f[i]
+                        assert px_d is not None and px_f is not None
+                        eq_d += qty_d[i] * px_d
+                        eq_f += qty_f[i] * px_f
+                hourly_equity_dec.append(eq_d)
+                hourly_ts.append(dataset.start_ms + h * HOUR_MS)
+                if config.run_float_shadow:
+                    eq_d_f = float(eq_d)
+                    rel_err = abs(eq_d_f - eq_f) / max(1.0, abs(eq_d_f))
+                    if rel_err > max_rel_err:
+                        max_rel_err = rel_err
+            end_day_eq_d = hourly_equity_dec[-1]
+            end_day_eq_f = float(end_day_eq_d)
+            daily_ts.append(day_ts)
+            daily_equity_dec.append(end_day_eq_d)
+            daily_returns.append(
+                (end_day_eq_f / prev_day_eq_f - 1.0) if prev_day_eq_f > 0.0 else 0.0
+            )
+            prev_day_eq_f = end_day_eq_f
+            continue
+
+        h_exec = h0 + 1 if config.delay_minutes == 60 else h0
 
         # Strictly causal signal computed at 00:00 UTC using ONLY days < d
         raw_targets = strategy.target_weights(

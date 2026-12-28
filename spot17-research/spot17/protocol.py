@@ -13,8 +13,10 @@ from .contract import DEFAULT_PROJECT_ROOT, HOUR_MS, INNER_END_MS, INNER_START_M
 
 F01_C_PROTOCOL_REL = "protocol/F01-C.json"
 F01_C_V2_PROTOCOL_REL = "protocol/F01-C-v2.json"
+F01_C_V3_PROTOCOL_REL = "protocol/F01-C-v3.json"
 TRIALS_LEDGER_REL = "registry/spot17/trials.jsonl"
 TRIALS_V2_LEDGER_REL = "registry/spot17/trials_v2.jsonl"
+TRIALS_V3_LEDGER_REL = "registry/spot17/trials_v3.jsonl"
 REBALANCE_SLICES_REL = "data/c_p1/rebalance_minute_slices.sqlite3"
 
 WARMUP_DAYS = 90
@@ -30,6 +32,7 @@ INITIAL_CAPITAL = Decimal("10000.00000000")
 DECIMAL_LEDGER_TOLERANCE = 1e-8
 MAX_M_C_BUDGET = 2
 MAX_M_C_V2_BUDGET = 4
+MAX_M_C_V3_BUDGET = 5
 
 COST_TIERS_ONE_WAY_BPS: dict[str, int] = {
     "1x": 10,
@@ -114,6 +117,17 @@ EXPECTED_C_P2_SHA256SUMS_FILES: frozenset[str] = frozenset(
     }
 )
 
+EXPECTED_C_P3_SHA256SUMS_FILES: frozenset[str] = frozenset(
+    {
+        "protocol/F01-C-v3.json",
+        "data/c_p1/rebalance_minute_slices.sqlite3",
+        "registry/spot17/trials_v3.jsonl",
+        "evidence/c_p3/c_p3_report.json",
+        "evidence/c_p3/c_p3_daily_returns.csv",
+        "evidence/c_p3/c_p3_summary.md",
+    }
+)
+
 
 def load_signed_f01_c(
     project_root: Path = DEFAULT_PROJECT_ROOT,
@@ -175,4 +189,40 @@ def load_signed_f01_c_v2(
         raise ValueError("F01-C-v2 M_C_total_budget_max must be 4")
     if proto.get("parameter_sweep_allowed") is not False:
         raise ValueError("F01-C-v2 parameter_sweep_allowed must be false")
+    return doc, digest
+
+
+def load_signed_f01_c_v3(
+    project_root: Path = DEFAULT_PROJECT_ROOT,
+) -> tuple[dict[str, Any], str]:
+    """Load and validate the user-signed F01-C-v3 protocol JSON and its SHA-256."""
+    path = project_root / F01_C_V3_PROTOCOL_REL
+    if not path.is_file():
+        raise FileNotFoundError(f"missing signed protocol v3: {path}")
+    raw = path.read_bytes()
+    digest = sha256(raw).hexdigest()
+    doc = json.loads(raw.decode("utf-8"))
+    if doc.get("status") != "SIGNED_BY_USER":
+        raise ValueError(f"F01-C-v3 is not signed by user: status={doc.get('status')}")
+    if doc.get("mode") != "SIMULATION_ONLY":
+        raise ValueError(f"F01-C-v3 mode mismatch: {doc.get('mode')}")
+    if doc.get("stage") != "C-P3":
+        raise ValueError(f"F01-C-v3 stage mismatch: {doc.get('stage')}")
+    redlines = doc.get("user_hard_redlines", {})
+    if float(redlines.get("full_account_net_annualized_return_min_pct", 0.0)) != 4.0:
+        raise ValueError("F01-C-v3 annualized floor must be 4.0%")
+    if float(redlines.get("max_drawdown_cap_pct", 0.0)) != 15.0:
+        raise ValueError("F01-C-v3 max drawdown cap must be 15.0%")
+    if redlines.get("unwarned_plus_100pct_jump_zero_margin_touch") is not True:
+        raise ValueError("F01-C-v3 +100% jump zero margin-touch redline must be true")
+    dc = doc.get("data_contract", {})
+    if dc.get("execution_causality_mode") != "strict_ex_ante":
+        raise ValueError("F01-C-v3 execution_causality_mode must be strict_ex_ante")
+    proto = doc.get("c_p3_frozen_protocol", {})
+    if int(proto.get("M_C_total_budget_max", 0)) != MAX_M_C_V3_BUDGET:
+        raise ValueError("F01-C-v3 M_C_total_budget_max must be 5")
+    if proto.get("parameter_sweep_allowed") is not False:
+        raise ValueError("F01-C-v3 parameter_sweep_allowed must be false")
+    if int(proto.get("rebalance_weekday_utc", -1)) != 0:
+        raise ValueError("F01-C-v3 rebalance_weekday_utc must be 0 (Monday UTC)")
     return doc, digest

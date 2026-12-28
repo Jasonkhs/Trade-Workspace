@@ -275,13 +275,10 @@ def verify_c_p2(
             rep_dk = rep_c["survivor_stress"][f"drop_top_{k}"]
             if sorted(excl) != rep_dk["excluded_symbols"]:
                 raise ValueError(f"drop_top_{k} excluded_symbols mismatch for {cid}")
-            if (
-                dk_1x["net_annualized_return_pct"]
-                != rep_dk["1x"]["net_annualized_return_pct"]
-                or dk_2x["net_annualized_return_pct"]
-                != rep_dk["2x"]["net_annualized_return_pct"]
-            ):
-                raise ValueError(f"drop_top_{k} counterfactual mismatch for {cid}")
+            if dk_1x != rep_dk["1x"] or dk_2x != rep_dk["2x"]:
+                raise ValueError(
+                    f"drop_top_{k} full metrics dictionary mismatch for {cid}"
+                )
 
     # 5. Recompute cumulative N=4 DSR, gate verdicts, and derive overall_verdict / winner
     dsr_n4_1x = compute_deflated_sharpe_ratio(recomputed_1x, annual_hurdle_rate=0.0)

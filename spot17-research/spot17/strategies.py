@@ -572,6 +572,13 @@ class C04DualMomBreadthDDThrottle:
         return {history.symbols[idx]: w for idx, w in final_idx_w.items()}
 
 
+class C05DualMomVol8DDThrottleWeekly(C03DualMomVol8DDThrottle):
+    """C05: Exact C03 dual-momentum + 8% vol target + causal DD throttle on weekly Monday UTC cadence."""
+
+    strategy_id = "C05"
+    name = "DUAL_MOM_VOL8_DD_THROTTLE_WEEKLY"
+
+
 PREREGISTERED_STRATEGIES: tuple[C01DualMomVolTarget | C02RegimeInVolDDThrottle, ...] = (
     C01DualMomVolTarget(),
     C02RegimeInVolDDThrottle(),
@@ -582,4 +589,8 @@ CP2_PREREGISTERED_STRATEGIES: tuple[
 ] = (
     C03DualMomVol8DDThrottle(),
     C04DualMomBreadthDDThrottle(),
+)
+
+CP3_PREREGISTERED_STRATEGIES: tuple[C05DualMomVol8DDThrottleWeekly, ...] = (
+    C05DualMomVol8DDThrottleWeekly(),
 )

@@ -1,0 +1,119 @@
+{
+  "schema": "F01-C-SIGNED-v3.0",
+  "status": "SIGNED_BY_USER",
+  "signed_at_utc": "2026-12-28T06:27:07Z",
+  "signed_by": "USER_EXPLICIT_CHAT_APPROVAL_OPTION_1_AND_2",
+  "predecessor_protocol": "protocol/F01-C-v2.json",
+  "predecessor_protocol_sha256": "e4c92f8c540d137f8434f61262fea017d8a6ebe42ab9783514588e6fd2a84d65",
+  "c_p0_git_snapshot_commit": "eaf5c05443b4ec392184f1c7d32a99f02abd34c7",
+  "c_p2_git_snapshot_commit": "c0c7c7ba50640739bdc69e17c65ff58719aafd90",
+  "c_p0_panel_rows_sha256": "7d4bd693570d5dec9655ae9be5ceabb6fd98ce3b32b77243e2c3c5fe3895e5c5",
+  "c_p1_sha256sums_sha256": "85a92333b14dfc7cec169807860ffecb219dd3abf6eff5c40b5b547d063ae737",
+  "c_p2_sha256sums_sha256": "9d56e1f42b479343e1dfd1bb00e858c170abfcb797033604b6655d6a53afab0d",
+  "c_p2_archive_verdict": "ARCHIVE_C_P2_NO_PASSING_CANDIDATE",
+  "authorization_scope": "授权在物理隔离目录 spot17-research 内保留 C-P0/C-P1/C-P2 原件零改动，在严格事前因果模式（strict_ex_ante）下仅预注册 1 个低换手周频候选 C05（M_C: 4 -> 5，零扫参），检验降低交易磨耗后在累计 N=5 DSR 门禁下的真实表现。",
+  "disclaimer": "历史仿真，非当年实录，不构成实盘可交易证明",
+  "mode": "SIMULATION_ONLY",
+  "project": "SPOT17-C",
+  "stage": "C-P3",
+  "physical_isolation": {
+    "workspace_root": "D:\\Work\\Trade\\spot17-research",
+    "isolated_from_mf_series": true,
+    "mf_series_status": "ARCHIVE_I05",
+    "mf_series_M_untouched": 71,
+    "okx_v5_untouched": true,
+    "okx_v5_multifactor_untouched": true,
+    "live_or_demo_account_allowed": false
+  },
+  "user_hard_redlines": {
+    "full_account_net_annualized_return_min_pct": 4.0,
+    "full_account_net_return_comparison": "strictly_greater_than",
+    "unwarned_plus_100pct_jump_zero_margin_touch": true,
+    "margin_touch_satisfaction_mechanism": "纯自有现金现货无杠杆多头 + USDT 现金，无空头、无保证金、无强平（结构性绝对满足）",
+    "max_drawdown_cap_pct": 15.0,
+    "max_drawdown_cap_status": "CONFIRMED_BY_USER"
+  },
+  "data_contract": {
+    "stage_prerequisite": "C-P0_C-P1_C-P2_ARCHIVED",
+    "zone_allowed": "inner",
+    "forbidden_zones": ["outer", "buffer", "forward", "sealed", "custody"],
+    "evaluation_window_utc": {
+      "warmup_days": 90,
+      "warmup_hours": 2160,
+      "start_inclusive": "2022-04-01T00:00:00.000Z",
+      "end_exclusive": "2025-11-21T00:00:00.000Z",
+      "eval_days": 1330,
+      "eval_hours": 31920
+    },
+    "execution_causality_mode": "strict_ex_ante",
+    "survivor_bias_disclosure": "17 个交易对源自 2026 年现存 71 项晨研名单回看，存在不可消除的幸存者偏差，禁止外推全市场，仅限 SIMULATION_ONLY 离线研究。"
+  },
+  "c_p3_frozen_protocol": {
+    "predecessor_trial_ledger": "registry/spot17/trials_v2.jsonl",
+    "independent_trial_ledger": "registry/spot17/trials_v3.jsonl",
+    "M_C_inherited": 4,
+    "M_C_new_budget": 1,
+    "M_C_total_budget_max": 5,
+    "parameter_sweep_allowed": false,
+    "initial_capital_usdt": "10000.00000000",
+    "cash_yield_annual_pct": 0.0,
+    "rebalance_cadence": "WEEKLY_MONDAY_00_00_UTC",
+    "rebalance_weekday_utc": 0,
+    "prefix_zero_diff_cutoff_utc": "2024-01-01T00:00:00.000Z",
+    "preregistered_candidates": [
+      {
+        "candidate_id": "C05",
+        "name": "DUAL_MOM_VOL8_DD_THROTTLE_WEEKLY",
+        "family": "dual_momentum_conservative_vol_target_causal_dd_throttle_weekly",
+        "description": "严格事前因果周频（每周一 00:00 UTC）再平衡；完全沿用 C03 全部参数与结构（r_30d > 0 且 r_90d > 0，风险调整动量前 5 名，逆 30 日波动率加权，8.0% 年化目标波动率，单币上限 25%，2% 死区，6%–12% 线性降至 0.25 倍的因果回撤缩放），唯一变更为将调仓频率从日频改为周频（UTC 周一）以大幅削减 2x 交易磨耗。",
+        "params": {
+          "warmup_days": 90,
+          "mom_short_days": 30,
+          "mom_long_days": 90,
+          "vol_lookback_days": 30,
+          "vol_floor_annual": 0.10,
+          "basket_vol_floor_annual": 0.05,
+          "top_k": 5,
+          "target_vol_annual": 0.08,
+          "max_single_weight": 0.25,
+          "max_gross_weight": 1.0,
+          "dd_throttle_start": 0.06,
+          "dd_throttle_full": 0.12,
+          "dd_throttle_min_scale": 0.25,
+          "rebalance_deadband": 0.02,
+          "rebalance_weekday_utc": 0
+        }
+      }
+    ],
+    "cost_levels_one_way_bps": {
+      "1x": {"fee_bps": 5, "slippage_bps": 5, "total_bps": 10},
+      "2x": {"fee_bps": 10, "slippage_bps": 10, "total_bps": 20},
+      "3x": {"fee_bps": 15, "slippage_bps": 15, "total_bps": 30}
+    },
+    "execution_stress_levels": {
+      "extra_delay_minutes": [0, 1, 5, 60],
+      "minute_volume_capacity_pct": [1.0, 0.25]
+    },
+    "economic_gates": {
+      "1x_and_2x_full_account_net_annualized_pct_gt": 4.0,
+      "max_drawdown_pct_le": 15.0,
+      "daily_avg_turnover_pct_le": 20.0,
+      "margin_touch_or_liquidation_count": 0
+    },
+    "survivor_bias_stress_gates": {
+      "drop_top_k_winning_symbols": [1, 3, 5],
+      "worst_case_net_annualized_after_drop_top1_pct_gt": 4.0,
+      "report_drop_top3_and_top5_and_hhi_concentration": true,
+      "veto_if_excess_return_driven_solely_by_single_survivor": true
+    },
+    "statistical_gates": {
+      "prefix_zero_diff_required": true,
+      "strict_ex_ante_execution_required": true,
+      "decimal_double_ledger_tolerance": 1e-8,
+      "dsr_min_on_1x_and_2x": 0.95,
+      "dsr_cumulative_trials_N": 5,
+      "dsr_formula": "Bailey_Lopez_de_Prado_2014_cumulative_M_C_5_trials_daily_returns",
+      "dsr_note": "主门禁按累计 M_C=5（C01/C02 + C03/C04 + C05）计算 vs 0% 现金的 DSR；同时完整披露 vs 4% 门槛利率的 DSR。"
+    }
+  }
+}
