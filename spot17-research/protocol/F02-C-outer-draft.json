@@ -1,0 +1,176 @@
+{
+  "schema": "F02-C-OUTER-DRAFT-v0.2.2",
+  "status": "DRAFT_NOT_SIGNED",
+  "revision_note": "已按 Codex v0.2.1 复审意见闭环最后 2 处 Track B 执行语义（P2-02-A 严格要求 <00:01:00Z 完成 confirm=1 确认与权重留痕方可使用 00:01:00Z 成交、禁止回溯；P2-02-B 滑点分子分母及全期加权统一采用截断后实际纸面成交金额 filled_notional_i 且全期零成交判不可验证）；全部 P1/P2 已闭环，仍维持 DRAFT_NOT_SIGNED，零触碰封存区。",
+  "authorization_warning": "本文件仅为未签发草案，工作区内自签协议 JSON 绝不构成开封外层数据、读取封存分区或启动纸面/实盘执行的授权。任何外层开封或前向验证须由用户逐项审阅并单独正式签发，同时配置外部不可改时间锚。",
+  "disclaimer": "历史仿真，非当年实录，不构成实盘可交易证明",
+  "mode": "SIMULATION_ONLY_FOR_TRACK_A_AND_PAPER_PROSPECTIVE_FOR_TRACK_B",
+  "project": "SPOT17-C",
+  "stage": "C-P4-DRAFT-v0.2.2",
+  "strict_access_status": {
+    "track_a_historical_outer": 0,
+    "track_b_prospective_paper": "PENDING_VERIFIED_FORWARD_RECORDS_TARGET_1",
+    "note": "Track A 仍继承 2026 现存名单回看与 strict_access=0 固有限制，通过仅构成申请 Track B 的前提，绝不构成实盘证明；Track B 的 strict_access=1 仅在事前留痕、外部时间锚与完整观测期经独立核验后方可成立，不靠配置字段自赋。"
+  },
+  "frozen_inner_winner_binding": {
+    "winner_candidate_id": "C05",
+    "winner_name": "DUAL_MOM_VOL8_DD_THROTTLE_WEEKLY",
+    "c_p3_git_snapshot_commit": "fa25ceba42a64b271221228f01646aa0cf6bd8e8",
+    "f01_c_v3_protocol_sha256": "d7847022413a5f9736b68885ab4fd6085e421846625ad945d2d5416b5ed48b0c",
+    "c_p3_sha256sums_sha256": "aa6f29615a652ed51968cdf91755d4d3e990d64b7a5b1fd42e583e1904100c7f",
+    "trials_v3_ledger_sha256": "6edac77acf1d9de7cd90b0380761d824283934db11eee2014d5f52b76ea8c9f5",
+    "strategies_py_sha256": "4d84e890262cd47c3ae3bf75c4b82e22ca3cfe0f91c9bb55a5e89bb8b8dc6454",
+    "backtest_py_sha256": "be0185b8d265602a89cdf0a1d121cc78e76437d8697629457411318fb810d8f5",
+    "inner_M_C_frozen": 5,
+    "parameter_modification_allowed": false,
+    "fallback_candidates_allowed": false,
+    "excluded_inner_candidates": ["C01", "C02", "C03", "C04"]
+  },
+  "physical_isolation_and_seal_state": {
+    "current_outer_seal_status": "SEALED_UNTOUCHED",
+    "current_buffer_seal_status": "SEALED_UNTOUCHED",
+    "current_forward_seal_status": "SEALED_UNTOUCHED",
+    "current_custody_seal_status": "SEALED_UNTOUCHED",
+    "mf_series_status": "ARCHIVE_I05",
+    "mf_series_M_untouched": 71,
+    "okx_v5_untouched": true,
+    "okx_v5_multifactor_untouched": true,
+    "live_or_demo_account_allowed": false
+  },
+  "track_a_one_shot_sealed_outer": {
+    "stage_id": "C-P4A",
+    "mode": "SIMULATION_ONLY",
+    "strict_access": 0,
+    "one_shot_batch_definition": {
+      "one_shot_budget_M_C_outer": 1,
+      "scope": "一次性预算指 1 个冻结候选（C05）的 1 个事前冻结执行批次（含预先冻结的全套场景矩阵与执行脚本指纹），而非单次底层回测函数调用。",
+      "budget_consumption_trigger": "首次获授权读取外层数据即不可逆消耗 M_C_outer=1/1；严禁依据中间结果追加场景、修改参数或二次试验。",
+      "independent_audit_replay_allowed": true,
+      "independent_audit_replay_rule": "独立核验者（Codex）对同一冻结批次的确定性只读复算不计入新增试验次数。",
+      "crash_or_integrity_failure_policy": "若批次从启动至完整归档全过程任一环节发生进程中断、校验异常或外层数据缺失/损坏，必须立即停止并归档故障回执交用户与独立审计裁决，严禁静默修改策略或反复重跑。",
+      "pre_frozen_batch_scenarios": [
+        "cost_tiers: 1x (10 bps), 2x (20 bps), 3x (30 bps)",
+        "survivor_counterfactuals: Drop-Top-1, Drop-Top-3, Drop-Top-5 (1x & 2x, fixed by 1x full-pool PnL rank)",
+        "execution_stress: delay 0/1/5/60m (1x & 2x), minute-volume capacity 1.0% & 0.25% (1x), prior-hour anomaly skip (1x)",
+        "benchmarks: USDT_CASH_0PCT, USDT_CASH_4PCT, INVESTABLE_17SPOT_EQUAL_WEIGHT, BTC_SPOT_BUY_AND_HOLD",
+        "in_batch_integrity_checks: outer midpoint prefix zero-diff & Decimal/float64 double-ledger reconciliation <= 1e-8"
+      ]
+    },
+    "allowed_candidate_ids": ["C05"],
+    "execution_causality_mode": "strict_ex_ante",
+    "rebalance_cadence": "WEEKLY_MONDAY_00_00_UTC",
+    "rebalance_weekday_utc": 0,
+    "account_cold_start_initialization": {
+      "policy": "连续历史特征预热 + 账户状态独立冷启动（严格禁止继承内层持仓、现金或权益峰值，禁止在 buffer 期间模拟交易）。",
+      "initial_cash_usdt": "10000.00000000",
+      "initial_equity_usdt": "10000.00000000",
+      "initial_peak_equity_usdt": "10000.00000000",
+      "initial_positions": {},
+      "initial_drawdown": 0.0,
+      "initial_dd_throttle_scale": 1.0,
+      "initial_pending_orders": [],
+      "inherit_inner_account_state": false,
+      "simulate_trades_in_buffer": false,
+      "first_entry_cost_charged": true,
+      "first_entry_included_in_turnover": true,
+      "apply_identically_to_all_cost_and_counterfactual_scenarios": true
+    },
+    "buffer_and_warmup_isolation": {
+      "upstream_zones_anchor": "mf02-research/protocol/MF-02/morning71.json (SHA-256: 2ac9a96c670602bfd9588e5f1645505f2dcafea40d2d6e00de2c4f9ca3fd5d64)",
+      "inner_window_utc": ["2022-01-01T00:00:00.000Z", "2025-11-21T00:00:00.000Z"],
+      "outer_window_utc": ["2025-11-21T00:00:00.000Z", "2026-12-23T00:00:00.000Z"],
+      "outer_span_days": 397,
+      "buffer_window_utc": ["2026-12-23T00:00:00.000Z", "2026-12-24T00:00:00.000Z"],
+      "authorized_warmup_sources_after_signoff": [
+        "inner (frozen 17 symbols only, from verified C-P0 hourly_panel.sqlite3 strictly < 2025-11-21T00:00:00.000Z)"
+      ],
+      "buffer_access_allowed": false,
+      "buffer_usage_rule": "据已授权锚点 morning71.json，buffer 位于 outer 之后（[2026-12-23, 2026-12-24)），用于隔离 outer 与 forward；因此 Track A 严禁访问 buffer、forward 或 custody，C05 所需的 >=2,160 完整小时与 91 根有效日收盘（mom_long_days + 1）连续预热全部由已验内层 hourly_panel.sqlite3 直接衔接提供。",
+      "timeline_boundaries": {
+        "outer_start_utc": "2025-11-21T00:00:00.000Z",
+        "outer_end_exclusive_utc": "2026-12-23T00:00:00.000Z",
+        "scoring_start_utc": "2025-11-21T00:00:00.000Z（全部四项基准亦严格从 2025-11-21T00:00:00.000Z 起算）",
+        "first_rebalance_utc": "2025-11-24T00:00:00.000Z（2025-11-21 为周五，首个 UTC 周一为 2025-11-24）",
+        "non_monday_outer_start_rule": "在 [2025-11-21T00:00:00Z, 2025-11-24T00:00:00Z) 这 3 个非周一自然日内，冷启动账户 100% 持有 USDT 现金（收益 0%）；这 3 天已收盘的日收盘（严格 < 2025-11-24T00:00:00Z）连同内层历史收盘合法进入 2025-11-24T00:00:00Z 首次周一事前信号计算。",
+        "insufficient_history_rule": "若任一标的连续历史不足 2,160 完整小时或 91 根有效日收盘，严格保持不可投资，禁止压缩窗口、跳日拼接或填价。"
+      },
+      "verification_timing_split": {
+        "pre_unseal_before_opening_outer": "开封前仅使用纯合成数据与内层 C-P0/C-P1/C-P2/C-P3 验证脚本、冻结指纹与零泄露回归测试。",
+        "in_batch_during_single_outer_run": "在同一冻结外层批次内执行外层中点（2026-06-08T00:00:00.000Z）前缀零差检验与 Decimal/float64 双账本误差 <= 1e-8 核对。"
+      }
+    },
+    "delisting_halt_and_missing_data_policy": {
+      "frozen_symbols_count": 17,
+      "excluded_sealed_54_symbols_remain_forbidden": true,
+      "transient_untradeable_rule": "单次或短暂不可交易（h_exec-1 非 complete、all_zero_vol==1 或执行分钟无有效开盘价）：禁止买卖及虚构成交，保持原持仓，主账本按最后已知有效收盘价估值并计数 untradeable_skipped_trades。",
+      "sustained_halt_threshold_hours": 168,
+      "permanent_delisting_or_sustained_halt_rule": "若已持仓标的在外层发生交易所确认永久退市或连续 >= 168 小时（7 天）缺失有效成交/报价：严禁假设可按最后价格变现；主账本保留最后已知收盘以便与行市核对，同时强制并行生成零残值减值（recovery=0）保守净值曲线。",
+      "binding_veto_on_delisted_or_unresumed_halt": "以下两类情形的零残值保守净值曲线均具有绑定否决权，必须同时满足 <= 15% 最大回撤与 > 4% 净年化硬门禁，否则直接判 FAIL：（1）已持仓标的确认永久退市且无交易所可核验清算回收价；（2）已持仓标的连续停牌/缺价 >= 168 小时且截至 outer_end_exclusive_utc 仍未恢复正常确认成交。若连续停牌 >= 168 小时但在 outer_end_exclusive_utc 前恢复正常确认成交，则主账本按复牌后真实市价延续核算，零残值曲线作为强制压力诊断披露（不具额外否决权）。若发生非交易所停服导致的数据损坏或大面积缺口，立即停止并标记 UNVERIFIABLE_DATA_INTEGRITY_ERROR。"
+    },
+    "hard_veto_gates": {
+      "1x_and_2x_max_drawdown_hourly_pct_le": 15.0,
+      "1x_and_2x_margin_touch_count": 0,
+      "1x_and_2x_daily_avg_gross_turnover_pct_le": 20.0,
+      "1x_and_2x_net_annualized_return_pct_gt": 4.0,
+      "1x_and_2x_cumulative_net_return_pct_gt": 0.0,
+      "2x_beats_usdt_cash_4pct_over_exact_outer_span": true,
+      "drop_top1_1x_and_2x_net_annualized_return_pct_gt": 4.0,
+      "drop_top1_selection_rule": "按外层全池 1x 单币净 PnL 贡献降序选出唯一 Top-1（并列按 inst_id 字典序确定性破平），1x 与 2x 剔除同一标的，完整继承 C-P3 口径；若用户签发时明确选择放宽，须书面重签并显著披露弱于内层门禁。",
+      "double_ledger_tolerance": 1e-8,
+      "prefix_zero_diff_required": true
+    },
+    "mandatory_diagnostic_disclosures": {
+      "report_3x_cost_tier": true,
+      "report_drop_top1_top3_top5_and_hhi_and_cash4_spread": true,
+      "report_delay_0_1_5_60m_and_capacity_1pct_025pct": true,
+      "report_prior_hour_anomaly_sensitivity": true,
+      "report_benchmarks": [
+        "USDT_CASH_0PCT",
+        "USDT_CASH_4PCT",
+        "INVESTABLE_17SPOT_EQUAL_WEIGHT",
+        "BTC_SPOT_BUY_AND_HOLD"
+      ],
+      "statistical_power_note": "因 Track A 为单候选（N_outer=1）且外层跨度预期短于内层 3.64 年，严禁伪造跨候选 DSR；改为报告外层精确年化夏普、t 统计量、Probabilistic Sharpe Ratio (PSR vs 0% 与 vs 4%) 及样本长度功效说明；若外层有效天数 < 180 天则显式标记统计功效不足。"
+    },
+    "verdict_outcomes": {
+      "on_pass": "PASS_OUTER_C05_ELIGIBLE_FOR_TRACK_B_PAPER_ONLY（仅获得申请启动 Track B 纸面实录的资格，严禁直接接实盘）",
+      "on_fail": "ARCHIVE_C_OUTER_FAIL（外层预算一次性烧毁，C05 正式淘汰，严禁针对外层二次调参或重跑）",
+      "on_data_error": "UNVERIFIABLE_DATA_INTEGRITY_ERROR（停止并归档故障回执，不放行）"
+    }
+  },
+  "track_b_prospective_paper_forward": {
+    "stage_id": "C-P4B",
+    "prerequisite": "Track A (C-P4A) 经 Codex 独立一级审计无条件 PASS + 用户再次单独签署 Track B 启动授权",
+    "mode": "PROSPECTIVE_PAPER_LIVE_RECORD_ONLY",
+    "strict_access_policy": "strict_access=1 须在完成事前时间戳留痕、外部不可改锚定与完整观测期并经独立审计核验后方可授予，不得由配置文件自行声明。",
+    "survivor_bias_scope_note": "前向运行可消除未来新增回看偏差，但不能抹除 17 币候选池源自历史研究筛选的既有背景，仍须在全部报告中披露。",
+    "live_orders_or_real_funds_allowed": false,
+    "minimum_observation_window": {
+      "min_consecutive_weekly_rebalances": 13,
+      "min_calendar_days": 90,
+      "rule": "须同时满足连续完整周一调仓周期 >= 13 且实际观测自然日 >= 90 天。"
+    },
+    "weekly_execution_timeline_utc": [
+      "1) 周一 00:00:00Z 等待周日 23:00Z 小时线由交易所返回 confirm=1 已确认收盘；严格因果截止线为 00:01:00Z 之前（120 秒仅保留为数据确认监控告警上限）",
+      "2) 仅当在 00:01:00Z 前完成 confirm=1 确认、严格基于 < 00:00:00Z 历史计算 C05 目标权重并写入追加式哈希链日志及外部时间锚时，才允许使用 00:01:00Z 盘口执行该标的当周调仓；若于 00:01:00Z 及之后才完成确认，必须跳过该标的当周调仓并记录延迟事件，严禁回溯成交或补价",
+      "3) 周一 00:00:00Z（参考中间价基准）、00:01:00Z（主纸面成交价基准）与 00:05:00Z（延迟敏感性对照）采集 OKX 公开盘口买一/卖一及 L2 深度快照",
+      "4) 主纸面成交价唯一定义：采用 00:01:00Z L2 深度按目标调仓名义金额逐档加权平均价（VWAP）；若 L2 深度不足以覆盖目标名义金额，则按可用深度截断得到实际纸面成交名义金额 filled_notional_i，未成交部分单独披露未成交金额与 depth_clipped_count，严禁假设无限流动性",
+      "5) 单周单边估算滑点公式：IS_bps_week = sum(filled_notional_i * |est_fill_px_i - ref_00_00_mid_i| / ref_00_00_mid_i) / sum(filled_notional_i) * 10000 + fee_bps，其中分子、分母及全观测期加权统一采用截断后的实际纸面成交名义金额 filled_notional_i，未成交残余不计入滑点分母，fee_bps 固定取 10.0 bps（OKX 现货普通 Taker 费率上限）；单周 sum(filled_notional_i) == 0 时记 IS_bps_week = null 且不计入分母；门禁考核口径为全观测期按 filled_notional 加权平均单边 IS_bps <= 20.0 bps（同时披露单周最大值）；若全观测期累计 filled_notional == 0，滑点门禁判为 UNVERIFIABLE，不得自动通过"
+    ],
+    "track_b_promotion_gates_for_future_live_review": {
+      "completed_weekly_cycles_ge": 13,
+      "observed_calendar_days_ge": 90,
+      "realized_max_drawdown_pct_le": 15.0,
+      "estimated_paper_implementation_shortfall_one_way_bps_le": 20.0,
+      "zero_unexplained_ledger_or_reconciliation_breaks": true,
+      "independent_codex_audit_pass": true,
+      "explicit_user_live_authorization_still_required": true
+    }
+  },
+  "governance_prerequisites_before_signing_f02_c": [
+    "对本 v0.2.2 修订草案完成定向复审确认 P2-02-A/B 闭环，即可进入用户签发、批次脚本冻结与外部不可改时间锚阶段",
+    "用户逐项审阅并正式签核 Track A 一次性批次烧毁条款、冷启动账户规则、Drop-Top-1 保持 > 4%（或书面放宽）、退市减值规则与 Track B >=13 周且 >=90 天实录要求",
+    "在开封任何外层/缓冲预热文件之前，对正式签发的 F02-C.json、冻结批次执行脚本与 C05 代码指纹建立外部不可改时间锚（受保护禁强推远端标签或 TSA 回执）",
+    "为执行者与独立一级核验者（Codex MXC）配置最小权限的 17 币 outer 只读白名单，继续对 buffer、forward、custody 与实盘账户维持 OS 级硬隔离"
+  ]
+}
