@@ -1,0 +1,189 @@
+{
+  "schema": "F01-C-SIGNED-v1.0",
+  "status": "SIGNED_BY_USER",
+  "signed_at_utc": "2026-12-28T02:25:08Z",
+  "signed_by": "USER_EXPLICIT_CHAT_APPROVAL",
+  "predecessor_draft": "protocol/F01-C-draft.json",
+  "c_p0_git_snapshot_commit": "eaf5c05443b4ec392184f1c7d32a99f02abd34c7",
+  "c_p0_sha256sums_sha256": "7d96f8802f77040d2756701aeaeacbc5d5b90539923d0168b7c09129d0678634",
+  "c_p0_panel_rows_sha256": "7d4bd693570d5dec9655ae9be5ceabb6fd98ce3b32b77243e2c3c5fe3895e5c5",
+  "authorization_scope": "仅授权在物理隔离目录 spot17-research 内基于已验 C-P0 内层数据执行 C-P1 首轮零扫参预注册回测（M_C <= 2）；严禁外推实盘、严禁触碰封存区与 MF 系列。",
+  "disclaimer": "历史仿真，非当年实录，不构成实盘可交易证明",
+  "mode": "SIMULATION_ONLY",
+  "project": "SPOT17-C",
+  "stage": "C-P1",
+  "physical_isolation": {
+    "workspace_root": "D:\\Work\\Trade\\spot17-research",
+    "isolated_from_mf_series": true,
+    "mf_series_status": "ARCHIVE_I05",
+    "mf_series_M_untouched": 71,
+    "okx_v5_untouched": true,
+    "okx_v5_multifactor_untouched": true,
+    "live_or_demo_account_allowed": false
+  },
+  "user_hard_redlines": {
+    "full_account_net_annualized_return_min_pct": 4.0,
+    "full_account_net_return_comparison": "strictly_greater_than",
+    "unwarned_plus_100pct_jump_zero_margin_touch": true,
+    "margin_touch_satisfaction_mechanism": "纯自有现金现货无杠杆多头 + USDT 现金，无空头、无保证金、无强平（结构性绝对满足，每小时强制断言现金非负、空头为零、总权重<=1）",
+    "max_drawdown_cap_pct": 15.0,
+    "max_drawdown_cap_status": "CONFIRMED_BY_USER"
+  },
+  "data_contract": {
+    "stage_prerequisite": "C-P0",
+    "zone_allowed": "inner",
+    "forbidden_zones": ["outer", "buffer", "forward", "sealed", "custody"],
+    "inner_window_utc": {
+      "start_inclusive": "2022-01-01T00:00:00.000Z",
+      "end_exclusive": "2025-11-21T00:00:00.000Z",
+      "grid_hours_per_symbol": 34080,
+      "total_days": 1420
+    },
+    "evaluation_window_utc": {
+      "warmup_days": 90,
+      "warmup_hours": 2160,
+      "start_inclusive": "2022-04-01T00:00:00.000Z",
+      "end_exclusive": "2025-11-21T00:00:00.000Z",
+      "eval_days": 1330,
+      "eval_hours": 31920
+    },
+    "universe_count": 17,
+    "excluded_sealed_count": 54,
+    "strict_access": 0,
+    "point_in_time_listing_eligibility": {
+      "rule": "仅允许在标的完成首根完整 60 分钟小时线且走完 90 天（2,160 完整小时）预热窗口后进入当期可投资池；上市前保持 unlisted（不可交易、不填零价）。",
+      "BNB-USDT_first_complete_hour_utc": "2022-12-21T03:00:00.000Z",
+      "SUI-USDT_first_complete_hour_utc": "2023-05-03T13:00:00.000Z",
+      "SUI-USDT_incomplete_hour_excluded_utc": "2023-05-03T12:00:00.000Z"
+    },
+    "raw_preservation_rules": {
+      "drop_zero_volume_bars": false,
+      "forward_or_back_fill": false,
+      "modify_anomaly_prices": false,
+      "trade_on_zero_vol_or_incomplete_or_unlisted": false,
+      "anomaly_hour_sensitivity_required": true
+    },
+    "survivor_bias_disclosure": "17 个交易对源自 2026 年现存 71 项晨研名单回看，存在不可消除的幸存者偏差，禁止外推全市场，仅限 SIMULATION_ONLY 离线研究。"
+  },
+  "c_p1_frozen_protocol": {
+    "independent_trial_ledger": "registry/spot17/trials.jsonl",
+    "M_C_start": 0,
+    "M_C_budget_max": 2,
+    "parameter_sweep_allowed": false,
+    "initial_capital_usdt": "10000.00000000",
+    "cash_yield_annual_pct": 0.0,
+    "rebalance_cadence": "DAILY_00_00_UTC",
+    "signal_cutoff": "strictly_prior_complete_hours_lt_rebalance_ts",
+    "primary_execution_price": "next_hour_open_00_00_UTC",
+    "walk_forward_folds": [
+      {
+        "fold_id": "F1",
+        "start_utc": "2022-04-01T00:00:00.000Z",
+        "end_utc": "2023-03-01T00:00:00.000Z",
+        "embargo_hours": 24,
+        "days": 334,
+        "regime_note": "2022 bear market & FTX drawdown regime"
+      },
+      {
+        "fold_id": "F2",
+        "start_utc": "2023-03-01T00:00:00.000Z",
+        "end_utc": "2024-02-01T00:00:00.000Z",
+        "embargo_hours": 24,
+        "days": 337,
+        "regime_note": "2023 consolidation & recovery regime"
+      },
+      {
+        "fold_id": "F3",
+        "start_utc": "2024-02-01T00:00:00.000Z",
+        "end_utc": "2025-01-01T00:00:00.000Z",
+        "embargo_hours": 24,
+        "days": 335,
+        "regime_note": "2024 expansion & volatility regime"
+      },
+      {
+        "fold_id": "F4",
+        "start_utc": "2025-01-01T00:00:00.000Z",
+        "end_utc": "2025-11-21T00:00:00.000Z",
+        "embargo_hours": 24,
+        "days": 324,
+        "regime_note": "2025 inner tail regime"
+      }
+    ],
+    "prefix_zero_diff_cutoff_utc": "2024-01-01T00:00:00.000Z",
+    "preregistered_candidates": [
+      {
+        "candidate_id": "C01",
+        "name": "DUAL_MOM_VOL_TARGET",
+        "family": "cross_sectional_and_time_series_dual_momentum_vol_target",
+        "description": "日频 00:00 UTC 再平衡；绝对动量过滤（r_30d > 0 且 r_90d > 0），横截面按风险调整动量 (0.5*r_30d + 0.5*r_90d)/sigma_30d 选前 5 名；逆 30 日波动率加权，组合按 30 日已实现篮子年化波动率缩放至目标 10% 年化波动（无杠杆上限 1.0，单币上限 25%）；单币权重变动 < 2% 不交易（清仓信号除外），余下资金持有 USDT 现金。",
+        "params": {
+          "warmup_days": 90,
+          "mom_short_days": 30,
+          "mom_long_days": 90,
+          "vol_lookback_days": 30,
+          "vol_floor_annual": 0.10,
+          "basket_vol_floor_annual": 0.05,
+          "top_k": 5,
+          "target_vol_annual": 0.10,
+          "max_single_weight": 0.25,
+          "max_gross_weight": 1.0,
+          "rebalance_deadband": 0.02
+        }
+      },
+      {
+        "candidate_id": "C02",
+        "name": "REGIME_INVOL_DD_THROTTLE",
+        "family": "market_breadth_regime_inverse_vol_with_causal_dd_throttle",
+        "description": "日频 00:00 UTC 再平衡；逐币趋势门槛（收盘 > 60 日均线）+ 市场广度门槛（满足趋势门槛的可投资币种占比 >= 35%，否则 100% USDT 现金）；达标币种按逆 60 日波动率加权并按 60 日篮子年化波动率缩放至目标 10% 年化波动（无杠杆上限 1.0，单币上限 15%）；叠加因果回撤风险预算缩放（已实现回撤在 6%–12% 间线性降至 0.25 倍预算）；单币权重变动 < 2% 不交易（清仓信号除外）。",
+        "params": {
+          "warmup_days": 90,
+          "sma_days": 60,
+          "vol_lookback_days": 60,
+          "vol_floor_annual": 0.10,
+          "basket_vol_floor_annual": 0.05,
+          "breadth_threshold": 0.35,
+          "target_vol_annual": 0.10,
+          "max_single_weight": 0.15,
+          "max_gross_weight": 1.0,
+          "dd_throttle_start": 0.06,
+          "dd_throttle_full": 0.12,
+          "dd_throttle_min_scale": 0.25,
+          "rebalance_deadband": 0.02
+        }
+      }
+    ],
+    "cost_levels_one_way_bps": {
+      "1x": {"fee_bps": 5, "slippage_bps": 5, "total_bps": 10},
+      "2x": {"fee_bps": 10, "slippage_bps": 10, "total_bps": 20},
+      "3x": {"fee_bps": 15, "slippage_bps": 15, "total_bps": 30}
+    },
+    "execution_stress_levels": {
+      "extra_delay_minutes": [0, 1, 5, 60],
+      "minute_volume_capacity_pct": [1.0, 0.25]
+    },
+    "economic_gates": {
+      "1x_and_2x_full_account_net_annualized_pct_gt": 4.0,
+      "max_drawdown_pct_le": 15.0,
+      "daily_avg_turnover_pct_le": 20.0,
+      "margin_touch_or_liquidation_count": 0
+    },
+    "survivor_bias_stress_gates": {
+      "drop_top_k_winning_symbols": [1, 3, 5],
+      "worst_case_net_annualized_after_drop_top1_pct_gt": 4.0,
+      "report_drop_top3_and_top5_and_hhi_concentration": true,
+      "veto_if_excess_return_driven_solely_by_single_survivor": true
+    },
+    "benchmarks_required": [
+      "USDT_CASH_0PCT",
+      "USDT_CASH_4PCT",
+      "INVESTABLE_17SPOT_EQUAL_WEIGHT",
+      "BTC_SPOT_BUY_AND_HOLD"
+    ],
+    "statistical_gates": {
+      "prefix_zero_diff_required": true,
+      "decimal_double_ledger_tolerance": 1e-8,
+      "dsr_min_on_1x_and_2x": 0.95,
+      "dsr_formula": "Bailey_Lopez_de_Prado_2014_N_candidates_daily_returns"
+    }
+  }
+}

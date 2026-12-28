@@ -1,26 +1,18 @@
-# spot17-research 工作边界（路线 C · C-P0 数据契约与小时面板）
+# spot17-research 工作边界（路线 C · 17 币无杠杆现货离线研究）
 
-## 当前阶段：`C-P0`（零 `M` 数据工程与契约建设，禁止计算收益）
-
+## 当前阶段：`C-P2`（用户已签发 `F01-C-v2`，增量预注册 `M_C: 2 -> 4`，零扫参）
 - **声明**：历史仿真，非当年实录，不构成实盘可交易证明（`SIMULATION_ONLY`）。
-- **物理隔离**：本目录与 `mf02-research/`（维持 `ARCHIVE_I05`、`M = 71`）、`okx_V5.0/`、`okx-v5-multifactor/` 完全物理隔离。
-- **试验计数**：本阶段仅构建 17 币内层小时面板与 `F01-C` 草案，**不计算策略收益、不运行回测、不消耗任何试验计数（`M_C = 0`，MF 累计 `M` 保持 `71`）**。
-
-## 绝对红线
-
-1. **只读上游**：仅允许以只读方式读取 `D:\Work\Trade\mf02-research` 中已验收的内层白名单文件（`morning_inner_files.tsv`、`morning_inner_issues/issues.csv.gz`、`morning_trace_inner.json`、`protocol/MF-02/morning71.json` 及 67 个 `data/inner/minute/csv/<17币>/<2022-2025>.csv.gz`），严禁修改、覆盖或删除上游目录内任何文件。
-2. **封存区禁碰**：严禁访问、读取或解密 `outer`、`buffer`、`forward`、`sealed` 分区；其余 54 个在内层无记录的标的彻底剔除，严禁补造。
-3. **保留原值**：严禁删除零成交量分钟行，严禁前向或后向填充价格，严禁修改量价异常记录；未上市小时标 `unlisted` 且 OHLCV 为 `NULL`，不完整小时（如 `SUI-USDT` 首小时 50 分钟）标 `incomplete` 且不强行聚合 OHLCV。
-4. **幸存者偏差与权限边界**：17 币源自 2026 现存名单回看，存在显著幸存者偏差；`strict_access = 0`，仅限 `SIMULATION_ONLY`；工作区内自签协议 JSON 不得作为自动化工具的放行依据，未来 `C-P1` 须经用户正式签发 `F01-C` 后方可启动。
-5. **禁连账户**：严禁连接 OKX 实盘/Demo 账户、读取密钥、发单或发起任何网络请求。
-
-## 验证命令（Windows PowerShell）
-
-```powershell
-Set-Location -LiteralPath 'D:\Work\Trade\spot17-research'
-$env:PYTHONUTF8 = '1'
-ruff check --no-cache .
-ruff format --check --no-cache .
-python -B -m pytest -q -p no:cacheprovider tests
-python -B -m spot17.verify
-```
+- **阶段历史**：
+  - `C-P0`：17 币内层小时面板与契约（`M_C = 0`），已通过 Codex `rev4` 独立核验并固化快照 `eaf5c05`。
+  - `C-P1`：按用户签发 `F01-C` 执行首轮两条基线 `C01`/`C02`（`M_C = 2/2`），已按 `ARCHIVE_C_P1_NO_PASSING_CANDIDATE` 归档，原始证据保留零改动。
+  - `C-P2`：用户明确批准选项 A（`F01-C-v2`），在严格事前因果执行引擎（消除 P1 小时内事后可交易标记风险）下执行预注册基线 `C03`/`C04`（累计 `M_C = 4/4`）。
+- **物理隔离**：本目录与 `mf02-research/`（维持 `ARCHIVE_I05`、`M = 71`）、`okx_V5.0/`、`okx-v5-multifactor/` 物理隔离，严禁修改上述上游目录中的任何文件。
+- **只读数据范围**：仅允许按白名单读取 `mf02-research/data/inner/minute/csv/<17项>/*.csv.gz` 与 `mf02-research/data/quality/` 下的内层已验清单（`morning_inner_files.tsv`、`morning_inner_issues/issues.csv.gz`、`morning_trace_inner.json`）及 `protocol/MF-02/morning71.json`。
+- **绝对禁区**：严禁访问、枚举、读取或写入 `outer`、`buffer`、`forward`、`sealed`、`custody` 及任何非内层文件。
+- **零实盘/零联网**：严禁发起网络请求，严禁触碰任何 OKX 账户、API 密钥或下单接口。
+- **数据契约底线**：
+  1. 严格保留原始零量行与异常行，绝不删行、绝不前/后向填充、绝不改价；
+  2. `BNB-USDT`（2022-12-21T03:00Z 起）与 `SUI-USDT`（2023-05-03T12:10Z 起，`12:00Z` 仅 50 根标记 `incomplete` 且 OHLCV 为空）上市前标记 `unlisted`，90 天完整预热前严禁纳入可投资池；
+  3. 仅 17 项内层有确认记录的加密现货进入面板，其余 54 项内层为空标的整项剔除；
+  4. 所有文档与证据必须显著披露 2026 幸存者偏差与 `strict_access = 0`；
+  5. 工作区内自签协议 JSON 绝不自动放行下一阶段，任何新增试验预算须经用户明确签发。
